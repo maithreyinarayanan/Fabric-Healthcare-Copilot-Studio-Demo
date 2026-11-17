@@ -1,25 +1,29 @@
 # Fabric Data Agent Setup Guide
 
-Configure the two existing specialist agents in Fabric, then continue to
+Reuse the two existing specialist agents in Fabric, or create them manually
+after a new foundation deployment if they do not exist. Then continue to
 [Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md). This guide contains both
 agents' **full user-supplied instructions** in one place.
 
 ## Before you begin
 
+- Check [prerequisites and funding](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding)
+  for Fabric capacity/tenant settings, Studio environment funding and channel
+  licensing before building or testing.
 - Sign in to [Microsoft Fabric](https://app.fabric.microsoft.com) with access to
   the existing workspace, agents and underlying sources. Editing requires
   appropriate maker permissions; reading data does not require broad admin
   grants.
 - Confirm the existing `HealthcareDemoHLS` semantic model and
-  `Healthcare_Demo_Ontology_HLS` ontology are available. Do not redeploy the
-  backend or create duplicate agents.
+  `Healthcare_Demo_Ontology_HLS` ontology are available. Do not redeploy an
+  existing backend or create duplicate agents.
 - Work with synthetic data only. Do not run the inherited launcher, connect
   the working workspace to Git, or migrate the ontology.
 
-**Configuration baseline:** instructions and UI facts supplied November 17,
-2026; wording below is unchanged apart from normal spacing. They are not an
-API export or proof of saved/published parity. Read the current settings before
-applying changes; saving, testing and publishing require your authorization.
+The instruction blocks below are the user's November 17, 2026 baseline,
+unchanged apart from normal spacing. Compare existing settings before applying
+authorized changes; the guides are not an API export or a live configuration
+verification.
 
 ## Step 1 - Open the Analytics agent and confirm its source
 
@@ -31,6 +35,16 @@ applying changes; saving, testing and publishing require your authorization.
 4. Compare the table checkboxes with the inventory below. Expand each selected
    table to inspect its fields; table selection is not a full column/measure
    allowlist. Preserve existing field selections unless a change is deliberate.
+
+**If this specialist does not exist in your new workspace:** select **+ New
+Item**, search for **Fabric data agent**, select it and name it
+**HealthcareAnalyticsAgent**. In the **OneLake catalog**, select the existing
+**HealthcareDemoHLS** semantic model and **Add**. For an existing empty agent,
+use **Explorer > + Data source** to open that picker. Then compare the table
+scope below and have the model owner approve the necessary field selections.
+Do not add SQL as a fallback or assume this manual operation is a packaged
+import. Model Read access suffices for data-agent queries; editing the model's
+Prep for AI requires Write.
 
 | Selected in the user's UI | Analytical surface |
 |---|---|
@@ -130,6 +144,13 @@ no proposed longer Prep for AI block is assumed saved.
 4. Keep relationship answers grounded in this ontology. Do not replace paths
    with independently constructed joins.
 
+**If this specialist does not exist in your new workspace:** use **+ New Item >
+Fabric data agent** and name it **HealthcareRelationshipAgent**. In the
+**OneLake catalog** (or **Explorer > + Data source**), select the existing
+**Healthcare_Demo_Ontology_HLS** ontology and **Add**. If the ontology isn't
+available/supported in that environment, stop and confirm version/access with
+its owner; do not create a replacement graph or migrate to force the picker.
+
 | UI-visible entity |
 |---|
 | `Claim` |
@@ -148,12 +169,10 @@ no proposed longer Prep for AI block is assumed saved.
 Entity names alone do not verify edge definitions, direction, graph bindings,
 refresh status or executed traversals.
 
-The visible banner says **"A newer version of the ontology is available"**;
-its remaining text is truncated. Do not migrate from this guide. A January 31,
-2027 retirement warning was separately user-reported, not established by that
-screenshot. **Ontology data sources** was collapsed, **Other data sources**
-showed no items in the visible area, and an **Azure AI search indexes** section
-was visible; this partial view does not establish a complete source inventory.
+The supplied UI showed **"A newer version of the ontology is available"**.
+Treat lifecycle/migration planning separately; do not migrate during setup.
+The partial screenshot does not establish the full source inventory or saved/
+published parity.
 
 ## Step 4 - Paste the Relationship instructions
 

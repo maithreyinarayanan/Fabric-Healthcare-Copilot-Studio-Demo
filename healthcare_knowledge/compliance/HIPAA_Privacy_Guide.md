@@ -164,6 +164,12 @@ Lakeside Health System is a HIPAA Covered Entity. All protected health informati
 
 ## 7. AI and Analytics-Specific Privacy
 
+The following are illustrative policy controls, **not verification that this
+repository implements them**. The current two-tool Studio demo uses synthetic
+data; prompt rules, aggregation and safety filters do not enforce PHI
+protection. Actual permissions, logging, RLS/OLS, DLP and cross-service handling
+must be designed and verified separately.
+
 ### 7.1 Data Agent (Fabric AI) Privacy Controls
 | Control | Implementation |
 |---------|---------------|
@@ -173,13 +179,13 @@ Lakeside Health System is a HIPAA Covered Entity. All protected health informati
 | PII detection | Pre-response filter for inadvertent PHI |
 | User authentication | Entra ID SSO required |
 
-### 7.2 Knowledge Base (Foundry IQ) Privacy
+### 7.2 Reference-Document Privacy (Illustrative Only)
 | Control | Implementation |
 |---------|---------------|
 | Documents contain NO real PHI | All synthetic/policy documents |
 | RAG grounding | Retrieves knowledge, not patient records |
-| Access control | Foundry workspace RBAC |
-| Output filtering | AI safety filters prevent PHI generation |
+| Access control | Approved repository/storage access; no Studio knowledge connection is configured by these documents |
+| Output filtering | Requires explicit implementation and validation; AI safety filters do not guarantee PHI protection |
 
 ---
 

@@ -1,5 +1,14 @@
 # HealthcareHLSAgent — Prep for AI
 
+> **Current Studio path:** use [Fabric Data Agent setup](DATA_AGENT_GUIDE.md)
+> for the exact Analytics/Relationship prompts and
+> [Studio prerequisites](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding)
+> before testing. Model-level schema/business guidance below is a reference for
+> `HealthcareDemoHLS`; Sections 1-2 describe the **optional combined HLS agent**,
+> not the semantic-model-only Analytics specialist. Git deployment descriptions
+> are artifact capabilities, not instructions to connect the working workspace
+> to Git. Compare all model/UI guidance to the current service before applying.
+
 Companion to the AI-readiness work on `HealthcareDemoHLS.SemanticModel`. The model now
 carries `///` table, column, and measure descriptions (DirectLake on `lh_gold_curated`).
 

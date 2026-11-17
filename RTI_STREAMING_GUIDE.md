@@ -1,5 +1,12 @@
 # Real-Time Intelligence (RTI) Streaming Guide
 
+> **Optional extension:** first-time Studio users can skip RTI. Follow the
+> [README Quick Start](README.md#quick-start) for a new empty-workspace
+> foundation or reuse an existing backend. Do not rerun the launcher against
+> the working workspace to enable/disable streaming; its non-streaming path
+> can delete RTI items. Alert delivery requires its own setup and is not
+> implicitly connected to the two Studio tools.
+
 ## Overview
 
 This guide covers the Real-Time Intelligence (RTI) streaming pipeline in the Healthcare Demo. 

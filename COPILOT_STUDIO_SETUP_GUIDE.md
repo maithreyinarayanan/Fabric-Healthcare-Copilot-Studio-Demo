@@ -4,25 +4,134 @@ Connect the two existing Fabric specialists to **Healthcare Intelligence Agent**
 paste its orchestration instructions, and test the experience before publishing
 to **Teams + Microsoft 365**.
 
-**Complete [Fabric Data Agent setup](DATA_AGENT_GUIDE.md) first.** No Foundry
-project, Azure AI Search deployment, workspace Git connection or ontology
-migration is needed for this path.
+**Check the prerequisites below before building or testing.** Then complete
+[Fabric Data Agent setup](DATA_AGENT_GUIDE.md) before connecting the tools.
+No separate search deployment, workspace Git connection or ontology migration
+is needed for this path.
 
-## Before you begin
+## Prerequisites and funding
 
-- Use the intended [Copilot Studio](https://copilotstudio.microsoft.com)
-  environment and the same tenant/account used to access the Fabric agents.
-- Have permission to create/edit the Studio agent and access to both published
-  Fabric agents and their underlying data. Don't grant broad admin roles to
-  resolve ordinary read-access problems.
-- Confirm applicable licensing, Fabric tenant settings/capacity and Studio
-  environment funding with your administrator. Building, Preview and evaluation
-  on the newer harness can consume credits.
+### Starting with no Fabric or Studio setup
 
-This manual guide combines user-supplied instructions and observed UI paths
-from **November 17, 2026** with the Microsoft Learn references below. It does
-not contain a service-exported solution or establish live saved/published
-parity. Apply changes and incur test/publishing costs only when authorized.
+Employment or a Microsoft 365 sign-in does not automatically supply Fabric
+capacity, workspace access, Studio maker permissions or credits. **Reuse
+approved resources if they exist**; do not buy capacity or create billing
+resources just to follow this guide.
+
+| Gate | What you can check | What the appropriate owner/admin must arrange if missing |
+|---|---|---|
+| Work account/tenant | Sign in to Fabric and Studio with the intended organizational account; confirm the selected directory/tenant | Account entitlements and the correct tenant; don't substitute another identity to bypass access |
+| Fabric enabled | Open [Fabric](https://app.fabric.microsoft.com); locate the intended workspace under **Workspaces** | Fabric admin reviews **OneLake catalog > Govern > Configurations > Tenant settings > Users can create Fabric items**, including permitted groups and required AI settings |
+| Paid Fabric capacity | In the workspace, open **Workspace settings > Workspace type**; ask the owner if settings are not visible | Capacity owner confirms the active capacity/name/SKU/region and assignment. If none exists, subscription owner follows [Create Fabric Capacity](https://learn.microsoft.com/fabric/enterprise/buy-capacity) in Azure only with cost approval |
+| Empty workspace if building the foundation | **Workspaces > New workspace**, name, **Apply** if you have permission | Owner authorizes deployment access and approved capacity assignment; otherwise ask them to create it. Existing backend users skip deployment |
+| Report author/viewer access | Open the intended report; confirm your assigned Power BI license with the license administrator | Appropriate author/consumer license and workspace/item permissions, separately from capacity |
+| Studio access and environment | Open [Studio](https://copilotstudio.microsoft.com); use the top environment switcher and note its exact name | Licensing admin assigns required entitlements; environment admin grants approved maker/agent-author and agent-edit access, not tenant-wide admin |
+| No suitable Studio environment | Ask the owner for the approved environment; don't assume the default/trial is appropriate | In [PPAC](https://admin.powerplatform.microsoft.com), **Manage > Environments > New** creates an environment when authorized. Admin chooses supported region/type, security/Dataverse requirements and funding; refresh after provisioning |
+| Azure subscription/resource group for PAYGO | If authorized, Azure portal **Subscriptions > selected subscription > Resource groups**; confirm the approved existing group and tenant | Subscription/billing owner provides approved access/resource registration and spending approval; no subscription is required from the reader personally if approved environment funding already exists |
+| Studio environment funded | Owner opens PPAC **Manage > Environments > selected environment** and verifies its name/ID/region; compare to the Studio switcher | Billing/environment administrator verifies credit allocation or the billing plan's actual environment association, not just a tenant plan count |
+
+Keep workspace/capacity/environment identifiers in approved private records,
+not the repository. The Fabric workspace and Power Platform environment are
+**different containers**, linked here by authenticated tools rather than a
+shared name/ID.
+
+**Readiness check:** before agent setup you can identify the approved capacity/
+workspace with the owner, select the approved Studio environment, confirm
+maker/edit access and verify authorized funding. If you have no backend, use
+the [README Quick Start](README.md#quick-start) in a new empty workspace, then
+confirm the model/ontology and create the specialists as described in the
+Fabric guide. Do not run deployment against an existing workspace.
+
+### Fabric capacity, tenant and source access
+
+- Microsoft's tool-based guide lists **paid F2 or higher**, or **P1 or higher
+  with Fabric enabled**, plus the required AI cross-geo processing/storage
+  tenant settings. These are service prerequisites, not a workload-sizing
+  guarantee. Have the administrator review the linked tenant requirements;
+  do not enable settings without approval.
+- Both Fabric agents must be published and answer their intended questions in
+  Fabric. Use the same tenant and account in Fabric and Studio for setup.
+- Obtain appropriate read access to each agent and its underlying source.
+  Editing agents/model Prep for AI requires the corresponding edit rights;
+  don't grant broad admin roles to resolve ordinary read-access problems.
+- Fabric results can leave the Fabric compliance/geographic boundary when
+  processed in Studio. Review cross-service data handling even for a demo.
+- Fabric workload access and Power BI licensing differ: a Free Fabric license
+  can work with non-Power BI items on appropriate capacity, but does not supply
+  capacity. Authors of shared Power BI items need Pro/PPU (or applicable
+  individual trial). Below F64, viewers also need Pro/PPU or an applicable trial;
+  F64+ permits Free viewers with the required viewer access. PPU alone is not
+  Fabric capacity. Confirm your scenario rather than assuming an employee
+  license includes every role.
+
+### Studio maker and environment readiness
+
+- Select the intended [Copilot Studio](https://copilotstudio.microsoft.com)
+  environment and confirm permission to create/edit agents there.
+- The tool-based Fabric guide lists a **Microsoft 365 Copilot license** and a
+  user license for each builder/manager. Confirm current entitlements and
+  environment eligibility with your licensing administrator.
+- Confirm approved credit allocation or PAYGO funding for **that environment
+  before creating/testing**. Microsoft documents that the newer Microsoft
+  Copilot harness consumes credits during building, Preview, testing and
+  evaluations, unlike the standard harness's after-publish billing scope.
+  Do not apply a standard-harness or end-user licensing exemption to every
+  builder/test interaction. A Copilot license alone is not proof of funding.
+
+### Funding readiness and reported PAYGO resolution
+
+The user reported that connected Fabric tools could not be tested until an
+authorized administrator enabled PAYGO. This is a reported working path, not a
+requirement to create another plan if approved funding already exists:
+
+The user's steps were:
+
+1. Open **Power Platform Admin Center**.
+2. Go to **Licensing > Billing Plans**.
+3. Click **New Billing Plan**.
+4. Enter **Name: CopilotStudioPAYGO**, select the authorized **Azure
+   Subscription**, select an existing **Resource Group**, and choose
+   **Meter: Copilot Studio**.
+5. Create the billing plan.
+6. Verify the new billing plan shows **Enabled** under **Licensing > Billing
+   Plans**.
+7. Go to **Licensing > Copilot Studio** and confirm **Billing Plans = 1**.
+8. Wait a few minutes for propagation.
+9. Open the Copilot Studio agent and start a **New Chat**.
+
+**Required association check:** ensure the plan is linked to the **actual
+environment containing the agent**. In the current documented flow, **Next >
+Select environments** lets the authorized admin select its region and
+environment, then **Save**. Compare the environment details to Studio's
+environment switcher. **Billing Plans = 1 alone is not proof of this link.**
+Current portal labels may instead show **Pay-as-you-go plans > New billing
+plan**, an **Azure subscription** choice and the **Power Platform products**
+selector (including **Dataverse + Copilot Studio** in some views).
+
+**Expected result:** the correct environment has approved funding before build/
+test consumption. An existing credit allocation may already meet this need.
+PAYGO setup requires an eligible environment administrator/billing authority
+and authorized Azure subscription/resource-group access; Microsoft's setup
+guide lists production/sandbox environments. Ask the appropriate owners rather
+than requesting blanket role grants. Creating a plan creates a Power Platform
+account resource and enables Azure billing; it is not a repository operation.
+Do not hard-code IDs or promise ACR/MACC eligibility, a specific charge or free
+usage. Monitor environment consumption in **Licensing > Copilot Studio**.
+
+### Teams and Microsoft 365 consumer readiness
+
+Before sharing, confirm intended-user entitlements, tenant app policies,
+approval/availability and the channel's published version. These are separate
+from maker funding. With **User** authentication each consumer needs access to
+the Fabric agents/sources; with **Maker** authentication consumers see data
+through the maker's access. Have the owner approve the identity/audience;
+never switch modes to bypass a user's denied access. Publication does not
+grant app approval, licensing or source permissions.
+
+This manual guide uses supplied instructions and observed UI paths from
+**November 17, 2026**, with Microsoft Learn references checked on that date.
+It is not a service-exported solution; compare current settings before applying
+authorized changes.
 
 ## Step 1 - Open the existing Studio agent
 
@@ -134,34 +243,7 @@ Analytics, relationship questions to Relationship, and mixed questions
 sequentially to both. The routing words are intent cues, not a deterministic
 keyword engine. Instructions do not add model measures or ontology edges.
 
-## Step 4 - Resolve funding if Preview is credit-blocked
-
-The user reported that Fabric tools were connected but Preview/test was
-blocked until PAYGO was enabled. An authorized administrator used:
-
-1. **Power Platform Admin Center > Licensing > Billing Plans > New Billing Plan**.
-2. Name **CopilotStudioPAYGO**; select the approved **Azure subscription**,
-   existing **Resource group**, and **Copilot Studio** meter/product (or
-   **Dataverse + Copilot Studio**, as shown in that portal).
-3. Associate the **actual environment containing this Studio agent** with the
-   plan and finish creation.
-4. Confirm the plan is **Enabled** and review **Licensing > Copilot Studio**;
-   the user's view showed **Billing Plans = 1**.
-5. Allow propagation, return to the agent, and start **New Chat**.
-
-**Expected result:** the environment has approved funding, and a new test
-conversation is no longer blocked for that funding reason. The user reported
-successful routing after these steps; it is not independently reproduced here.
-
-Current portal labels may instead show **Licensing > Pay-as-you-go plans**.
-A plan count alone does not establish environment association. A Copilot
-license alone does not guarantee newer-harness build/test credits. Use the
-organization's approved billing administrator and Azure resource-group access;
-creating a plan is a billable-resource change, not a repository operation.
-Do not hard-code IDs or promise ACR/MACC eligibility, specific charges or free
-end-user consumption.
-
-## Step 5 - Test Analytics, Relationship and a mixed request
+## Step 4 - Test Analytics, Relationship and a mixed request
 
 After **Save**, open **Preview** and start **New Chat**. Run bounded synthetic
 tests; inspect tool/run details where exposed instead of trusting a plausible
@@ -185,7 +267,7 @@ distinct. The Analytics prompt previously succeeded according to the user;
 these guides supply no fabricated patient, payer, ranking or expected number.
 Use **Evaluate**, where available, for additional questions before publication.
 
-## Step 6 - Publish to Teams and Microsoft 365 when authorized
+## Step 5 - Publish to Teams and Microsoft 365 when authorized
 
 For the documented tool-based experience:
 
@@ -216,7 +298,7 @@ agent. No Cowork channel or direct invocation is configured by these steps.
 | Wrong Fabric card selected | Choose **Fabric IQ Data MCP**, not the direct-ontology **Fabric IQ MCP (Preview)** |
 | One of the two agents is missing | Check published state, selected tenant/account and agent/source access; don't create a duplicate |
 | No tool call or wrong routing | Confirm both under **Build > Tools**, saved instructions and the configured tool descriptions; save and start a new chat |
-| Preview requests credits | Verify target environment funding, plan association and propagation in Step 4 |
+| Preview requests credits | Verify [funding readiness](#funding-readiness-and-reported-paygo-resolution), actual environment association, enabled plan and propagation; then start New Chat |
 | Fabric access error or 404 | Confirm the exact item and approved account with the owner; don't bypass access or retry identities |
 | Analytics works but relationship doesn't | Check the actual ontology path/bindings; don't invent a connection or migrate automatically |
 | Preview works but Teams/M365 doesn't | Check published version, individual channel toggles, user access and tenant app availability |
@@ -224,8 +306,7 @@ agent. No Cowork channel or direct invocation is configured by these steps.
 Keep private captures under gitignored `.local\`. Prompt privacy rules and memory
 settings are not security controls. Exact source/connection configuration,
 full model field selections, ontology traversal evidence and draft/published
-parity still require comparison in the actual environment; no cloud changes
-or live tests were performed for this documentation increment.
+parity require comparison in the actual environment.
 
 ## Microsoft references
 
@@ -235,3 +316,8 @@ Checked November 17, 2026:
 - [PAYGO setup and environment association](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up)
 - [Newer-harness usage-based billing](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview)
 - [Agent availability and assignment](https://learn.microsoft.com/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability)
+- [Fabric enablement and admin navigation](https://learn.microsoft.com/fabric/admin/fabric-switch)
+- [Fabric capacity and individual Power BI licensing](https://learn.microsoft.com/fabric/enterprise/licenses)
+- [Create a Fabric workspace and check workspace type/capacity](https://learn.microsoft.com/fabric/fundamentals/create-workspaces)
+- [Create or select a Studio environment](https://learn.microsoft.com/microsoft-copilot-studio/environments-first-run-experience)
+- [Power Platform environment roles](https://learn.microsoft.com/power-platform/admin/environments-overview)
