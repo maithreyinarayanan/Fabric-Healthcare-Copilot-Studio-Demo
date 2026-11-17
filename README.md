@@ -1,4 +1,41 @@
-# Healthcare Payer & Provider Data and AI Accelerator
+# Fabric Healthcare + Copilot Studio Demo
+
+## Start here: reuse the existing workspace
+
+This repository is being adapted to use **Copilot Studio as the orchestration
+and interaction layer over existing Fabric Data Agents**, without rebuilding
+the deployed healthcare workspace or connecting it to Git.
+
+The current user-reported design is **Healthcare Intelligence Agent** in
+Copilot Studio, published to **Teams + Microsoft 365**, with only
+**HealthcareAnalyticsAgent** and **HealthcareRelationshipAgent** exposed as
+Fabric tools. Analytics uses the **HealthcareDemoHLS semantic model only** for
+governed metrics; Relationship uses ontology paths for connected-record
+investigation, not independent joins or authoritative KPI calculations.
+Mixed requests use Analytics first, preserve its exact result and filters,
+then use Relationship and distinguish aggregate findings from bounded examples.
+These are user-reported configuration facts, not live verification.
+
+**First implementation increment:** [Analytics configuration baseline](copilot_studio/README.md)
+captures the user's November 17, 2026 instructions and selected/excluded model
+tables, with a manual comparison procedure for the existing agent. It is not
+a deployed agent definition, solution export, or complete Studio package.
+Exact Relationship/Studio instructions and published-state parity remain
+follow-up captures, not invented configurations.
+
+**Do not run the inherited launcher for this adoption path.** No deployment,
+data regeneration, ontology migration, Git synchronization, billing change or
+agent publication is required to read or compare this configuration. The
+working workspace may differ from the repository. Implementation belongs on
+`copilot-studio-integration`; `main` remains the reference baseline.
+
+## Inherited Fabric foundation reference
+
+The sections below retain the original **Healthcare Payer & Provider Data and AI
+Accelerator** documentation and attribution. They describe its broader
+Fabric/Foundry foundation, including optional new-workspace deployment and
+historical demo scenarios, not the current Studio setup contract. Foundry
+assets are retained unchanged, not required by the Analytics capture above.
 
 A deployable Microsoft Fabric and Microsoft Foundry solution for healthcare
 analytics, real-time operations, and grounded AI.
@@ -18,6 +55,8 @@ analytics, operational alerts, and AI-assisted investigation.
 
 | I want to... | Start here | Typical result |
 |---|---|---|
+| Reuse the existing workspace with Studio | [Analytics configuration baseline](copilot_studio/README.md) | Compare the existing semantic-model-only agent without redeploying |
+| Copy the supplied Analytics instructions | [User-supplied instructions](copilot_studio/analytics_agent_instructions.md) | Exact wording, with blank spacing normalized |
 | Deploy the Fabric solution | [Quick Start](#quick-start) | Lakehouses, pipelines, semantic model, dashboard, ontology, and data agents |
 | Present the healthcare scenarios | [Run a Demo](#run-a-demo) | A guided payer/provider story with tested questions |
 | Understand the flagship readmission scenario | [`POST_DISCHARGE_READMISSION_PREVENTION.md`](POST_DISCHARGE_READMISSION_PREVENTION.md) | An evidence-grounded post-discharge workflow and capability roadmap |
@@ -43,6 +82,10 @@ The default deployment creates a reusable healthcare analytics foundation:
 | Microsoft Foundry orchestrator | Fabric IQ, healthcare knowledge grounding, citations, and web search | Optional |
 
 ## Quick Start
+
+> **Inherited new-workspace deployment only.** This is not the existing-workspace
+> Studio adoption path. The launcher is unchanged in this increment and can
+> create, update or remove resources; do not run it against the working backend.
 
 ### Prerequisites
 
