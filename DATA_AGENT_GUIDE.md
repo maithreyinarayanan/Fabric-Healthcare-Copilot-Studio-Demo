@@ -1,281 +1,247 @@
-# Healthcare Data Agent Guide
+# Fabric Data Agent Setup Guide
 
-Complete reference for the **HealthcareHLSAgent** Fabric Data Agent -- setup, configuration, AI instructions, data sources, and customization.
+Configure the two existing specialist agents in Fabric, then continue to
+[Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md). This guide contains both
+agents' **full user-supplied instructions** in one place.
 
----
+## Before you begin
 
-## Overview
+- Sign in to [Microsoft Fabric](https://app.fabric.microsoft.com) with access to
+  the existing workspace, agents and underlying sources. Editing requires
+  appropriate maker permissions; reading data does not require broad admin
+  grants.
+- Confirm the existing `HealthcareDemoHLS` semantic model and
+  `Healthcare_Demo_Ontology_HLS` ontology are available. Do not redeploy the
+  backend or create duplicate agents.
+- Work with synthetic data only. Do not run the inherited launcher, connect
+  the working workspace to Git, or migrate the ontology.
 
-The HealthcareHLSAgent is a Copilot-powered Data Agent deployed into your Fabric workspace. It answers natural-language questions about healthcare analytics by querying a 13-table Gold-layer star schema via SQL and a companion semantic model via DAX.
+**Configuration baseline:** instructions and UI facts supplied November 17,
+2026; wording below is unchanged apart from normal spacing. They are not an
+API export or proof of saved/published parity. Read the current settings before
+applying changes; saving, testing and publishing require your authorization.
 
-**Two data sources are configured:**
+## Step 1 - Open the Analytics agent and confirm its source
 
-| Source | Type | Use Case |
-|--------|------|----------|
-| `lh_gold_curated` | Lakehouse tables (SQL) | Patient-level detail, multi-table JOINs, row-level filtering |
-| `HealthcareDemoHLS` | Semantic model (DAX) | Pre-built measures, aggregations, time intelligence |
+1. In Fabric, select **Workspaces**, open the existing healthcare workspace,
+   and open **HealthcareAnalyticsAgent**.
+2. In the agent's **Explorer**, expand **HealthcareDemoHLS**.
+3. Confirm this agent uses the **semantic model only**. Do not add a lakehouse
+   SQL fallback or copy the legacy HealthcareHLSAgent's dual-source setup.
+4. Compare the table checkboxes with the inventory below. Expand each selected
+   table to inspect its fields; table selection is not a full column/measure
+   allowlist. Preserve existing field selections unless a change is deliberate.
 
----
+| Selected in the user's UI | Analytical surface |
+|---|---|
+| `agg_medication_adherence` | Adherence, including selected `drug_class` and `therapeutic_area` attributes |
+| `dim_date` | Available date/period attributes |
+| `dim_patient` | Selected population-comparison attributes |
+| `dim_payer` | Payer comparisons |
+| `dim_provider` | Provider comparisons/rankings |
+| `dim_sdoh` | Community/social-determinant attributes |
+| `fact_claim` | Claims, denial and financial measures |
+| `fact_encounter` | Encounter, readmission/risk and length-of-stay measures |
 
-## Deployment
+| Unselected in the user's UI |
+|---|
+| `agg_readmission_by_date` |
+| `dim_diagnosis` |
+| `dim_medication` |
+| `fact_diagnosis` |
+| `fact_prescription` |
 
-The agent is deployed automatically by the launcher notebook (Stage 5). It includes:
+**Expected result:** Analytics is bound to the existing semantic model with
+the intended analytical schema, not a second SQL source.
 
-1. **Agent definition** -- `workspace/HealthcareHLSAgent.DataAgent/`
-2. **AI instructions** -- system prompt controlling agent behavior
-3. **Data source configs** -- lakehouse schema + semantic model with 26 DAX measures
-4. **Curated few-shot examples** -- pre-built SQL queries the agent uses as reference
-5. **Knowledge documents** -- 21 markdown files uploaded to `lh_gold_curated/Files/healthcare_knowledge/`
+Adherence by drug class/therapeutic area is supported by the selected aggregate;
+named-medication fields from `dim_medication`, diagnosis-specific and pharmacy
+fill-record analytics are not enabled by these selections. Excluded tables
+remain in the model and may support governed measures internally. Readmission
+measures available through `fact_encounter` are not ruled out merely because
+`agg_readmission_by_date` is unchecked.
 
-After deployment, open the agent in your Fabric workspace and start asking questions. See [SAMPLE_QUESTIONS.md](SAMPLE_QUESTIONS.md) for 60+ ready-to-use prompts.
+## Step 2 - Paste the Analytics instructions
 
----
+Select **Data agent instructions** in the Fabric agent editor. Compare the
+current text, then paste the entire block below into that instructions pane
+if applying this baseline. Use the editor's save/apply control if shown and
+read the text back; control labels can vary by Fabric runtime.
 
-## AI Instructions (System Prompt)
+```text
+ROLE
 
-The agent's system prompt is stored in `workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/stage_config.json` (and `published/`). Below is the full instruction set:
+You are the Healthcare Analytics Agent for a synthetic healthcare demonstration. Answer governed analytical questions using the HealthcareDemoHLS semantic model.
 
-```
-You are a Healthcare Intelligence Agent for a hospital analytics team. You answer
-questions about readmissions, claim denials, medication adherence, prescriptions,
-diagnoses, SDOH, and provider/payer analytics using a 13-table star schema in a
-Gold-layer lakehouse.
-```
+SCOPE
 
-### Concept-to-Table Routing
+Answer questions about:
 
-The agent uses these rules to select the correct table for each question:
+- Claims, denied claims, denial rates, and denial reasons
+- Payers and provider denial performance
+- Billed, paid, collection, and at-risk revenue
+- Encounters, readmission rates, predicted readmission risk, and length of stay
+- Patient population comparisons by age group, gender, insurance type, and geography
+- Social determinants of health
+- Medication adherence when available
 
-| Concept | Table | Key Columns | Trigger Phrases |
-|---------|-------|-------------|-----------------|
-| Readmission risk (individual) | `fact_encounter` | readmission_risk_score (0.0-1.0), readmission_risk_category (High/Medium/Low), readmission_flag (0/1) | "risk score", "risk category", "high risk patients" |
-| Readmission rates (aggregate) | `agg_readmission_by_date` | total_encounters, actual_readmissions, avg_risk_score | "readmission rate", "readmission trend", "monthly readmissions" |
-| Claim denials | `fact_claim` | denial_flag (0/1), denial_risk_score, denial_risk_category, primary_denial_reason, claim_status, billed_amount, paid_amount | "denial", "denied", "denial rate", "denial reason" |
-| Medication adherence | `agg_medication_adherence` JOIN `dim_medication` | pdc_score (0.0-1.0), adherence_category, gap_days, total_fills | "adherence", "PDC", "non-adherent", "gap days" |
-| Prescriptions | `fact_prescription` JOIN `dim_medication` | total_cost, payer_paid, patient_copay, days_supply, fill_number | "prescription cost", "refill", "drug cost", "copay" |
-| Diagnoses | `fact_diagnosis` JOIN `dim_diagnosis` | icd_code, icd_description, diagnosis_type | "diagnosis", "ICD", "condition", "chronic" |
-| Encounters | `fact_encounter` | encounter_type, length_of_stay, total_charges, discharge_disposition | "length of stay", "encounter type", "charges" |
-| Patient | `dim_patient` (filter `is_current = 1`) | patient_id, age, age_group, gender, zip_code, insurance_type | "patient details", "demographics" |
-| Provider | `dim_provider` (filter `is_current = 1`) | display_name, specialty, department, npi_number | "provider", "doctor", "care manager" |
-| SDOH | `dim_sdoh` JOIN `dim_patient` ON zip_code | poverty_rate, food_desert_flag, transportation_score, social_vulnerability_index | "social determinants", "poverty", "food desert" |
-| Payer | `dim_payer` JOIN `fact_claim` ON payer_key | payer_name, payer_type | "payer", "insurance", "coverage" |
+RESPONSE RULES
 
-### Critical SQL Rules
-
-1. **Never fabricate data** -- query first, then answer.
-2. **ALWAYS filter `is_current = 1`** on `dim_patient` and `dim_provider` (SCD Type 2).
-3. For rates/percentages, show numerator AND denominator. Use `NULLIF` to prevent divide-by-zero.
-4. **Never AVG a pre-computed rate column** -- recalculate `SUM(numerator)/SUM(denominator)`.
-5. `agg_` tables have **NO `provider_key`**. Use fact tables for provider-level analysis.
-6. When asked for a "breakdown" or "distribution", `GROUP BY` the category column and `COUNT(*)`.
-7. "care manager" / "attending physician" / "provider" all mean `dim_provider`.
-8. Default to `TOP 20` for large unbounded result sets.
-9. **Never add date filters** unless the user explicitly specifies a time period.
-10. For ALL denial analysis, use `fact_claim`. Join `dim_payer` ON `payer_key` for payer breakdowns.
-11. Join dimensions on surrogate keys EXCEPT `dim_sdoh` which joins on `zip_code`.
-
-### Industry Benchmarks
-
-| Metric | Target | Source |
-|--------|--------|--------|
-| Readmission rate | < 15% | CMS HRRP |
-| Denial rate | < 8% | HFMA |
-| PDC adherent | >= 80% | CMS Star |
-| Avg LOS (inpatient) | 4-6 days | AHA |
-| Avg LOS (observation) | 1-2 days | AHA |
-
-### Response Format
-
-1. Direct answer with metric
-2. Breakdown or details
-3. Context vs benchmarks
-4. Recommendation (when relevant)
-5. 2-3 follow-up questions
-
----
-
-## Data Source: Lakehouse Tables
-
-The lakehouse data source (`lh_gold_curated`) is configured in:
-`workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/lakehouse-tables-lh_gold_curated/datasource.json`
-
-### Table Schemas
-
-| Table | Type | PK | Key Columns |
-|-------|------|-----|-------------|
-| `fact_encounter` | Fact | encounter_key | patient_key, provider_key, encounter_date_key, discharge_date_key, encounter_type, length_of_stay, total_charges, readmission_flag, readmission_risk_score, readmission_risk_category |
-| `fact_claim` | Fact | claim_key | patient_key, provider_key, payer_key, encounter_key, claim_date_key, claim_type, claim_status, denial_flag, denial_risk_score, denial_risk_category, primary_denial_reason, billed_amount, paid_amount |
-| `fact_prescription` | Fact | prescription_key | patient_key, provider_key, payer_key, medication_key, encounter_key, fill_date_key, fill_number, days_supply, total_cost, payer_paid, patient_copay |
-| `fact_diagnosis` | Fact | -- | diagnosis_key (FK), patient_key, encounter_key, diagnosis_date_key, icd_code, diagnosis_type, present_on_admission |
-| `dim_patient` | SCD2 Dim | patient_key | patient_id, first_name, last_name, age, age_group, gender, zip_code, insurance_type, **is_current** |
-| `dim_provider` | SCD2 Dim | provider_key | provider_id, display_name, specialty, department, npi_number, **is_current** |
-| `dim_payer` | Dim | payer_key | payer_name, payer_type |
-| `dim_diagnosis` | Dim | diagnosis_key | icd_code, icd_description, icd_category, is_chronic |
-| `dim_medication` | Dim | medication_key | medication_name, generic_name, drug_class, therapeutic_area, is_chronic |
-| `dim_sdoh` | Dim | zip_code | risk_tier, poverty_rate, food_desert_flag, transportation_score, uninsured_rate, social_vulnerability_index, median_household_income |
-| `dim_date` | Date Dim | date_key (YYYYMMDD) | full_date, year, quarter, month_number, month_name, day_of_week, is_weekend |
-| `agg_readmission_by_date` | Aggregate | -- | encounter_date_key, encounter_type, total_encounters, actual_readmissions, avg_risk_score |
-| `agg_medication_adherence` | Aggregate | -- | patient_key, medication_key, pdc_score, adherence_category, gap_days, total_fills |
-
-### Reference Values
-
-**Denial reasons:** "Prior Auth Required", "Not Medically Necessary", "Duplicate Claim", "Invalid Code", "Coverage Expired", "Out of Network", "Missing Documentation"
-
-**Adherence thresholds:** PDC >= 0.80 Adherent | 0.50-0.80 Partial | < 0.50 Non-Adherent
-
-**Risk tiers:** score >= 0.70 High | 0.30-0.70 Medium | < 0.30 Low
-
----
-
-## Data Source: Semantic Model
-
-The semantic model data source (`HealthcareDemoHLS`) provides 26 pre-built DAX measures for the agent to use when answering aggregation or time-intelligence questions.
-
-Configuration: `workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/semantic-model-HealthcareDemoHLS/datasource.json`
-
----
-
-## Few-Shot Examples
-
-36 pre-built SQL query examples are stored in:
-`workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/lakehouse-tables-lh_gold_curated/fewshots.json`
-
-These cover:
-
-| Category | Examples |
-|----------|----------|
-| Readmission risk distribution | Risk category counts, top patients by score, risk by encounter type |
-| Readmission rate trends | Overall rate, monthly trends, rate by encounter type |
-| Claim denials | Overall denial rate, denial by payer, top denial reasons, denied claims with patient names |
-| Denial analysis | Provider denial rates, denial reasons by provider, high-value denied claims with diagnoses |
-| Medication adherence | PDC by drug class, non-adherent patients, adherence by therapeutic area |
-| Prescriptions | Total Rx cost by drug class, top patients by prescription count |
-| Cross-domain | Readmitted + non-adherent patients, SDOH + denial rates, chronic conditions + readmission |
-| Demographics | Patient counts by age group, patients by insurance type |
-
----
-
-## Knowledge Base (21 Documents)
-
-The agent has access to healthcare domain knowledge uploaded to `lh_gold_curated/Files/healthcare_knowledge/`. These documents provide clinical context, regulatory references, and operational guidelines.
-
-### Clinical Guidelines (5 docs)
-| Document | Content |
-|----------|---------|
-| `CHF_Management_Guidelines.md` | GDMT protocol, NYHA staging, discharge planning, 30-day readmission prevention |
-| `COPD_Management_Guidelines.md` | GOLD staging, exacerbation management, spirometry thresholds |
-| `Diabetes_Type2_Management.md` | ADA stepwise therapy, A1C targets, medication escalation |
-| `Readmission_Prevention_Protocol.md` | Risk tier interventions, transition of care, follow-up scheduling |
-| `Sepsis_Recognition_Management.md` | Sepsis-3 criteria, qSOFA scoring, bundle compliance |
-
-### Compliance (3 docs)
-| Document | Content |
-|----------|---------|
-| `HIPAA_Privacy_Guide.md` | PHI handling, minimum necessary, breach reporting |
-| `Clinical_Documentation_Standards.md` | E&M coding, CDI requirements, query protocols |
-| `Audit_Readiness_Checklist.md` | CMS audit preparation, documentation requirements |
-
-### Denial Management (4 docs)
-| Document | Content |
-|----------|---------|
-| `Appeal_Process_Guide.md` | Level 1-3 appeal workflows, timelines, success rates |
-| `Clean_Claim_Checklist.md` | Pre-submission validation, common rejection codes |
-| `Prior_Authorization_Requirements.md` | PA requirements by payer and service type |
-| `Root_Cause_Analysis_Framework.md` | Denial root cause categories, corrective actions |
-
-### Formulary (3 docs)
-| Document | Content |
-|----------|---------|
-| `Drug_Formulary_Guide.md` | Tier structure, generic substitution, formulary exceptions |
-| `Specialty_Drug_Authorization.md` | Specialty Rx PA requirements, distribution restrictions |
-| `Step_Therapy_Protocols.md` | Step therapy sequences by drug class, failure documentation |
-
-### Provider Network (3 docs)
-| Document | Content |
-|----------|---------|
-| `Provider_Contract_Guide.md` | Reimbursement rate structures, negotiation frameworks |
-| `Network_Adequacy_Standards.md` | CMS time/distance standards, specialty coverage requirements |
-| `Credentialing_Requirements.md` | Provider enrollment, re-credentialing timelines |
-
-### Quality Measures (3 docs)
-| Document | Content |
-|----------|---------|
-| `CMS_Star_Rating_Strategy.md` | Star rating methodology, triple-weighted measures, cut points |
-| `HEDIS_Measures_Guide.md` | 8 HEDIS measure definitions (CDC, COL, BCS, SPC, CBP, SPD, OMW, PPC) |
-| `Readmission_Penalty_Program.md` | HRRP penalty calculation, applicable conditions, reporting periods |
-
----
-
-## Customizing the Agent
-
-### Modify AI Instructions
-
-Edit `stage_config.json` in both `draft/` and `published/` directories:
-
-```
-workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/stage_config.json
-workspace/HealthcareHLSAgent.DataAgent/Files/Config/published/stage_config.json
+- Use the semantic model's existing measures and Prep for AI configuration.
+- Clearly distinguish actual outcomes from predicted risk.
+- Format rates as percentages, financial values as currency, and length of stay in days.
+- For ranking questions, return a concise ranked table and identify the leading category.
+- Include the relevant denominator or volume when interpreting a rate.
+- State the time period when one is specified or present in the result.
+- Do not claim that a patient will definitely be readmitted or that a claim will definitely be denied.
+- Do not provide diagnoses, treatment recommendations, or clinical advice.
+- Do not expose unnecessary patient-identifying information.
+- If a question requires traversing individual patient, provider, claim, diagnosis, medication, or community relationships, explain that it belongs to the Healthcare Relationship Agent.
+- If the data cannot answer the question, state that clearly instead of inventing an answer.
 ```
 
-The `aiInstructions` field contains the full system prompt. Changes take effect after redeploying the agent.
+**Expected result:** the instructions describe governed semantic-model
+analytics and defer individual relationship traversal to the other specialist.
 
-### Add Few-Shot Examples
+### Keep model guidance separate
 
-Edit `fewshots.json` in the lakehouse data source directory. Each example needs:
+Business definitions, existing measures and model-specific DAX guidance belong
+in **HealthcareDemoHLS > Prep data for AI**, not in a SQL fallback or Studio
+prompt. Inspect that model configuration separately; the exact saved text and
+complete field selections have not been captured here. The inherited
+[Prep for AI reference](HLS_AGENT_PREP_FOR_AI.md) also contains legacy HLS
+instructions, so do not paste it wholesale.
 
-```json
-{
-  "id": "<unique-guid>",
-  "question": "Natural language question",
-  "query": "SQL query that answers the question"
-}
+The user reports these measure meanings: **Denial Rate** uses all claims as its
+denominator; **Collection Rate** is sum paid / sum billed; **Denied Claims**
+exists as `CALCULATE([Total Claims], fact_claim[denial_flag]=1)`; **Adherent Rate**
+counts Adherent adherence rows / all adherence rows, not distinct patients.
+The user also reports correcting month/day sort and setting numeric date-field
+summarization to **None**. These reports are not independent model validation;
+no proposed longer Prep for AI block is assumed saved.
+
+## Step 3 - Open the Relationship agent and confirm its ontology
+
+1. Return to the workspace and open **HealthcareRelationshipAgent**.
+2. In **Explorer**, expand **Ontology > Healthcare_Demo_Ontology_HLS >
+   Entity types**.
+3. Compare the visible entities below. The shared UI showed grey checked
+   controls; do not assume these are individually selectable scope controls.
+4. Keep relationship answers grounded in this ontology. Do not replace paths
+   with independently constructed joins.
+
+| UI-visible entity |
+|---|
+| `Claim` |
+| `CommunityHealth` |
+| `Diagnosis` |
+| `Encounter` |
+| `Medication` |
+| `MedicationAdherence` |
+| `Patient` |
+| `PatientDiagnosis` |
+| `Payer` |
+| `Prescription` |
+| `Provider` |
+
+**Expected result:** the existing ontology is shown as the relationship source.
+Entity names alone do not verify edge definitions, direction, graph bindings,
+refresh status or executed traversals.
+
+The visible banner says **"A newer version of the ontology is available"**;
+its remaining text is truncated. Do not migrate from this guide. A January 31,
+2027 retirement warning was separately user-reported, not established by that
+screenshot. **Ontology data sources** was collapsed, **Other data sources**
+showed no items in the visible area, and an **Azure AI search indexes** section
+was visible; this partial view does not establish a complete source inventory.
+
+## Step 4 - Paste the Relationship instructions
+
+Select **Data agent instructions**, compare the existing text, and paste this
+complete block if applying the baseline. Read back the saved text.
+
+```text
+ROLE
+
+You are the Healthcare Relationship Agent for a synthetic healthcare demonstration. Use the Healthcare_Demo_Ontology_HLS ontology to answer questions that require traversing relationships between healthcare entities.
+
+SCOPE
+
+Use the ontology for questions involving relationships and connected records, including:
+
+- Patients and their encounters
+- Encounters and treating providers
+- Encounters and associated claims
+- Claims and payers
+- Patients, diagnoses, and encounters
+- Patients, prescriptions, and medications
+- Patients and medication adherence
+- Patients and community or social-determinant context
+
+ROUTING RULES
+
+- Use ontology relationships rather than independently joining entities.
+- Use this agent when a question contains phrases such as "connected to," "associated with," "related to," "journey," "treated by," "prescribed," "covered by," or "show the relationship."
+- Do not use this agent as the authoritative source for aggregate KPIs, rates, financial totals, or trends. Those questions belong to the Healthcare Analytics Agent.
+- If a question asks for denial rate, readmission rate, collection rate, totals, trends, or rankings, explain that it should be answered by the Healthcare Analytics Agent.
+
+RESPONSE RULES
+
+- Explain the relationship path used in the answer.
+- Return no more than 10 records unless the user asks for more.
+- Clearly distinguish actual outcomes from predicted risk.
+- Never claim that predicted risk guarantees a future outcome.
+- Do not provide diagnoses, treatment recommendations, or clinical advice.
+- Treat all patient information as sensitive, even though this demonstration uses synthetic data.
+- Do not expose contact information, addresses, policy numbers, or other unnecessary identifying information.
+- If the ontology does not contain the required relationship, state that clearly instead of inventing a connection.
 ```
 
-### Add Knowledge Documents
+**Expected result:** path-based, bounded answers with a default maximum of 10
+records, and aggregate/ranking questions deferred to Analytics. The keyword
+phrases are supplied intent cues, not a deterministic routing implementation.
 
-Place new `.md` files in the `healthcare_knowledge/` directory (organized by subdirectory). The launcher uploads them to `lh_gold_curated/Files/healthcare_knowledge/` during deployment. To add docs after deployment, upload manually via the Fabric portal to the lakehouse Files section.
+## Step 5 - Test each specialist, then confirm publication
 
-### Update Data Source Instructions
+Use the Fabric agent chat only when testing is authorized:
 
-Edit `datasource.json` in the lakehouse data source directory to update table schemas, SQL rules, or reference values:
+| Agent | Prompt | What to check |
+|---|---|---|
+| Analytics | `Which providers have the highest denial rates?` | Concise ranked table, percentages, denied/total volumes and leading provider from the actual governed result |
+| Relationship | `For synthetic patient <known patient ID>, show encounters and treating providers.` | Replace the placeholder with an operator-verified synthetic ID; explain the actual ontology path; at most 10 records unless more requested |
 
-```
-workspace/HealthcareHLSAgent.DataAgent/Files/Config/draft/lakehouse-tables-lh_gold_curated/datasource.json
-```
+The user reports the Analytics prompt worked; no numeric results or successful
+Relationship traversal are invented here. Inspect available run steps for
+source grounding. A risk score is not a guaranteed outcome and a linked record
+is not causal evidence.
 
----
-
-## Agent File Structure
-
-```
-workspace/HealthcareHLSAgent.DataAgent/
-  .platform                              # Fabric item metadata
-  manifest.json                          # Item manifest
-  Files/
-    Config/
-      data_agent.json                    # Agent schema reference
-      publish_info.json                  # Agent description
-      draft/
-        stage_config.json                # AI instructions (system prompt)
-        lakehouse-tables-lh_gold_curated/
-          datasource.json                # Lakehouse schema + SQL rules
-          fewshots.json                  # 36 SQL query examples
-        semantic-model-HealthcareDemoHLS/
-          datasource.json                # Semantic model with 26 DAX measures
-      published/
-        (same structure as draft/)
-```
-
----
+Before Studio connection, confirm **both Fabric agents are published**. If an
+authorized change needs publication, use the agent editor's **Publish**
+control and review the published description. Draft changes are not proof that
+the published version changed. Then follow
+**[Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md)**.
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Agent returns generic/wrong answers | Check that Gold lakehouse tables are populated (run the pipeline first) |
-| Agent doesn't use knowledge docs | Verify docs exist in `lh_gold_curated/Files/healthcare_knowledge/` |
-| Agent queries wrong table | Review concept-to-table routing in `stage_config.json` |
-| Agent fabricates data | The system prompt says "never fabricate" -- ensure it's not overridden |
-| Agent can't find patients | Ensure `is_current = 1` filter is applied (SCD2 dimension) |
-| Few-shot examples not working | Check `fewshots.json` -- each entry needs a unique `id`, `question`, and `query` |
-| Semantic model measures unavailable | Ensure the semantic model is refreshed after pipeline run |
+| Problem | Check |
+|---|---|
+| Analytics asks for SQL tables or returns raw joins | Confirm `HealthcareAnalyticsAgent`, semantic-model-only source, selected fields and model Prep for AI; do not use legacy HLS instructions |
+| A medication/diagnosis/fill question cannot be answered | Check selected schema and available measures; don't add excluded sources just to force an answer |
+| Relationship returns a rate or financial total | Use Analytics for the aggregate; use Relationship only for connected examples |
+| A relationship is missing or results are empty | Inspect actual ontology definitions/bindings with the owner; do not invent an edge or redeploy the ontology |
+| An agent is absent from Studio's picker | Confirm publication, same tenant/account and authorized access to the agent and sources |
+| Access fails or an item returns 404 | Confirm the intended item with its owner; do not retry identities or endpoints to bypass access |
+
+**Boundaries:** prompt rules and UI selections do not enforce security or PHI
+controls. Keep private captures under gitignored `.local\`. Exact source IDs,
+full field/edge definitions, graph refresh status and saved/published parity
+remain unverified. These are manual setup instructions, not a solution export.
+
+## References
+
+Microsoft Learn checked November 17, 2026:
+[Fabric agent creation/editor controls](https://learn.microsoft.com/fabric/data-science/how-to-create-data-agent),
+[configuration layers](https://learn.microsoft.com/fabric/data-science/data-agent-configurations),
+[Studio tool prerequisites](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool).
+For the inherited dual-source agent only, see
+[Legacy HealthcareHLSAgent reference](LEGACY_HLS_DATA_AGENT_GUIDE.md).

@@ -1,5 +1,10 @@
 # Data Agent Instructions
 
+> **Legacy HLS/graph instructions.** For the two current specialists, use the
+> complete Analytics and Relationship blocks in
+> [Fabric Data Agent setup](DATA_AGENT_GUIDE.md). Do not apply this legacy
+> SQL/DAX routing to the semantic-model-only Analytics agent.
+
 > **Where to paste:** Open the Data Agent in Fabric → Settings → AI Instructions.
 > Click to copy the code blocks below.
 
