@@ -46,7 +46,7 @@
 # │  └──────────────┘   └──────────────┘   └──────────────────────┘   │
 # │                                                                    │
 # │  ┌──────────────┐   ┌──────────────┐   ┌──────────────────────┐   │
-# │  │ Action Router │──▶│ Foundry/     │──▶│ Downstream Systems   │   │
+# │  │ Action Router │──▶│ Activator/   │──▶│ Downstream Systems   │   │
 # │  │ (rule-based + │   │ Reflex       │   │ (SIU, EHR, CM,      │   │
 # │  │  AI-assisted) │   │ Triggers     │   │  Payer portals)      │   │
 # │  └──────────────┘   └──────────────┘   └──────────────────────┘   │
@@ -54,8 +54,8 @@
 # ```
 # 
 # ### Integration Points
-# - **Azure AI Foundry Agent:** Natural language interface for ops teams
-#   ("What are today's top 10 priorities across all alert types?")
+# - **Optional RTI agent surface:** separately configured natural-language
+#   interface for ops teams; not connected by the two-tool Studio walkthrough
 # - **Fabric Data Activator (Reflex):** Event-driven triggers for automated routing
 # - **Microsoft Teams:** Alert notifications via webhook or Power Automate
 # - **Power BI Real-Time Dashboard:** Operational KPI tiles (alert volume, SLA, freshness)
@@ -479,12 +479,12 @@ print("    - CRITICAL high-cost → Care management referral")
 print("    - All CRITICAL → Teams webhook notification")
 print("    - Fabric Data Activator (Reflex) integration")
 print()
-print("  Module 4: Foundry Agent Integration")
+print("  Module 4: Optional RTI Agent Integration")
 print("    - Natural language ops: 'What are today's top 10 priorities?'")
 print("    - KQL tool access for real-time + Gold SQL for historical context")
 print()
 print("  To implement: Replace [STUB] sections with live KQL queries,")
-print("  configure Teams webhook, set up Reflex triggers, deploy Foundry agent.")
+print("  configure Teams webhook, set up Reflex triggers, configure an RTI agent.")
 print("=" * 70)
 
 # METADATA **{"language":"python"}**

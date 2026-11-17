@@ -434,11 +434,12 @@ RTI Streaming Notebooks
         │
         ├──► RTI Dashboard (human monitoring — this guide)
         │
-        ├──► Fabric Data Agent / Graph (contextual queries)
+        ├──► Optional RTI data-agent surface (separate configuration)
         │
-        ├──► Foundry AI Agent (natural language recommendations)
-        │
-        └──► Operations Agent / Activator (automated alerts)
+        └──► Operations scaffolding / Activator (delivery requires setup)
 ```
 
-> **Streaming detects the signal. The graph connects the context. The AI agent recommends the action. The dashboard gives humans the visibility to verify and intervene.**
+The two-specialist Studio walkthrough does not automatically connect to this
+KQL database. Keep RTI separate from the semantic-model-only Analytics source;
+see [the current architecture](README.md#architecture). Scoring/alerts are
+synthetic operational signals, not clinical recommendations or proven fraud.
