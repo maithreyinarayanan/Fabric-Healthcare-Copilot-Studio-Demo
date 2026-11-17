@@ -34,3 +34,6 @@ foundry_agent/.foundry/
 
 # Temp fix/debug scripts
 _scratch/
+
+# Private configuration comparisons and UI captures; never commit live identifiers
+.local/
