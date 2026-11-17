@@ -16,11 +16,13 @@ Mixed requests use Analytics first, preserve its exact result and filters,
 then use Relationship and distinguish aggregate findings from bounded examples.
 These are user-reported configuration facts, not live verification.
 
-**First implementation increment:** [Analytics configuration baseline](copilot_studio/README.md)
-captures the user's November 17, 2026 instructions and selected/excluded model
-tables, with a manual comparison procedure for the existing agent. It is not
-a deployed agent definition, solution export, or complete Studio package.
-Exact Relationship/Studio instructions and published-state parity remain
+**Configuration captures:** [Analytics baseline](copilot_studio/README.md) records
+the user's November 17, 2026 instructions and selected/excluded model tables;
+[Relationship baseline](copilot_studio/relationship_agent.md) records the supplied
+ontology-agent instructions and UI-visible entities. Both include manual
+comparison procedures for the existing agents. They are not deployed agent
+definitions, solution exports, or a complete Studio package. Exact Studio
+orchestrator instructions, source bindings and published-state parity remain
 follow-up captures, not invented configurations.
 
 **Do not run the inherited launcher for this adoption path.** No deployment,
@@ -35,7 +37,7 @@ The sections below retain the original **Healthcare Payer & Provider Data and AI
 Accelerator** documentation and attribution. They describe its broader
 Fabric/Foundry foundation, including optional new-workspace deployment and
 historical demo scenarios, not the current Studio setup contract. Foundry
-assets are retained unchanged, not required by the Analytics capture above.
+assets are retained unchanged, not required by the specialist captures above.
 
 A deployable Microsoft Fabric and Microsoft Foundry solution for healthcare
 analytics, real-time operations, and grounded AI.
@@ -57,6 +59,8 @@ analytics, operational alerts, and AI-assisted investigation.
 |---|---|---|
 | Reuse the existing workspace with Studio | [Analytics configuration baseline](copilot_studio/README.md) | Compare the existing semantic-model-only agent without redeploying |
 | Copy the supplied Analytics instructions | [User-supplied instructions](copilot_studio/analytics_agent_instructions.md) | Exact wording, with blank spacing normalized |
+| Compare the existing Relationship agent | [Relationship configuration baseline](copilot_studio/relationship_agent.md) | Review ontology intent and visible entities without migrating |
+| Copy the supplied Relationship instructions | [User-supplied Relationship instructions](copilot_studio/relationship_agent_instructions.md) | Exact wording, with blank spacing normalized |
 | Deploy the Fabric solution | [Quick Start](#quick-start) | Lakehouses, pipelines, semantic model, dashboard, ontology, and data agents |
 | Present the healthcare scenarios | [Run a Demo](#run-a-demo) | A guided payer/provider story with tested questions |
 | Understand the flagship readmission scenario | [`POST_DISCHARGE_READMISSION_PREVENTION.md`](POST_DISCHARGE_READMISSION_PREVENTION.md) | An evidence-grounded post-discharge workflow and capability roadmap |

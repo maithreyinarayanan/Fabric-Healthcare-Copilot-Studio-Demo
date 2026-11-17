@@ -1,5 +1,10 @@
 # Healthcare Analytics Agent: supplied configuration baseline
 
+Related capture: [Healthcare Relationship Agent](relationship_agent.md), including
+its [user-supplied instructions](relationship_agent_instructions.md) and visible
+ontology entities. These are separate specialist configurations; neither
+instruction block substitutes for the Studio orchestrator's instructions.
+
 **Provenance: user-shared instructions and UI selection facts, November 17,
 2026.** The [instructions](analytics_agent_instructions.md) preserve the user's
 wording; only excessive blank spacing was normalized. The table inventory below
@@ -69,7 +74,8 @@ statement does not establish that an unavailable field or measure is exposed.
 
 Relationship traversal belongs to **HealthcareRelationshipAgent**, using its
 ontology relationships rather than independently reconstructed joins. Its
-exact saved instructions and bindings are not captured by this increment.
+[supplied instructions and visible entities](relationship_agent.md) are captured
+separately; exact source bindings and saved/published parity remain unverified.
 
 ## Keep the configuration layers separate
 
@@ -77,7 +83,7 @@ exact saved instructions and bindings are not captured by this increment.
 |---|---|---|
 | `HealthcareDemoHLS` model / Prep for AI | Business definitions, existing measures, model-specific DAX guidance and analytical schema | Exact current saved text and full field selections not established here |
 | Fabric `HealthcareAnalyticsAgent` | Semantic-model source, analytical scope and response rules | User-supplied instructions and table-level UI selection captured |
-| Fabric `HealthcareRelationshipAgent` | Ontology-grounded relationship paths and bounded examples | User-reported specialist; full configuration is a later capture |
+| Fabric `HealthcareRelationshipAgent` | Ontology-grounded relationship paths and bounded examples | [Supplied instructions and UI-visible entities](relationship_agent.md) captured; full bindings and saved/published parity unverified |
 | Copilot Studio `Healthcare Intelligence Agent` | Route intent; Analytics first for mixed requests, preserve exact result/filter scope, then Relationship; combine without treating examples as aggregates | User-reported working pattern; exact saved instructions are a later capture |
 
 The inherited [Prep for AI guide](../HLS_AGENT_PREP_FOR_AI.md) is a useful
@@ -147,6 +153,7 @@ PHI enforcement. Use synthetic data, minimize identifiers, and do not infer
 causation, certainty, diagnosis or clinical recommendations from model results.
 
 Remaining unknowns are exact column/measure selections, current saved Prep for
-AI, source IDs, draft/published parity, and full Relationship/Studio instructions.
+AI, source IDs, draft/published parity, full Relationship source configuration,
+and exact Studio orchestrator instructions.
 They do not prevent preserving this concrete Analytics baseline now. No solution
 export, cloud deployment, ontology migration or live validation is claimed.
