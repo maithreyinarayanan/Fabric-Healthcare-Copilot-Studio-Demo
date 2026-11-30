@@ -81,6 +81,7 @@ An ontology entity's presence likewise does not prove a particular path works.
 |---|---|---|
 | Specialist configuration | [DATA_AGENT_GUIDE.md](DATA_AGENT_GUIDE.md) | Source selection, both full supplied instruction blocks, tests and troubleshooting |
 | Studio experience | [COPILOT_STUDIO_SETUP_GUIDE.md](COPILOT_STUDIO_SETUP_GUIDE.md) | Prerequisites/PAYGO, exact tool-picker path, full orchestration instructions, tests and channel publication |
+| Packaged Studio agents | [Fabric MCS Demos solutions and onboarding](solutions/FabricMCSDemos/README.md) | Managed/unmanaged exports for Revenue Cycle Briefing Agent, Quality Performance Advisor and Pharmacy Adherence Advisor; agent information, Build/Preview screenshots, briefing/report skills and confirmed Outlook email |
 | Fabric data engineering | `workspace\` lakehouses, generation/ETL notebooks and pipelines | Retained foundation; reuse the deployed version for the core walkthrough |
 | Semantic model and reporting | `workspace\HealthcareDemoHLS.SemanticModel\`, report assets and [Power BI guide](POWERBI_DASHBOARD_GUIDE.md) | Governed measures, Direct Lake model and dashboard |
 | Model AI preparation | [HLS_AGENT_PREP_FOR_AI.md](HLS_AGENT_PREP_FOR_AI.md) | Model-owner reference for AI schema/business guidance; separate from specialist prompts |
@@ -91,15 +92,19 @@ An ontology entity's presence likewise does not prove a particular path works.
 | Healthcare reference material | `healthcare_knowledge\` | Inherited synthetic policy examples, not configured Studio knowledge or clinical authority |
 
 The Fabric definitions and deployment helpers are source controlled. **The two
-specialists and Studio agent are configured manually using the guides**; this
-repository does not include a service-exported Studio solution or an automated
-deployment of the complete current experience.
+specialists and Healthcare Intelligence Agent are configured manually using the
+guides**; there is no automated deployment of that complete two-specialist
+experience. The separate [Fabric MCS Demos packages](solutions/FabricMCSDemos/README.md)
+contain three exported Studio agents using only HealthcareAnalyticsAgent.
+Import requires approved policies/funding, target connections and Fabric item
+rebinding, and validation; the exports request publication on import.
 
 ## Quick Start
 
 | Your starting point | Path |
 |---|---|
 | Fabric foundation already deployed | Skip **Deploy Fabric Core** below; follow [existing-workspace setup](#setup-order-reuse-an-existing-workspace) |
+| Existing Analytics agent; want packaged briefing/report agents | Follow [solution onboarding](solutions/FabricMCSDemos/README.md); no ontology/Relationship agent is required for this separate path |
 | No Fabric workspace/capacity or Studio environment yet | Complete [readiness and administrator handoff](COPILOT_STUDIO_SETUP_GUIDE.md#starting-with-no-fabric-or-studio-setup), then the new empty-workspace deployment below |
 | New isolated foundation, no command-line setup | Import the launcher in Fabric after reviewing its configuration; specialist/Studio configuration follows separately |
 

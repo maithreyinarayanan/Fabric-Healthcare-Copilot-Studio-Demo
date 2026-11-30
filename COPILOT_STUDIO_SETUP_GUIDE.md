@@ -9,6 +9,13 @@ to **Teams + Microsoft 365**.
 No separate search deployment, workspace Git connection or ontology migration
 is needed for this path.
 
+**Prefer a solution import?** The separate [Fabric MCS Demos onboarding guide](solutions/FabricMCSDemos/README.md)
+provides managed/unmanaged exports for three briefing/report agents using only
+HealthcareAnalyticsAgent plus confirmed Outlook email. It covers connector
+policies, current PPAC/MAC funding precedence, source-item rebinding and the
+exports' publish-on-import warning. It does not replace this manual
+two-specialist design or provision its Fabric backend.
+
 ## Prerequisites and funding
 
 ### Starting with no Fabric or Studio setup
@@ -130,8 +137,10 @@ grant app approval, licensing or source permissions.
 
 This manual guide uses supplied instructions and observed UI paths from
 **November 17, 2026**, with Microsoft Learn references checked on that date.
-It is not a service-exported solution; compare current settings before applying
-authorized changes.
+This manual two-specialist design is not a service-exported solution; compare
+current settings before applying authorized changes. The separate
+[packaged agents](solutions/FabricMCSDemos/README.md) have their own import and
+validation steps.
 
 ## Step 1 - Open the existing Studio agent
 
