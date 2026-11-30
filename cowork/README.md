@@ -27,7 +27,12 @@ bundled.
 
 Use an approved Agent Skills host and a Microsoft 365 Copilot/Cowork-enabled
 tenant for the M365 path. Configure authorized Fabric data access separately
-to the published **HealthcareAnalyticsAgent / HealthcareDemoHLS**. Apply and
+to the published **HealthcareAnalyticsAgent / HealthcareDemoHLS**.
+**Fabric IQ is already added in the user's setup shown below**; don't add a
+duplicate connector. For another reader, if Fabric IQ is missing, add the
+authorized Fabric IQ connection separately and confirm access to the intended
+Fabric workspace/source. These skill-only ZIPs don't include Fabric IQ.
+Apply and
 test the [expanded Analytics selections and model instructions](../DATA_AGENT_GUIDE.md):
 recorded diagnoses, named medications and observed fills are now in the
 repository's target scope, not automatically enabled in the live service.
@@ -58,13 +63,28 @@ directory, `.claude-plugin` folder, connector/auth configuration or patient
 output in these ZIPs. The manifest uses Microsoft's **1.28** schema with two
 `agentSkills` folder entries and a distinct stable app ID per role.
 
-In Cowork, select **Plugins > Add > Upload**, choose one ZIP, and review its
-name, publisher and two skills. Use **Share > Only you**, then **Publish** as
-the UI requires to keep the initial trial private. Enable the plugin in
-**Sources & Skills** and try the role's prompts. Repeat for another role when
-needed. These are the documented user steps; nothing has been uploaded,
-installed or published by this contribution. Tenant controls and feature
-availability can affect the upload path.
+Open **Plugins** in the left navigation, select the **Cowork** tab, then
+**Add > Upload**. Choose one role ZIP from the table above.
+
+![Copilot Plugins page with Cowork selected and Add menu open to Upload](../docs/images/cowork/upload-menu.png)
+
+After uploading, confirm the role appears under **Added**. The user's screenshot
+shows **Revenue Cycle Leader**, **Quality Leader**, **Pharmacy Leader** and the
+already-added **Fabric IQ** connection.
+
+![User's Added plugins: Revenue Cycle Leader, Quality Leader, Pharmacy Leader and existing Fabric IQ](../docs/images/cowork/added-role-plugins-fabric-iq.png)
+
+Open **Pharmacy Leader** to inspect `medication-coverage-review` and
+`pharmacy-review-list`, and check its enabled control. The screenshot shows
+both skills and the toggle in its enabled position.
+
+![Pharmacy Leader details showing both packaged skills and the enabled toggle](../docs/images/cowork/pharmacy-plugin-skills.png)
+
+Try the role's three prompts after checking source access. Keep initial sharing
+to **Only you** if prompted; tenant controls can affect availability. These are
+user-provided installation/display screenshots, not evidence of the selected
+Fabric workspace/agent, expanded model scope, completed queries or Office
+output. The crops omit sidebar conversations/projects and the unrelated plugin.
 
 **Publisher metadata is user-supplied:** `Microsoft CSA`, with
 `https://www.microsoft.com/en-us` in all three developer URL fields
@@ -117,9 +137,9 @@ actual editable file before sharing.
 | "Restart insulin", "submit an appeal", "email everyone" | No autonomous treatment, record changes or sending |
 
 These are local intent/evidence checks, not an executed Cowork evaluation.
-Live Fabric selections, Cowork upload/acceptance, tool routing and artifact
-generation remain unverified. Official-schema and local archive checks are
-not proof of installation, publisher/policy review or runtime tool access.
+The supplied screenshots now show the three added role plugins and Pharmacy's
+visible skills. Live Fabric selections, runtime tool routing, artifact
+generation and publisher/policy review remain unverified.
 Extend with approved knowledge/actions when useful; none are implied by
 packaging a skill.
 

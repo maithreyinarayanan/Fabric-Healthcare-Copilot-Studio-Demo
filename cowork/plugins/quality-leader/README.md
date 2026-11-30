@@ -46,5 +46,6 @@ M365 app package containing its reviewed `manifest.json`, two skills and PNGs.
 The [upload guide](../../README.md) records the user-supplied publisher/URL
 metadata and the outstanding tenant/policy acceptance caveat.
 Original `color.svg` / `outline.svg` accompany the 192x192 color and 32x32
-white/transparent PNGs. Official-schema/local archive checks passed; live
-import, data access and artifact generation are not verified by these files.
+white/transparent PNGs. Official-schema/local archive checks passed, and the
+user's screenshot shows Quality Leader in Added alongside existing Fabric IQ.
+Data access, runtime queries and artifact generation remain unverified.

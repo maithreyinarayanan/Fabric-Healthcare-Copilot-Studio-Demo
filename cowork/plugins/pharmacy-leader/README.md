@@ -48,5 +48,7 @@ M365 app package containing its reviewed `manifest.json`, two skills and PNGs.
 The [upload guide](../../README.md) records user-supplied publisher/URL metadata
 and the outstanding tenant/policy acceptance caveat. Original `color.svg` /
 `outline.svg` accompany the 192x192 color and 32x32 white/transparent PNGs.
-Official-schema/local archive checks passed; live import, data access and
-artifact generation remain unverified.
+Official-schema/local archive checks passed. The user's screenshots show
+Pharmacy Leader in Added, its two skills and enabled toggle, with Fabric IQ
+already added. Data access, runtime queries and artifact generation remain
+unverified.
