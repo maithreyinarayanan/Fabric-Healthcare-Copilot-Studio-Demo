@@ -9,12 +9,12 @@ to **Teams + Microsoft 365**.
 No separate search deployment, workspace Git connection or ontology migration
 is needed for this path.
 
-**Prefer a solution import?** The separate [Fabric MCS Demos onboarding guide](solutions/FabricMCSDemos/README.md)
-provides managed/unmanaged exports for three briefing/report agents using only
-HealthcareAnalyticsAgent plus confirmed Outlook email. It covers connector
-policies, current PPAC/MAC funding precedence, source-item rebinding and the
-exports' publish-on-import warning. It does not replace this manual
-two-specialist design or provision its Fabric backend.
+**Want to try the packaged agents instead?** Follow the
+[Fabric MCS Demos walkthrough](solutions/FabricMCSDemos/README.md) to download
+and import three agents for briefings, reports and reviewed Outlook emails.
+They use HealthcareAnalyticsAgent only. The guide walks through environment
+credits, allowed tools and connecting your existing Fabric backend; this guide
+continues with the manual two-specialist setup.
 
 ## Prerequisites and funding
 

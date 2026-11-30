@@ -1,54 +1,36 @@
 # Fabric MCS Demos: solution onboarding
 
-Try three Copilot Studio agents using the existing, published
-**HealthcareAnalyticsAgent** for governed healthcare analytics. Each includes
-an in-chat briefing skill, a bundled HTML report skill, and Office 365 Outlook
-**Send an email (V2)** for explicitly confirmed report emails.
+If you've already set up **HealthcareAnalyticsAgent** in Fabric, these solutions
+give you three Copilot Studio agents to try against that data. You can ask for
+a leadership briefing, create an HTML report, and review an email before sending
+it through Office 365 Outlook **Send an email (V2)**.
 
-This is a **separate packaged experience** from the manually configured
-[Healthcare Intelligence Agent](../../COPILOT_STUDIO_SETUP_GUIDE.md).
-These agents use **one Analytics specialist**, not the two-specialist
-orchestrator. No ontology or `HealthcareRelationshipAgent` is required.
+They use **HealthcareAnalyticsAgent only**. You don't need an ontology or
+`HealthcareRelationshipAgent` for this walkthrough. The existing
+[Healthcare Intelligence Agent setup](../../COPILOT_STUDIO_SETUP_GUIDE.md)
+is still there if you want the two-specialist analytics and relationship demo.
 
-> **Before importing:** all three exported configurations request automatic
-> publication (`publishOnImport=true`). Do not assume import is an inert staging
-> step. Use an administrator-approved, isolated target environment and review
-> audience, authentication, policies and funding first. Publication does not
-> configure consumer access or prove a working integration.
+> **Start in an approved sandbox.** Importing can publish the agents
+> automatically, so check their connections and sharing settings before
+> inviting anyone to use them.
 
-Use synthetic data only. These are demonstration agents, not clinical decision
-systems or a production PHI/compliance implementation. Business-style briefings
-are not diagnoses, treatment recommendations, validated clinical benchmarks,
-causal findings or guaranteed outcomes.
+Keep this demo on synthetic data. It's for exploring analytics and reporting,
+not patient care, clinical recommendations or handling production PHI.
 
 ## Choose one package
 
-| Package | Intended use |
+| Package | Which one should I use? |
 |---|---|
-| [FabricMCSDemos_1_0_0_1.zip](FabricMCSDemos_1_0_0_1.zip) | Unmanaged: maker exploration in an isolated authoring environment |
-| [FabricMCSDemos_1_0_0_1_managed.zip](FabricMCSDemos_1_0_0_1_managed.zip) | Managed: installed trial/test in an appropriate approved environment; customization may be restricted |
+| [FabricMCSDemos_1_0_0_1.zip](FabricMCSDemos_1_0_0_1.zip) | **Unmanaged:** start here if you're a maker and want to explore or adjust the agents in a sandbox |
+| [FabricMCSDemos_1_0_0_1_managed.zip](FabricMCSDemos_1_0_0_1_managed.zip) | **Managed:** use this for an installed trial/test; your environment and the solution's managed settings determine what you can edit |
 
 Both contain solution **Fabric MCS Demos** (`FabricMCSDemos`), version
-**1.0.0.1**, publisher **MicrosoftCSA**. Download one intact ZIP; do not unpack,
-edit or recompress it for import. Install only one variant per target, not both
-as parallel installations. They contain the same agent capabilities; the choice
-is about lifecycle and customization. If managed bindings cannot be changed,
-obtain a configurable export from its owner or use unmanaged in a separate
-approved authoring environment. Do not force an unsupported conversion.
+**1.0.0.1**, publisher **MicrosoftCSA**. The agents are the same in both packages.
+Choose one version per environment and import the ZIP as downloaded.
 
-The supplied ZIPs are preserved byte-for-byte. SHA-256:
-
-```text
-FabricMCSDemos_1_0_0_1.zip
-ccbab5774750f8338e9f88bed489e752affbb01fb76e3204d34f630d1cc532ff
-FabricMCSDemos_1_0_0_1_managed.zip
-2938557b6935e90f8b7f6e92647e7cb4280878e4a07a20d0a430c082e7e8d877
-```
-
-These packages do **not** provision Fabric capacity, data, pipelines, semantic
-models, Fabric agents, credits, billing plans, connector policies or credentials.
-They retain source-resource bindings that must be checked and rebound.
-An intact ZIP or successful import is not a successful runtime test.
+The solutions add the Studio agents, not the Fabric backend. You'll still need
+your existing data, semantic model, published Fabric agent, connections and
+environment funding. We'll connect those below.
 
 ## Agent information
 
@@ -58,33 +40,26 @@ An intact ZIP or successful import is not a successful runtime test.
 | Quality Performance Advisor | Observed readmissions, predicted risk and length of stay; predictions are not outcomes, and the composite Quality Score is not an accreditation measure | `quality-leadership-briefing` | `quality-performance-review`: `quality-review.html`, `quality-review.csv`, optional minimized evidence JSON |
 | Pharmacy Adherence Advisor | Available adherence by drug class/therapeutic area; adherence rows are not distinct patients; named-drug and prescription-fill analytics are not enabled in the selected Analytics schema | `pharmacy-leadership-briefing` | `pharmacy-adherence-review`: `pharmacy-review.html`, `pharmacy-review.csv`, optional minimized evidence JSON |
 
-Every agent has **HealthcareAnalyticsAgent** and **Send an email (V2)** under
-Tools, with two connection references per agent (six total). Fabric uses
-`shared_fabricdataagent` / `InvokeMCP`; Outlook uses `shared_office365` /
-`SendEmailV2`. Both tools specify **Invoker** (caller) authentication in the
-exports. Each actual user needs approved Fabric/source access and an Outlook
-connection; do not switch to maker credentials to bypass denied access.
+Each agent has **HealthcareAnalyticsAgent** and **Send an email (V2)** under
+Tools. Both run as the person using the agent, called **Invoker** or **User**
+authentication. Anyone trying the demo needs access to the Fabric agent and
+its data, plus their own Outlook connection. Keep that mode; using maker
+credentials changes whose data access the agent uses.
 
-The newer Microsoft/GitHub Copilot harness is identified in these exports by
-`CLICopilotRecognizer`. Report bundles require Python 3, bundled file access and
-artifact delivery where supported and permitted. Their sample inputs are
-explicitly fictional renderer fixtures, **not Fabric evidence**. Skills describe
-intended behavior; no cloud import, generated report or email delivery was
-verified by this contribution.
+These agents use the newer Microsoft/GitHub Copilot harness. Their report skills
+need Python 3, access to the bundled files and downloadable file support in the
+target environment. The bundled samples are just layout examples. Reports should
+use the results from your Fabric agent, not those sample numbers.
 
-Quality and Pharmacy HTML embeds CSV and evidence JSON downloads: sharing the
-HTML shares that entire snapshot, even without separately attaching JSON.
-Review all included fields for the audience. Revenue's bundled renderer produces
-HTML only; a CSV pack is not promised for that agent.
+Quality and Pharmacy reports include CSV and evidence JSON inside the HTML.
+Review that full snapshot before sharing it. Revenue produces HTML only.
 
-### Supplied Build and Preview views
+### What the agents look like
 
-These user-supplied screenshots are cropped to remove browser chrome, source
-URLs, unrelated tabs and account/navigation margins. Build views show the
-source agents' published badge, skills and tools; they do not prove target
-import success. Revenue and Quality Preview show greetings/suggested prompts;
-Pharmacy Preview shows **Thinking**, not a completed answer. The visible
-**0 credits** readout does not establish environment funding or free usage.
+The Build screenshots show each agent's skills and tools. Revenue and Quality
+Preview show the greeting and suggested prompts. Pharmacy is still **Thinking**
+in its Preview screenshot. These are a look at the experience, not completed
+report or email tests. The **0 credits** display isn't a funding check.
 
 #### Revenue Cycle Briefing Agent
 
@@ -104,178 +79,162 @@ Pharmacy Preview shows **Thinking**, not a completed answer. The visible
 
 ![Pharmacy Preview: Thinking state and suggested prompts, no completed result](../../docs/images/copilot-studio-solutions/pharmacy-preview.png)
 
-A **Teams + Microsoft 365 channel is not a Teams posting action**. These
-packages do not add Teams posting, calendar, connected-record investigation,
-prescribing or clinical action tools.
+A **Teams + Microsoft 365** channel lets people use the agent there. It doesn't
+add a Teams posting tool. These packages don't include Teams posting, calendar,
+connected-record investigation or clinical action tools.
 
-## Prerequisites and administrator checklist
+## Before you start
 
-| Gate | Confirm before import or testing |
+| You'll need | What to check |
 |---|---|
-| Target environment | Same-tenant, Dataverse solution-capable Copilot Studio environment supporting the newer Microsoft/GitHub Copilot harness; approved isolated sandbox/production target, not an assumed default/trial |
-| Permissions and licenses | Authorized solution import and agent maker/edit access, applicable builder/user licenses, and approved consumer rights; confirm the required security roles with the environment owner |
-| Fabric foundation | Populated `HealthcareDemoHLS`, published functioning semantic-model-only `HealthcareAnalyticsAgent`, supported paid capacity and required tenant AI settings |
-| Model scope | Owner-approved AI schema and measures; follow [Analytics source setup](../../DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source) and [Prep for AI reference](../../HLS_AGENT_PREP_FOR_AI.md), not the legacy combined SQL/DAX agent |
-| Connector policy | Exact Fabric IQ Data MCP server and Outlook connector/action allowed by every applicable policy |
-| Skills/files | Target supports and permits uploaded agent skills, bundled Python execution and created-file downloads; ask the administrator about dedicated agent controls, separately from connector policy |
-| Funding | Actual target environment has approved available Copilot Credits/billing coverage before building, Preview, tests or evaluations |
-| Governance | Synthetic data, isolated audience, approved cross-service handling and permission for a self-addressed email test |
+| A Studio environment | An approved Dataverse environment that supports solution imports and the newer Microsoft/GitHub Copilot harness, in the same tenant as Fabric |
+| Maker access and licenses | Permission to import solutions and edit agents, plus the required builder/user licenses; your environment owner can confirm the roles |
+| A working Fabric agent | Populated `HealthcareDemoHLS` and published `HealthcareAnalyticsAgent`, using the semantic model only, on supported paid capacity with the required tenant AI settings |
+| The right model scope | Check [Analytics source setup](../../DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source) and the [Prep for AI reference](../../HLS_AGENT_PREP_FOR_AI.md) with the model owner |
+| Allowed tools and skills | Fabric IQ Data MCP, Outlook Send an email (V2), uploaded skills, bundled Python execution and file downloads allowed in the target |
+| Credits | Available credits or approved billing coverage for the environment where you'll import the solutions |
+| A small test audience | Synthetic data, approved Fabric-to-Studio data handling, and permission to send a test email to yourself |
 
-**Reuse the existing Fabric workspace. Do not rerun the launcher, regenerate
-data, deploy an ontology or connect the workspace to Git for this onboarding.**
-The [Fabric prerequisites](../../COPILOT_STUDIO_SETUP_GUIDE.md#fabric-capacity-tenant-and-source-access)
-apply to Analytics; Relationship-specific steps do not. Fabric results can be
-processed outside Fabric's compliance/geographic boundary in Studio.
+**Already have the Fabric workspace? Reuse it.** You don't need to rerun the
+launcher, regenerate data, deploy an ontology or connect the workspace to Git.
+See the [Fabric prerequisites](../../COPILOT_STUDIO_SETUP_GUIDE.md#fabric-capacity-tenant-and-source-access)
+for capacity and access details. Your administrator should also review how
+Studio processes Fabric results across the services' data/geographic boundaries.
 
-Missing measures are **unavailable, not zero**. Skills do not create missing
-source fields, targets or benchmarks. For Pharmacy, verify the adherence
-measurement window; do not assume a general date-table filter constrains that
-aggregate. PDC describes coverage/possession, not proof of medication ingestion.
+The reports can only use measures the Analytics agent supports. Missing
+measurements are unavailable, not zero. For Pharmacy, check the adherence
+measurement window rather than assuming a date-table filter applies. PDC is
+coverage/possession, not proof that someone took their medication.
 
 ### Allow the required connectors and actions
 
-Have the policy administrator inspect the target environment and inherited
-environment-group rules. Do not disable governance to run the demo.
+Ask your policy administrator to check the target environment, including any
+rules inherited from its environment group.
 
 | Policy layer | Required review |
 |---|---|
-| Advanced connector policies (ACP) | PPAC **Security > Data and privacy > Advanced connector policies**, or environment-group **Rules**: permit the exact **Fabric IQ Data MCP** server (`shared_fabricdataagent`) and **Office 365 Outlook** (`shared_office365`), including approved **Send an email (V2)** action scope |
-| Classic DLP | Required connectors must not be blocked and must have compatible Business/Non-business grouping; required actions must not be blocked |
-| Mixed mode | The most restrictive applicable ACP **and** classic DLP restrictions win; an allow in one does not override a block in another |
+| Advanced connector policies (ACP) | PPAC **Security > Data and privacy > Advanced connector policies**, or environment-group **Rules**: allow **Fabric IQ Data MCP** (`shared_fabricdataagent`) and **Office 365 Outlook** (`shared_office365`), including **Send an email (V2)** (`SendEmailV2`) |
+| Classic DLP | Both connectors need compatible Business/Non-business grouping, with neither the connectors nor required actions blocked |
+| Both apply | Check both. Allowing a tool in ACP won't override a DLP block, or the other way around |
 
-ACP defaults certified connectors/actions to deny unless allowed. Ordinary
-connector actions can be restricted, but MCP control is **server-level**, not an
-individual MCP-tool allowlist. Do not claim ACP can allow only `InvokeMCP`
-while blocking other tools on the same MCP server. Restricted Outlook actions
-can also depend on internal actions; have the administrator review and pilot
-the approved scope rather than broadly enabling every action.
+ACP blocks certified connectors/actions until they're allowed. For MCP, the
+control applies to the **whole server**, not individual MCP tools. Outlook
+action restrictions can also affect internal actions it depends on, so test
+the approved scope with your administrator.
 
-Use **Fabric IQ Data MCP**, not Fabric IQ Ontology MCP Preview or an unrelated
-direct semantic-model MCP integration. Dedicated agent controls for skills,
-channels and authentication are separate from ACP. Bundled Markdown/file skills
-are not legacy Azure Bot Service external skills. If a required control is
-absent in your UI, ask the administrator; do not migrate to ACP-only or broaden
-permissions just to get past the error.
+Choose **Fabric IQ Data MCP**, not Fabric IQ Ontology MCP Preview or a direct
+semantic-model MCP integration. Skills, channels and authentication have
+separate agent controls; these file skills aren't legacy Azure Bot Service
+skills. If something's blocked or a setting isn't visible, ask the administrator
+to check it rather than turning policies off or switching policy modes.
 
 ### Fund the exact environment
 
-The newer harness consumes Copilot Credits for tokens, tools/MCP and the
-harness, including **building, Preview, testing and evaluations**, not only
-after publication. A license or a policy record alone does not supply funds.
+Make sure the environment has credits **before you test**. This harness uses
+Copilot Credits during building, Preview, testing and evaluations, including
+tokens and tool/MCP calls. Having a license isn't the same as having credits.
 
-| Coverage path | Authorized administrator steps |
+| Funding option | What your billing administrator checks |
 |---|---|
-| Existing prepaid credits | Confirm available credits allocated to this environment and current management ownership; do not buy another plan if approved coverage already suffices |
-| PPAC pay-as-you-go | **Licensing > Pay-as-you-go plans > New billing plan > Azure subscription**; select approved subscription/resource group and Power Platform products including Copilot Studio; **Next > Select environments**; choose the exact eligible region/environment; **Save** |
-| Microsoft 365 admin center (MAC) spending policy | **Copilot > Cost Management > Configuration > Add spending policy > Resources**; choose **Resource collection > Specific environments** (labels can vary), the actual environment, approved available billing method, monthly cap and alerts; review and create |
+| Existing prepaid credits | Available credits are allocated to this environment; if that's already covered, you don't need another plan |
+| PPAC pay-as-you-go | **Licensing > Pay-as-you-go plans > New billing plan > Azure subscription**; choose the approved subscription/resource group and products including Copilot Studio; **Next > Select environments**; select the region and your environment; **Save** |
+| Microsoft 365 admin center (MAC) spending policy | **Copilot > Cost Management > Configuration > Add spending policy > Resources**; choose **Resource collection > Specific environments**, select your environment, then set the approved billing method, monthly cap and alerts |
 
-A **resource-based MAC spending policy** covering the environment or agent
-takes precedence over PPAC credit allocations/linked billing plans for the
-covered usage. These are not additive "and/or" balances or spending limits.
-Identity-only policies are not environment resource coverage. Verify scope and
-management ownership; PPAC controls still apply to uncovered usage. Do not
-delete existing PPAC configuration or assume automatic tenant-wide migration.
-MAC resource-based policies do not cover AI Builder credits; do not assume an
-added AI Builder prompt/tool shares this coverage.
+**Which one applies?** A resource-based MAC policy covering your environment
+or agent takes priority over its PPAC credit allocation/billing plan. The
+balances and limits don't add together. A policy scoped only to a user's
+identity isn't the same as one covering the environment. PPAC still handles
+usage not covered by the resource policy, so keep the existing configuration.
+AI Builder credits are separate from this MAC coverage.
 
-PAYGO needs eligible production/sandbox environments, authorized billing/Azure
-access and spending approval. MAC roles are separate (Microsoft recommends AI
-Administrator for management). Compare the actual environment ID privately
-with Studio's switcher: **a tenant Billing Plans count alone is not proof of
-association**. PPAC's capacity/agent views indicate MAC management ownership.
-Allow for propagation (MAC documentation says up to 12 minutes after linking);
-do not blindly repeat setup. Monitor consumption and limits. No fixed costs,
-free usage or Azure commitment eligibility are promised.
+PAYGO supports eligible production/sandbox environments and needs approved
+Azure billing access. MAC uses separate admin roles; Microsoft recommends AI
+Administrator for policy management. Have the owner match the funded
+environment to the one selected in Studio. Seeing a billing plan somewhere in
+the tenant isn't enough. PPAC's capacity/agent views show when MAC manages it.
+After linking a MAC policy, allow up to 12 minutes for it to apply, then check
+consumption and limits.
 
 ## Import and connect
 
-1. **Review target readiness and auto-publication risk** with its owner before
-   import. Confirm funding, policies, synthetic source access and narrow audience.
-2. Open [Copilot Studio](https://copilotstudio.microsoft.com), select the
-   approved environment, then **... > Solutions > Import solution**. The Power
-   Apps solution explorer is an alternative. Choose **one** intact ZIP, review
-   name/version, dependencies and options actually shown. Stop on unresolved
-   dependencies; supported harness/features and managed editability are not
-   guaranteed by ZIP integrity.
-3. Follow the import wizard's connection-reference prompts with approved
-   **target** Fabric and Outlook connections. Review all six references.
-   Inspect import status/logs; download the failure log if offered. If prompts
-   are absent, inspect solution connection references, not assumed source access.
-4. Open each imported agent's **Build > Tools > HealthcareAnalyticsAgent**.
-   Where editable, reconnect/select the intended **published target** agent:
-   Fabric IQ Data MCP opens the OneLake agent picker. Confirm **both workspace
-   and artifact/item bindings** resolve to the intended target.
-5. Inspect **Send an email (V2)** for each agent: approved target Outlook
-   connection, Invoker/User authentication and actual input mappings. Retain
-   the workflow's recipient/body/attachment review and explicit confirmation.
-6. Inspect instructions, both skills and bundled files per agent, save any
-   authorized changes, and review actual publication, authentication, channels
-   and audience before tests. Some properties/channel settings may need
-   configuration after import; source screenshots are not target configuration.
+1. Confirm the prerequisites above with your environment owner.
+2. Open [Copilot Studio](https://copilotstudio.microsoft.com), select your
+   environment, then **... > Solutions > Import solution**. You can also use
+   the Power Apps solution explorer. Select one downloaded ZIP and check the
+   solution name, version and dependencies.
+3. When prompted, map the connection references to your **target** Fabric and
+   Outlook connections. There are two per agent, six altogether. If the wizard
+   doesn't prompt, open the solution's connection references and check them.
+4. Once import finishes, open each agent's
+   **Build > Tools > HealthcareAnalyticsAgent**. Reconnect/select your published
+   Fabric agent using the Fabric IQ Data MCP/OneLake picker where editing is
+   allowed. Check that both the workspace and Fabric item point to your target.
+5. Open **Send an email (V2)** for each agent. Check the Outlook connection,
+   Invoker/User authentication and input mappings. Keep the email review and
+   explicit confirmation step.
+6. Check the instructions, both skills and their bundled files. Save changes,
+   then check authentication, channels and sharing settings. You may need to
+   configure these after import.
 
-**Critical rebinding caveat:** the exports contain source `workspaceObjectId`
-and `artifactObjectId` values in the Fabric tool. Remapping a connection
-reference changes credentials but does **not necessarily** change the Fabric
-item. A matching display name is not proof of binding. Check saved tool/run
-configuration privately and query the known target. If managed properties or
-blocked unmanaged customizations prevent rebinding, stop and obtain a suitable
-configurable package; do not edit the ZIP or promise arbitrary tool changes.
+**Changing the connection isn't always enough.** The Fabric tool also stores
+the original workspace and item IDs (`workspaceObjectId` and `artifactObjectId`).
+A new connection can still point to the old item. Check both, then run a query
+against your known target. If the managed solution or environment policy won't
+let you change them, ask for a configurable export or use unmanaged in a
+separate approved authoring environment. Don't edit the ZIP to work around it.
 
-Microsoft's general Studio solution import article currently describes the
-standard harness. Use it for the solution-explorer workflow, **not** as a
-compatibility guarantee for these newer-harness bundles. Inspect actual import
-dependencies and target behavior. No live environment deployment was performed
-for this contribution.
+If import fails, download its log and resolve the missing dependencies with
+the owner. Microsoft's general solution-import article covers the standard
+harness; these newer-harness packages still need testing in your target.
 
-## Validate before broader sharing
+## Try it in Preview
 
-After funding/access approval, start **New chat** in Preview for each agent.
-Inspect tool/run details where available, not just plausible prose.
+Start **New chat** for each agent. First check the data connection, then try
+the briefing and report skills. Use tool/run details to see what actually ran.
 
-| Stage | Bounded test | Pass criteria |
+| Try this | Example | What to look for |
 |---|---|---|
-| Analytics | Revenue: denial rates by provider; Quality: observed readmission rate and average length of stay; Pharmacy: adherence by available drug class | Actual target Analytics call; supported measures, filters, period, units and denominators; missing evidence explicit |
-| In-chat brief | Request the agent's leadership briefing for those results | Facts separated from interpretations and investigation questions; no clinical recommendations or invented benchmarks |
-| Bundled report | Request the HTML scorecard/review; Quality/Pharmacy also supporting CSV | Real downloadable files; inspect HTML/CSV numbers, filters and embedded evidence against actual tool results, never bundled samples |
-| Confirmed email | Request email only to your own approved address; review and explicitly confirm recipient, subject, body and HTML attachment | Approved Outlook `SendEmailV2` invocation with actual report bytes; inspect received message/attachment separately before claiming delivery |
+| Analytics | Revenue: denial rates by provider; Quality: observed readmission rate and average length of stay; Pharmacy: adherence by available drug class | A call to your target Analytics agent, with the right measures, period, filters, units and denominators |
+| In-chat briefing | Ask for a leadership briefing from those results | Findings separated from interpretations and investigation questions, without invented benchmarks or clinical advice |
+| Report | Ask for the HTML scorecard/review; try CSV too for Quality/Pharmacy | Download and open the files. Compare their numbers, filters and embedded evidence with the Fabric results |
+| Email | Ask to email the report to your own approved address | Review and confirm recipient, subject, body and HTML attachment, then check the received email and open the attachment |
 
-Verify Outlook attachment **Name** and **ContentBytes** match the actual generated
-file and the encoding the action expects. A local path, download URL or model
-claim is not attachment content. Quality/Pharmacy's `email-attachments.json`
-contains payload entries; it does not send email and is not itself the report
-attachment. Default to approved HTML only; add CSV/evidence JSON only when
-requested. Do not double-encode bytes or attach samples/code.
+For email, **Name** and **ContentBytes** must contain the generated file's name
+and actual content in the format Outlook expects. A file path or download link
+isn't the attachment. Quality/Pharmacy's `email-attachments.json` helps prepare
+those entries; don't attach that payload file itself or encode the bytes twice.
+Start with HTML only and add CSV/evidence JSON when requested.
 
-If execution, downloads or file-content binding fail, surface the actual error
-and distinguish an in-chat brief from a delivered report. Do not send an empty
-attachment, substitute fixture data or invent a download link. Tool submission
-is not recipient delivery; inspect action outcome and received files before
-any approved retry to avoid duplicate email.
+If file generation or attachment mapping fails, use the in-chat briefing while
+you resolve the error. Don't replace missing evidence with sample data or send
+an empty attachment. If a send's outcome is unclear, check Outlook and your
+mailbox before retrying so you don't send duplicates.
 
-Only after owner validation, intentionally publish approved changes and share
-with a narrow approved audience; import may already have published a version.
-Review consumer licenses, app approval, channel availability and each caller's
-source/Outlook rights separately. The [consumer prerequisites](../../COPILOT_STUDIO_SETUP_GUIDE.md#teams-and-microsoft-365-consumer-readiness)
-are a reference, not proof that these packages are already shared.
+Once the tests look right, publish your saved changes and invite a small
+approved audience. Check their licenses, app/channel availability, Fabric
+access and Outlook connections using the
+[consumer checklist](../../COPILOT_STUDIO_SETUP_GUIDE.md#teams-and-microsoft-365-consumer-readiness).
+Import, reports and email delivery haven't been tested in a live target as
+part of this contribution; these steps are how you check your own setup.
 
 ## Troubleshooting
 
-| Symptom | Check |
+| If you see this | Check here |
 |---|---|
-| Import dependency/harness error | Actual import log, Dataverse eligibility, newer-harness/features, licenses and managed properties; request a complete compatible export if needed |
-| Missing agent or wrong data | Published target Analytics agent, same tenant/caller access, both saved workspace/item bindings; source IDs can survive connection remapping |
-| Tool blocked | ACP plus applicable DLP/group rules; correct Fabric server and approved Outlook/internal action scope, not policy disabling |
-| Preview/build requests credits | Exact resource coverage, available funds, spending cap, MAC ownership/precedence or PPAC association and propagation |
-| Skills/files unavailable | Dedicated agent controls, permitted bundled execution, intact skill files and actual runtime errors; do not invent a report link |
-| Managed tool cannot be changed | Managed properties and target customization policy; obtain a configurable export or separate isolated unmanaged authoring target |
-| Email missing/empty attachment | Explicit confirmation, action outcome, actual Name/ContentBytes mapping and recipient mailbox; no blind retries |
-| Unexpected published state | Export requests publish-on-import; owner reviews version, authentication, audience and channel access |
-| Another user cannot run it | Their Invoker Fabric/source rights, Outlook connection, channel/app rights and licenses; no maker-identity bypass |
+| Import fails | Import log, Dataverse/harness support, licenses and missing components |
+| Fabric agent missing or wrong data returned | Published target agent, same tenant, caller access, and both workspace/item IDs |
+| Tool blocked | ACP, DLP and inherited group rules; correct Fabric server and Outlook/internal action scope |
+| Preview asks for credits | Funding for this environment, available credits, cap, MAC policy priority or PPAC association, and propagation |
+| Skill or download unavailable | Dedicated agent settings, bundled files, permitted execution and the runtime error |
+| Managed tool can't be edited | Managed settings and environment customization policy; request a configurable export or separate unmanaged authoring target |
+| Email missing or attachment empty | Confirmation, action result, Name/ContentBytes mapping and recipient mailbox before retrying |
+| Agents already show Published after import | Automatic publication can happen; review connections and sharing before use |
+| Someone else can't use it | Their Fabric/source access, Outlook connection, licenses and app/channel access |
 
 ## Microsoft references
 
-Official references checked **November 30, 2026**. Portal labels and availability
-can vary by tenant; export/screenshot inspection is not cloud acceptance.
+References checked **November 30, 2026**. Portal labels and feature availability
+can vary by tenant.
 
 - [Advanced connector policies](https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies)
 - [Manage Studio costs with MAC spending policies](https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs)

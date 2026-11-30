@@ -81,7 +81,7 @@ An ontology entity's presence likewise does not prove a particular path works.
 |---|---|---|
 | Specialist configuration | [DATA_AGENT_GUIDE.md](DATA_AGENT_GUIDE.md) | Source selection, both full supplied instruction blocks, tests and troubleshooting |
 | Studio experience | [COPILOT_STUDIO_SETUP_GUIDE.md](COPILOT_STUDIO_SETUP_GUIDE.md) | Prerequisites/PAYGO, exact tool-picker path, full orchestration instructions, tests and channel publication |
-| Packaged Studio agents | [Fabric MCS Demos solutions and onboarding](solutions/FabricMCSDemos/README.md) | Managed/unmanaged exports for Revenue Cycle Briefing Agent, Quality Performance Advisor and Pharmacy Adherence Advisor; agent information, Build/Preview screenshots, briefing/report skills and confirmed Outlook email |
+| Packaged Studio agents | [Fabric MCS Demos solutions and onboarding](solutions/FabricMCSDemos/README.md) | Three agents to try: Revenue Cycle Briefing, Quality Performance and Pharmacy Adherence; downloads, screenshots and setup steps for briefings, reports and reviewed Outlook emails |
 | Fabric data engineering | `workspace\` lakehouses, generation/ETL notebooks and pipelines | Retained foundation; reuse the deployed version for the core walkthrough |
 | Semantic model and reporting | `workspace\HealthcareDemoHLS.SemanticModel\`, report assets and [Power BI guide](POWERBI_DASHBOARD_GUIDE.md) | Governed measures, Direct Lake model and dashboard |
 | Model AI preparation | [HLS_AGENT_PREP_FOR_AI.md](HLS_AGENT_PREP_FOR_AI.md) | Model-owner reference for AI schema/business guidance; separate from specialist prompts |
@@ -95,9 +95,9 @@ The Fabric definitions and deployment helpers are source controlled. **The two
 specialists and Healthcare Intelligence Agent are configured manually using the
 guides**; there is no automated deployment of that complete two-specialist
 experience. The separate [Fabric MCS Demos packages](solutions/FabricMCSDemos/README.md)
-contain three exported Studio agents using only HealthcareAnalyticsAgent.
-Import requires approved policies/funding, target connections and Fabric item
-rebinding, and validation; the exports request publication on import.
+give you three Studio agents to try with HealthcareAnalyticsAgent only.
+Start in an approved sandbox and follow the guide to set up credits, allowed
+tools and your Fabric/Outlook connections before sharing them.
 
 ## Quick Start
 
