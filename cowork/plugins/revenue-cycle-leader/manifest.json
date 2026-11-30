@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "1.0.0",
+  "id": "94c9307a-931b-5691-a504-a4480e6362e1",
+  "developer": {
+    "name": "Microsoft CSA",
+    "websiteUrl": "https://www.microsoft.com/en-us",
+    "privacyUrl": "https://www.microsoft.com/en-us",
+    "termsOfUseUrl": "https://www.microsoft.com/en-us"
+  },
+  "name": {
+    "short": "Revenue Cycle Leader",
+    "full": "Revenue Cycle Leader for Copilot Cowork"
+  },
+  "description": {
+    "short": "Investigate payer claims and denials, then prepare payer meeting briefings.",
+    "full": "Two revenue-cycle leadership skills: investigate payer claims and denial changes by month, reason, claim count and billed dollars, then prepare an editable payer meeting deck with verified trends, bounded examples and discussion questions. Preserves all-claims versus decided denominators, billed versus paid amounts, backlog and source-mapping limitations. Requires separately configured approved HealthcareAnalyticsAgent / HealthcareDemoHLS access and native host PowerPoint tools. This skills-only package grants no source access and includes no connectors, patient reports or document engine. Does not submit appeals or change records."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#E8BB72",
+  "agentSkills": [
+    { "folder": "./skills/claims-denials-investigation" },
+    { "folder": "./skills/payer-meeting-briefing" }
+  ]
+}

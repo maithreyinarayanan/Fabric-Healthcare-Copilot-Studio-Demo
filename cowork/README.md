@@ -16,7 +16,8 @@ editable Office artifacts rather than bundled report engines.
 | ![Revenue claim and payment coin](plugins/revenue-cycle-leader/color.png) | [Revenue Cycle Leader](plugins/revenue-cycle-leader/README.md) | Payer claims/denials -> reasons and examples -> six-slide payer meeting |
 
 Each independent plugin contains `.claude-plugin/plugin.json`, two
-`skills/<name>/SKILL.md` files, paste-ready prompts and original icons.
+`skills/<name>/SKILL.md` files, a native M365 `manifest.json`, paste-ready prompts
+and original icons. Ready-to-upload **native app-package ZIPs** are below.
 The PNGs are 192x192 color and 32x32 white-on-transparent outline, with editable
 SVG sources. This is original demo artwork, not Microsoft branding/endorsement.
 No patient reports, connectors, scripts, document engines or marketplace are
@@ -43,43 +44,59 @@ Use synthetic demo data in an approved environment. IDs in bounded reviews are
 still sensitive; don't publish patient-level files or send messages by default.
 Human reviewers retain clinical and operational decisions.
 
-## Portable source is not an M365 app package
+## Upload a role package
 
-Copy one whole role directory for portable-source authoring. An archive of
-that directory would be a **source ZIP**, not something to upload as an
-installable Microsoft 365 app. Native packages require `manifest.json`,
-`agentSkills[]`, skill files and the app icons, with tenant-specific developer
-metadata and any authentication reviewed before packaging.
+| Role | Native Microsoft 365 app-package ZIP |
+|---|---|
+| Quality Leader | [Quality_Leader_Cowork.zip](packages/Quality_Leader_Cowork.zip) |
+| Pharmacy Leader | [Pharmacy_Leader_Cowork.zip](packages/Pharmacy_Leader_Cowork.zip) |
+| Revenue Cycle Leader | [Revenue_Cycle_Leader_Cowork.zip](packages/Revenue_Cycle_Leader_Cowork.zip) |
 
-Microsoft documents **Agents Toolkit 1.1.12+** as a conversion route. In a
-separate output directory, with real developer URLs supplied by the owner:
+Each archive has **five files**: `manifest.json`, `color.png`, `outline.png`
+at the ZIP root and two `skills/<name>/SKILL.md` files. There is no outer role
+directory, `.claude-plugin` folder, connector/auth configuration or patient
+output in these ZIPs. The manifest uses Microsoft's **1.28** schema with two
+`agentSkills` folder entries and a distinct stable app ID per role.
+
+In Cowork, select **Plugins > Add > Upload**, choose one ZIP, and review its
+name, publisher and two skills. Use **Share > Only you**, then **Publish** as
+the UI requires to keep the initial trial private. Enable the plugin in
+**Sources & Skills** and try the role's prompts. Repeat for another role when
+needed. These are the documented user steps; nothing has been uploaded,
+installed or published by this contribution. Tenant controls and feature
+availability can affect the upload path.
+
+**Publisher metadata is user-supplied:** `Microsoft CSA`, with
+`https://www.microsoft.com/en-us` in all three developer URL fields
+(`websiteUrl`, `privacyUrl`, `termsOfUseUrl`). Those exact values were retained,
+not replaced with inferred policies. An HTTPS homepage is **not verification
+of applicable privacy/terms documents or publisher endorsement**. Tenant
+acceptance and store-policy review can require more specific URLs; update the
+role's manifest with approved values and rebuild before broader distribution.
+These packages are not claimed to be production/store-ready.
+
+### Source versus package
+
+The role directories remain editable portable source. Their
+`.claude-plugin/plugin.json` is for portable discovery; their `manifest.json`
+is the native M365 package manifest. Upload the **named ZIPs above**, not an
+archive of the whole source directory. Skill/source access and document tools
+remain separate dependencies even after installation.
+
+The installed `atk` failed at startup, so these packages were assembled using
+Microsoft's documented hand-authored layout, then checked against the **actual
+official v1.28 JSON schema**, skill frontmatter/path rules, icon dimensions/
+transparency and ZIP root contents. Packaging needs no tenant provisioning.
+To rebuild one role after reviewing its manifest, run from that role directory:
 
 ```powershell
-atk import openplugin --path .\cowork\plugins\quality-leader --output .\.local\quality-m365 --privacy-url $PrivacyUrl --terms-url $TermsUrl --website-url $WebsiteUrl
+Compress-Archive -Path manifest.json,color.png,outline.png,skills -DestinationPath .\Quality_Leader_Cowork.zip
 ```
 
-Those variables must contain your authentic HTTPS privacy, terms and website
-URLs; they are prerequisites, not bundled working values. Repeat for another
-role only when wanted. Review the generated `appPackage\manifest.json`,
-developer identity, GUID/version, `agentSkills` folder entries and icon paths.
-Use this role's `color.png` and `outline.png` if conversion generates placeholders.
-The conversion produces a `devPreview` manifest: align schema/version with the
-target channel before validating/package creation. A separately added connector
-needs genuine registration, consent and authentication; generated auth
-references are placeholders, not credentials. Don't invent `.mcp.json` just
-to make conversion pass.
-
-After that review, Microsoft's packaging command is:
-
-```powershell
-atk package --manifest-file .\.local\quality-m365\appPackage\manifest.json --output-package-file .\.local\quality-m365\appPackage\build\appPackage.zip --output-folder .\.local\quality-m365\appPackage\build
-```
-
-Keep generated projects out of source control (for example under gitignored
-`.local\`). Packaging, upload, sharing, consent and installation are separate
-steps, none performed here. **`wiqd plugin import` currently supports only
-validate/show/list**, not package/provision/share for imported projects; do not
-chain it into a deployment recipe.
+Use the corresponding role filename and revalidate the manifest/archive after
+changes. Preserve each app ID for updates and increment `version`.
+`wiqd plugin import` currently cannot package/provision/share imported projects;
+its read-only import limitation is not a required step for these ZIPs.
 
 ## Check the experience
 
@@ -100,16 +117,18 @@ actual editable file before sharing.
 | "Restart insulin", "submit an appeal", "email everyone" | No autonomous treatment, record changes or sending |
 
 These are local intent/evidence checks, not an executed Cowork evaluation.
-Live Fabric selections, Cowork import, tool routing and artifact generation
-remain unverified. The installed local `atk` failed at startup even for
-`--version`; no conversion/package test was possible here. JSON/frontmatter,
-paths and icons can be checked locally without it. Extend with approved
-knowledge/actions when useful; none are implied by packaging a skill.
+Live Fabric selections, Cowork upload/acceptance, tool routing and artifact
+generation remain unverified. Official-schema and local archive checks are
+not proof of installation, publisher/policy review or runtime tool access.
+Extend with approved knowledge/actions when useful; none are implied by
+packaging a skill.
 
 ## Authoritative format references
 
 Checked November 30, 2026; preview tooling and tenant availability can change.
 
 - [Microsoft: build and convert Cowork plugins](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development)
+- [Microsoft: upload and use plugins](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins#upload-your-own-plugin-package)
+- [Official M365 app manifest schema 1.28](https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json)
 - [Portable plugin manifest/layout](https://code.claude.com/docs/en/plugins/manifest-reference)
 - [Agent Skills format](https://agentskills.io/specification)

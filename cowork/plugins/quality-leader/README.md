@@ -40,9 +40,11 @@ visible, outcomes separate from predicted risk, and bounded examples separate
 from the population. No SQL fallback or invented joins. Use minimal IDs only
 for approved review; no public patient output, sending or clinical decisions.
 
-This directory is portable **source**, not an installable M365 app package.
-Conversion requires authentic developer/privacy/terms metadata and target-tenant
-review. [Source and M365 packaging guide](../../README.md).
+This directory is editable **source**. Upload
+[Quality_Leader_Cowork.zip](../../packages/Quality_Leader_Cowork.zip), the native
+M365 app package containing its reviewed `manifest.json`, two skills and PNGs.
+The [upload guide](../../README.md) records the user-supplied publisher/URL
+metadata and the outstanding tenant/policy acceptance caveat.
 Original `color.svg` / `outline.svg` accompany the 192x192 color and 32x32
-white/transparent PNGs. Live import, data access and artifact generation are
-not verified by these files.
+white/transparent PNGs. Official-schema/local archive checks passed; live
+import, data access and artifact generation are not verified by these files.

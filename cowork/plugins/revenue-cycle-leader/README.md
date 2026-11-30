@@ -41,8 +41,11 @@ reason totals. Bounded claim IDs are for approved review only, not public
 output. No SQL fallback, fabricated loss, autonomous appeal submission,
 clinical decisions or sending.
 
-This directory is portable **source**, not an installable M365 app package.
-Conversion needs authentic developer/privacy/terms metadata and tenant review.
-[Source and M365 packaging guide](../../README.md). Original `color.svg` /
+This directory is editable **source**. Upload
+[Revenue_Cycle_Leader_Cowork.zip](../../packages/Revenue_Cycle_Leader_Cowork.zip),
+the native M365 app package containing its reviewed `manifest.json`, two skills
+and PNGs. The [upload guide](../../README.md) records user-supplied publisher/URL
+metadata and the outstanding tenant/policy acceptance caveat. Original `color.svg` /
 `outline.svg` accompany the 192x192 color and 32x32 white/transparent PNGs.
-Live import, data access and artifact generation remain unverified.
+Official-schema/local archive checks passed; live import, data access and
+artifact generation remain unverified.
