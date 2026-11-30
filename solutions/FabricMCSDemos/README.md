@@ -67,32 +67,47 @@ Preview show the greeting and suggested prompts. Pharmacy is still **Thinking**
 in its Preview screenshot. These are a look at the experience, not completed
 report or email tests. The **0 credits** display isn't a funding check.
 
-The example output titles below were supplied for the demo. They're shown as
-text here; the full report files aren't included.
+Each agent also has an example report below, with a preview rendered from the
+supplied HTML. Download the HTML and open it in your browser to explore the
+full report. GitHub's file view shows the HTML source rather than rendering it.
 
 #### Revenue Cycle Briefing Agent
-
-Example output title: **Payer Briefing: Medicaid Michigan (Largest Denied-Claim Volume)**
 
 ![Revenue Build: leadership-briefing and revenue-cycle-html-scorecard skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/revenue-build.png)
 
 ![Revenue Preview: greeting and suggested prompts, no analytical result](../../docs/images/copilot-studio-solutions/revenue-preview.png)
 
-#### Quality Performance Advisor
+Example report: **Payer Briefing: Medicaid Michigan (Largest Denied-Claim Volume)**
 
-Example output title: **Observed readmissions and length of stay by encounter type**
+![Rendered payer briefing example: executive summary and revenue-cycle metrics](../../docs/images/copilot-studio-solutions/payer-report.png)
+
+[Download the payer briefing HTML](examples/medicaid-michigan-payer-briefing.html).
+
+#### Quality Performance Advisor
 
 ![Quality Build: quality-performance-review and quality-leadership-briefing skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/quality-build.png)
 
 ![Quality Preview: greeting and suggested prompts, no analytical result](../../docs/images/copilot-studio-solutions/quality-preview.png)
 
-#### Pharmacy Adherence Advisor
+Example report: **Observed readmissions and length of stay by encounter type**
 
-Example output title: **Adherent-row rates sit within a 3.7-point band across therapeutic areas, with Respiratory and Endocrine lowest**
+![Rendered quality review example: encounter scope, partial-evidence note and review summary](../../docs/images/copilot-studio-solutions/quality-report.png)
+
+[Download the quality review HTML](examples/quality-review.html). Its CSV and
+evidence JSON downloads are available inside the report.
+
+#### Pharmacy Adherence Advisor
 
 ![Pharmacy Build: pharmacy-adherence-review and pharmacy-leadership-briefing skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/pharmacy-build.png)
 
 ![Pharmacy Preview: Thinking state and suggested prompts, no completed result](../../docs/images/copilot-studio-solutions/pharmacy-preview.png)
+
+Example report: **Adherent-row rates sit within a 3.7-point band across therapeutic areas, with Respiratory and Endocrine lowest**
+
+![Rendered pharmacy review example: measurement window, adherence-row scope and review summary](../../docs/images/copilot-studio-solutions/pharmacy-report.png)
+
+[Download the pharmacy review HTML](examples/pharmacy-review.html). Its CSV and
+evidence JSON downloads are available inside the report.
 
 A **Teams + Microsoft 365** channel lets people use the agent there. It doesn't
 add a Teams posting tool. These packages don't include Teams posting, calendar,
