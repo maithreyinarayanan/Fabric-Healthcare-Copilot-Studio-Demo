@@ -1,0 +1,6 @@
+{
+  "name": "quality-leader",
+  "version": "1.0.0",
+  "description": "Investigate observed readmission trends and prepare evidence-grounded quality meeting briefings.",
+  "skills": "./skills/"
+}

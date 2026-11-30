@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Pharmacy Leader - capsule and coverage marks</title>
+  <rect width="192" height="192" fill="#102536"/>
+  <rect x="12" y="12" width="168" height="168" rx="36" fill="#20354f" stroke="#526889" stroke-width="2"/>
+  <rect x="39" y="49" width="114" height="65" rx="32.5" fill="#315172" stroke="#a5cdff" stroke-width="6"/>
+  <line x1="96" y1="52" x2="96" y2="111" stroke="#a5cdff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="56" y1="68" x2="70" y2="68" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="81" r="5" fill="#ffffff"/>
+  <rect x="45" y="135" width="27" height="12" rx="6" fill="#a5cdff"/>
+  <rect x="82" y="135" width="27" height="12" rx="6" fill="#a5cdff"/>
+  <rect x="119" y="135" width="27" height="12" rx="6" fill="#20354f" stroke="#a5cdff" stroke-width="2"/>
+  <line x1="52" y1="157" x2="139" y2="157" stroke="#526889" stroke-width="3" stroke-linecap="round"/>
+</svg>

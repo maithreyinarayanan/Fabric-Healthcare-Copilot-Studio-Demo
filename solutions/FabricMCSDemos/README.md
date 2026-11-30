@@ -44,7 +44,7 @@ environment funding. We'll connect those below.
 |---|---|---|---|
 | Revenue Cycle Briefing Agent | Denial concentrations, billed/paid amounts and collection performance, preserving periods and claim volumes | `leadership-briefing` | `revenue-cycle-html-scorecard`: `revenue-cycle-scorecard.html` |
 | Quality Performance Advisor | Observed readmissions, predicted risk and length of stay; predictions are not outcomes, and the composite Quality Score is not an accreditation measure | `quality-leadership-briefing` | `quality-performance-review`: `quality-review.html`, `quality-review.csv`, optional minimized evidence JSON |
-| Pharmacy Adherence Advisor | Available adherence by drug class/therapeutic area; adherence rows are not distinct patients; named-drug and prescription-fill analytics are not enabled in the selected Analytics schema | `pharmacy-leadership-briefing` | `pharmacy-adherence-review`: `pharmacy-review.html`, `pharmacy-review.csv`, optional minimized evidence JSON |
+| Pharmacy Adherence Advisor | Available adherence by drug class/therapeutic area; adherence rows are not distinct patients; named-drug/fill analysis requires applying and testing the expanded Analytics scope, not changing these ZIPs | `pharmacy-leadership-briefing` | `pharmacy-adherence-review`: `pharmacy-review.html`, `pharmacy-review.csv`, optional minimized evidence JSON |
 
 Each agent has **HealthcareAnalyticsAgent** and **Send an email (V2)** under
 Tools. Both run as the person using the agent, called **Invoker** or **User**
@@ -59,6 +59,14 @@ use the results from your Fabric agent, not those sample numbers.
 
 Quality and Pharmacy reports include CSV and evidence JSON inside the HTML.
 Review that full snapshot before sharing it. Revenue produces HTML only.
+
+For a question -> investigation -> editable Office artifact workflow, see the
+separate [Cowork role source plugins](../../cowork/README.md). They use the same
+three leadership personas with native host document tools, not these bundled
+report engines. The [approved Analytics expansion](../../DATA_AGENT_GUIDE.md)
+adds recorded diagnoses, named medications and observed fills after owner
+application/testing. The Studio ZIPs and their historical examples are unchanged;
+their imported instructions/skills may need maker review for expanded questions.
 
 ### What the agents look like
 

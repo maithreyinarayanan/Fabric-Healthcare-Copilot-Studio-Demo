@@ -191,8 +191,10 @@ workaround for denied source access.
 ## Step 3 - Paste the orchestrator instructions and save
 
 In **Build > Instructions**, compare the current text and paste the complete
-block below, then select **Save**. It is the user's supplied baseline with
-normal spacing, not a newly invented replacement.
+block below, then select **Save**. It preserves the supplied November 17
+orchestration with November 30 additions for the approved expanded Analytics
+scope and the distinction between bounded model rows and ontology journeys.
+The original baseline remains in Git history; no live Studio edit is implied.
 
 ```text
 A governed healthcare assistant that uses Microsoft Fabric to answer aggregate analytics questions and traverse relationships across synthetic healthcare data.
@@ -207,12 +209,15 @@ Claims, denied claims, denial rates, and denial reasons
 Revenue-cycle and collection analysis
 Readmission rates, predicted readmission risk, and length of stay
 Provider, payer, population, social-determinant, and medication-adherence comparisons
+Recorded diagnosis-coded counts and named-medication/fill analysis after the approved Analytics expansion is applied and tested
+Explicitly requested bounded rows from supported semantic-model queries, preserving the aggregate population/window
 
 Use HealthcareRelationshipAgent for:
 Patient journeys and connected records
 Relationships among patients, encounters, claims, providers, and payers
 Connections among patients, diagnoses, prescriptions, medications, and adherence
 Questions containing "connected," "associated," "related," "journey," "treated by," "prescribed," or "trace"
+These words are intent cues: bounded model rows do not require ontology traversal, and an aggregate remains Analytics even when it mentions relationships.
 
 MULTI-TOOL RULE
 When one request requires both an aggregate result and connected-record examples, use the tools sequentially:

@@ -48,14 +48,14 @@ scheduling or task creation is implied by these steps.
 | Adherence/PDC by drug class or therapeutic area | Selected adherence aggregate | Possession/coverage measure; adherence rows are not distinct patients |
 | Bounded patient/encounter/provider investigation | Relationship agent's intended ontology source | Actual edge/binding/traversal support must be checked |
 | Diagnosis, prescription and medication relationships | Visible ontology entities | Connected examples only where supported, not proof Analytics can aggregate those details |
-| Diagnosis-specific or prescription-fill aggregate analysis | Those tables are excluded from Analytics' selected schema | Not promised by the current specialist configuration |
+| Recorded diagnosis-coded populations and named-medication/fill analysis | Approved four-table Analytics expansion; apply and test in Fabric | Existing measures and supported bounded model rows; no assumed diagnosis-to-encounter filtering |
 | ADT, care-gap and high-cost scoring | Optional RTI notebooks/dashboard | Separate extension and access/configuration; not automatically available in Studio |
 | Discharge-prescription non-fill within a time threshold | Not implemented by this Studio flow | Requires orders, matching dispense events and elapsed-time logic |
 | Clinical guideline/policy recommendations | Not part of the two-tool configuration | Reference documents are not connected Studio knowledge or clinical authority |
 | Follow-up/outreach tracking and care-manager tasks | Not implemented | Requires explicit workflow data/integration and human authorization |
 | Intervention-to-outcome/prevention measurement | Not implemented | Requires durable intervention records, observation windows and an evaluation design |
 
-See the exact [selected/excluded tables](DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source).
+See the exact [target selections and relationship limits](DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source).
 Source-controlled assets and user-reported working routing are not verification
 of current live field/edge availability or saved/published parity.
 

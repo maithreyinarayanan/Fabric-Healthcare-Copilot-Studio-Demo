@@ -132,7 +132,10 @@ analyze.**
   diagnosis_key, medication_key, date_key, …). Copilot still uses relationships without them.
 - ETL/SCD plumbing: `_load_timestamp`, `effective_start_date`, `effective_end_date`.
 - Natural-ID columns that duplicate a name: `patient_id`, `provider_id`, `payer_id`, `claim_id`,
-  `prescription_id`, `encounter_id`, `diagnosis_id`, and `icd_code` (keep `icd_description`).
+  `prescription_id`, `encounter_id`, `diagnosis_id`, and `icd_code` in the
+  original aggregate-only setup. **Approved revision:** keep ICD codes for
+  recorded cohorts and minimal natural IDs for explicitly requested bounded
+  review rows; never expose names/contact details. See the additions below.
 
 **KEEP per table (the analytic surface):**
 
@@ -153,15 +156,33 @@ analyze.**
 
 **PII caution (`dim_patient`):** leave `first_name`, `last_name`, `address`, `phone`, `email`,
 `insurance_policy_number`, and `date_of_birth` **out** of the AI data schema. Row-level patient
-lookups should go through the lakehouse SQL path with explicit intent, not Copilot aggregates.
+lookups in the **current Analytics specialist** use supported bounded
+semantic-model rows with explicit intent, not a lakehouse SQL fallback.
+
+### Approved Analytics additions
+
+Apply the [12-table inventory and field additions](DATA_AGENT_GUIDE.md)
+alongside this schema. Include `dim_patient[patient_id]` and `is_current`,
+`dim_provider[provider_id]` and `is_current`, encounter/claim/diagnosis natural
+IDs, prescription and prescription-group IDs, fill sequence/days supply,
+medication name/generic/RxNorm/strength/form/route, ICD code/type/sequence,
+adherence measurement-window fields and necessary source date keys. Set numeric
+date-key summarization to **None**. Retain existing keys internally for
+relationships; do not surface surrogate keys as patient identities.
+
+This adds no model relationship or measure. In particular, selecting diagnosis
+fields does not establish diagnosis-to-encounter cohort filtering. Facility
+keys do not establish hospital labels. Validate against the live model rather
+than trusting table comments or legacy SQL examples.
 
 ---
 
 ## 4. AI instructions — *Add AI instructions* (⚠️ Fabric / Power BI service UI)
 
 **Prep data for AI → Add AI instructions.** This is the model's prompt: business context,
-terminology, measure preferences, analysis rules, and benchmarks. The DAX tool reads this (not
-the agent prompt, not `datasource.json`) when answering from the model. Paste the block below.
+terminology, measure preferences, and analysis rules. The DAX tool reads this (not
+the agent prompt, not `datasource.json`) when answering from the model. The block
+below is the approved Analytics revision, not the unchanged November 17 baseline.
 (10,000-character limit; keep it grouped by theme as shown — order and grouping affect output.)
 
 ```
@@ -172,7 +193,7 @@ TERMINOLOGY (map how users speak to the model)
 - "denials" / "denied claims" = fact_claim where denial_flag = 1; the reason is primary_denial_reason (blank when not denied).
 - "denial rate" = the [Denial Rate] measure (0-1 ratio shown as %). Never recompute it.
 - "collection rate" = [Collection Rate]. "at-risk revenue" = [At Risk Revenue].
-- "readmission" / "bounce-back" = a 30-day readmission, fact_encounter where readmission_flag = 1; use [Readmission Rate].
+- "readmission" / "bounce-back" = recorded fact_encounter[readmission_flag] = 1; use [Readmission Rate], flagged rows / ALL encounter rows in context. This is not a verified eligible-index 30-day measure. Inpatient+Emergency and all-encounter denominators differ; never silently substitute one. Eligible windows, planned flags and index-stay links require separate evidence.
 - "adherence" / "PDC" / "compliance" = agg_medication_adherence; adherent means pdc_score >= 0.80; use [Avg PDC Score] and [Adherent Rate]; adherence_category is the bucket.
 - "LOS" = [Avg Length of Stay] (days). "PMPM" = [PMPM]. "generic rate" = [Generic Fill Rate].
 - "chronic" = is_chronic = 1 on dim_diagnosis / dim_medication / agg_medication_adherence.
@@ -181,7 +202,7 @@ MEASURE-FIRST RULE
 For any rate, count, total, average, trend, or breakdown, use the model's existing measures instead of re-deriving math:
 - Denials & revenue (fact_claim): Total Claims, Denial Rate, Collection Rate, Total Billed, Total Paid, At Risk Revenue, Avg Denial Risk.
 - Encounters & readmissions (fact_encounter): Total Encounters, Readmission Rate, Avg Length of Stay, Avg Cost Per Encounter, PMPM, Total Charges, YoY Charge Growth, Inpatient Encounters, Emergency Encounters.
-- Pharmacy (fact_prescription): Total Fills, Generic Fill Rate, Avg Rx Cost Per Fill, Payer Rx Cost, Patient Copay Total.
+- Pharmacy (fact_prescription): Total Fills, Total Rx Cost, Generic Fill Rate, Avg Rx Cost Per Fill, Payer Rx Cost, Patient Copay Total.
 - Adherence (agg_medication_adherence): Avg PDC Score, Adherent Rate.
 - Diagnoses (fact_diagnosis): Unique Diagnoses, Chronic Diagnoses, Patients with Chronic Conditions.
 - Patients (dim_patient): Total Patients, Chronic Rate, Avg Patient Age.
@@ -197,17 +218,28 @@ GROUP-BY / JOIN RULES
   community/SDOH -> dim_sdoh[risk_tier] (join on zip_code).
 - For provider and patient (Type-2 SCD), always filter is_current = 1 so each entity counts once.
 - agg_* tables are pre-aggregated; never also sum the matching fact table for the same metric (avoids double counting).
+- Use only defined model relationships. The repository has no direct diagnosis-to-encounter, prescription-to-encounter or claim-to-encounter relationship. A shared encounter_key column is not evidence of filter propagation. Diagnosis filters do not automatically flow back through single-direction patient relationships to encounters; use only an owner-verified cohort measure/filter or report the gap.
+- Patients with Chronic Conditions counts distinct fact_diagnosis patient keys, not diagnosis rows or necessarily distinct longitudinal people across SCD versions. Unique Diagnoses counts distinct diagnosis keys, not patient prevalence. State the returned grain.
+- No facility dimension/name mapping is defined. Do not invent hospital names or equate department/provider with hospital.
+
+DATE AND FILL EVIDENCE
+- Encounter dates, claim dates and fill dates have active dim_date relationships. Discharge, payment and diagnosis dates have inactive relationships; use verified measures/explicit date treatment for those bases, never assume a date filter activates them.
+- Adherence has no dim_date relationship. Report measurement_period_start/end and adherence-row grain; Adherent Rate counts Adherent rows / all adherence rows, not distinct patients or observed ingestion.
+- Named medication analysis uses dim_medication with fact_prescription through the defined medication relationship. Resolve actual medication/class values and strength/form/route before grouping; prescription_group_id and fill_number aid review but do not prove complete orders or all fills.
+- Estimated coverage is [fill date, fill date + valid days_supply), with an exclusive end. If deriving gaps from verified fill rows, state overlap/stockpiling rules and observation as-of; distinguish closed inter-fill gaps from open gaps. Missing supply, duplicates, switching, discontinuation and incomplete capture must be disclosed. No fill-gap/PDC replacement measure is assumed available.
 
 ANALYSIS RULES
 - State the time period and grain in every answer. Format rates as %, money as $, durations in days.
 - For "top N", order by the relevant measure descending and return N rows.
 - Aggregate by default; only surface individual patient identifiers when explicitly asked.
 - If a measure returns 0 or blank, say it may be filtered or unavailable rather than asserting a true zero, and suggest a refinement.
+- For approved bounded examples default to at most 10 rows, stable ordering and minimal natural IDs; preserve exact aggregate population, period and status filters, and disclose truncation. A sample cannot establish population totals or identify the globally longest gaps without complete supported evidence.
+- Denial Rate is denied / ALL claims in context. A decided-only rate requires verified status membership and a separate label. Collection Rate is paid / billed; denied billed dollars are not realized loss. At Risk Revenue uses High or Medium predicted denial risk, not denial status.
+- Do not average subgroup rates or assert statistical significance, causation, treatment need or clinical urgency from these results. Missing support is a gap, not zero.
 
-BENCHMARKS (context and recommendations, not filters)
-- Readmission rate < 15%   - Denial rate < 8%   - Collection rate > 95%
-- PDC adherent >= 80%      - Generic fill rate >= 85%   - Inpatient length of stay 4-6 days
-When a metric beats or misses its benchmark, say so and suggest a concrete next step.
+REVIEW CONTEXT
+- Do not invent benchmark targets or describe the demo Quality Score as an accreditation measure. Use only explicitly supplied, applicable benchmarks with their definitions.
+- Separate findings, hypotheses and data-quality questions. Human reviewers retain treatment and operational decisions.
 ```
 
 ---
