@@ -1,9 +1,15 @@
 # Fabric MCS Demos: solution onboarding
 
+The idea here is to let the Fabric data agent do the heavy lifting: query the
+semantic model and return governed analytics. Copilot Studio then uses those
+results to do something useful, like prepare a leadership briefing, create a
+report or pair the analysis with another task.
+
 If you've already set up **HealthcareAnalyticsAgent** in Fabric, these solutions
-give you three Copilot Studio agents to try against that data. You can ask for
-a leadership briefing, create an HTML report, and review an email before sending
-it through Office 365 Outlook **Send an email (V2)**.
+give you three Copilot Studio agents to try that pattern. The included tools are
+the Analytics agent and Office 365 Outlook **Send an email (V2)**, so you can
+review a report email before sending it. You can build on that with other
+knowledge sources and actions as your workflow grows.
 
 They use **HealthcareAnalyticsAgent only**. You don't need an ontology or
 `HealthcareRelationshipAgent` for this walkthrough. The existing
@@ -61,7 +67,12 @@ Preview show the greeting and suggested prompts. Pharmacy is still **Thinking**
 in its Preview screenshot. These are a look at the experience, not completed
 report or email tests. The **0 credits** display isn't a funding check.
 
+The example output titles below were supplied for the demo. They're shown as
+text here; the full report files aren't included.
+
 #### Revenue Cycle Briefing Agent
+
+Example output title: **Payer Briefing: Medicaid Michigan (Largest Denied-Claim Volume)**
 
 ![Revenue Build: leadership-briefing and revenue-cycle-html-scorecard skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/revenue-build.png)
 
@@ -69,11 +80,15 @@ report or email tests. The **0 credits** display isn't a funding check.
 
 #### Quality Performance Advisor
 
+Example output title: **Observed readmissions and length of stay by encounter type**
+
 ![Quality Build: quality-performance-review and quality-leadership-briefing skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/quality-build.png)
 
 ![Quality Preview: greeting and suggested prompts, no analytical result](../../docs/images/copilot-studio-solutions/quality-preview.png)
 
 #### Pharmacy Adherence Advisor
+
+Example output title: **Adherent-row rates sit within a 3.7-point band across therapeutic areas, with Respiratory and Endocrine lowest**
 
 ![Pharmacy Build: pharmacy-adherence-review and pharmacy-leadership-briefing skills, Analytics and Outlook tools](../../docs/images/copilot-studio-solutions/pharmacy-build.png)
 
@@ -218,6 +233,14 @@ part of this contribution; these steps are how you check your own setup.
 | Email missing or attachment empty | Confirmation, action result, Name/ContentBytes mapping and recipient mailbox before retrying |
 | Agents already show Published after import | Automatic publication can happen; review connections and sharing before use |
 | Someone else can't use it | Their Fabric/source access, Outlook connection, licenses and app/channel access |
+
+## Make it your own
+
+Use these agents as a starting point. Add relevant knowledge sources to ground
+the conversation, connect approved data sources outside Fabric, or add actions
+that fit your team's workflow. Tailor the instructions and skills to the content
+you need. Keep the source permissions in place and review new actions before
+sharing the extended agent.
 
 ## Microsoft references
 
