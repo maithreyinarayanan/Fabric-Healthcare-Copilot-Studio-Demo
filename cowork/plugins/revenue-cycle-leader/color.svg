@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Revenue Cycle Leader - claim and payment coin</title>
+  <rect width="192" height="192" fill="#102536"/>
+  <rect x="12" y="12" width="168" height="168" rx="36" fill="#38344d" stroke="#71617d" stroke-width="2"/>
+  <rect x="45" y="37" width="86" height="117" rx="13" fill="#4d4564" stroke="#dcc4fa" stroke-width="6"/>
+  <line x1="64" y1="62" x2="109" y2="62" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="64" y1="83" x2="102" y2="83" stroke="#dcc4fa" stroke-width="5" stroke-linecap="round"/>
+  <line x1="64" y1="104" x2="86" y2="104" stroke="#dcc4fa" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="132" cy="127" r="30" fill="#e8bb72" stroke="#ffdda2" stroke-width="5"/>
+  <polyline points="144,114 125,114 120,120 126,126 137,129 143,135 138,141 120,141" fill="none" stroke="#38344d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="108" x2="132" y2="147" stroke="#38344d" stroke-width="4" stroke-linecap="round"/>
+</svg>

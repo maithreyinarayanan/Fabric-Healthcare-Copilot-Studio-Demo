@@ -3,7 +3,8 @@
 Reuse the two existing specialist agents in Fabric, or create them manually
 after a new foundation deployment if they do not exist. Then continue to
 [Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md). This guide contains both
-agents' **full user-supplied instructions** in one place.
+agents' full instructions in one place, including the approved Cowork Analytics
+scope expansion.
 
 ## Before you begin
 
@@ -20,10 +21,11 @@ agents' **full user-supplied instructions** in one place.
 - Work with synthetic data only. Do not run the inherited launcher, connect
   the working workspace to Git, or migrate the ontology.
 
-The instruction blocks below are the user's November 17, 2026 baseline,
-unchanged apart from normal spacing. Compare existing settings before applying
-authorized changes; the guides are not an API export or a live configuration
-verification.
+The November 17, 2026 baseline selected eight Analytics tables and excluded
+diagnosis, named-medication and prescription detail. That history remains in
+Git. The Analytics guidance below is the approved November 30 revision; the
+Relationship block remains the supplied baseline. These are instructions to
+apply and test, not an API export or proof of live configuration.
 
 ## Step 1 - Open the Analytics agent and confirm its source
 
@@ -34,7 +36,8 @@ verification.
    SQL fallback or copy the legacy HealthcareHLSAgent's dual-source setup.
 4. Compare the table checkboxes with the inventory below. Expand each selected
    table to inspect its fields; table selection is not a full column/measure
-   allowlist. Preserve existing field selections unless a change is deliberate.
+   allowlist. Add the four approved tables and fields below; compare both the
+   agent selections and the model's Prep for AI schema.
 
 **If this specialist does not exist in your new workspace:** select **+ New
 Item**, search for **Fabric data agent**, select it and name it
@@ -46,7 +49,7 @@ Do not add SQL as a fallback or assume this manual operation is a packaged
 import. Model Read access suffices for data-agent queries; editing the model's
 Prep for AI requires Write.
 
-| Selected in the user's UI | Analytical surface |
+| Target selection after applying this revision | Analytical surface |
 |---|---|
 | `agg_medication_adherence` | Adherence, including selected `drug_class` and `therapeutic_area` attributes |
 | `dim_date` | Available date/period attributes |
@@ -56,30 +59,63 @@ Prep for AI requires Write.
 | `dim_sdoh` | Community/social-determinant attributes |
 | `fact_claim` | Claims, denial and financial measures |
 | `fact_encounter` | Encounter, readmission/risk and length-of-stay measures |
+| `dim_diagnosis` | Recorded ICD codes, descriptions, categories and chronic flag |
+| `fact_diagnosis` | Diagnosis-coded populations and bounded recorded diagnosis rows |
+| `dim_medication` | Named medications, generic names, class, strength, form and route |
+| `fact_prescription` | Observed fills, days supply, refill sequence and pharmacy costs |
 
-| Unselected in the user's UI |
+| Keep unselected |
 |---|
 | `agg_readmission_by_date` |
-| `dim_diagnosis` |
-| `dim_medication` |
-| `fact_diagnosis` |
-| `fact_prescription` |
 
 **Expected result:** Analytics is bound to the existing semantic model with
 the intended analytical schema, not a second SQL source.
 
-Adherence by drug class/therapeutic area is supported by the selected aggregate;
-named-medication fields from `dim_medication`, diagnosis-specific and pharmacy
-fill-record analytics are not enabled by these selections. Excluded tables
-remain in the model and may support governed measures internally. Readmission
-measures available through `fact_encounter` are not ruled out merely because
-`agg_readmission_by_date` is unchecked.
+This is a **12-table target**, not a claim that the live agent has changed.
+Readmission measures through `fact_encounter` remain available even though
+`agg_readmission_by_date` stays unchecked.
+
+### Fields and relationship limits to check with the model owner
+
+Enable these in the agent and the model's **Prep data for AI** schema where
+supported; keep existing governed measures authoritative. The complete current
+model-owner block is in Section 4 of [Prep for AI](HLS_AGENT_PREP_FOR_AI.md).
+
+| Surface | Necessary fields/measures from the repository model |
+|---|---|
+| Recorded diagnoses | `dim_diagnosis`: `icd_code`, `icd_description`, `icd_category`, `is_chronic`; `fact_diagnosis`: `diagnosis_id`, `icd_code`, `diagnosis_type`, `diagnosis_sequence`, `present_on_admission`, `diagnosis_date_key`; `Unique Diagnoses`, `Chronic Diagnoses`, `Patients with Chronic Conditions` |
+| Medication identity | `dim_medication`: `medication_name`, `generic_name`, `rxnorm_code`, `drug_class`, `therapeutic_area`, `strength`, `form`, `route`, `is_chronic` |
+| Observed fills | `fact_prescription`: `prescription_id`, `prescription_group_id`, `fill_date_key`, `fill_number`, `days_supply`, `quantity_dispensed`, `refills_authorized`, `is_chronic_medication`, `pharmacy_type`, `total_cost`, `payer_paid`, `patient_copay`; existing pharmacy measures |
+| Exact bounded examples | `dim_patient[patient_id]`, `is_current`; `dim_provider[provider_id]`, `is_current`; `fact_encounter[encounter_id]`, `encounter_date_key`, `admission_type`, `encounter_type`, `readmission_flag`; `fact_claim[claim_id]`, status, flag, reason and amounts |
+| Periods and aggregate adherence | `dim_date[full_date]`, year/month/quarter attributes; adherence `measurement_period_start`, `measurement_period_end`, `covered_days`, `days_in_period`, `total_days_supply`, `total_fills`, `gap_days`, `pdc_score`, `adherence_category` |
+
+Natural IDs are for approved bounded review only, not public output; don't
+enable patient names, contacts, addresses or policy numbers. Date-key fields
+are source YYYYMMDD values, not quantities: set summarization to **None**.
+Keep relationship keys as model plumbing, not user-facing identifiers.
+
+The repository's `definition/relationships.tmdl` establishes medication-to-fill,
+patient-to-fill and date-to-fill relationships. Diagnosis dates use an
+**inactive** date relationship; claim dates are active, payment dates inactive;
+encounter dates are active, discharge dates inactive. Adherence has **no date
+relationship**: inspect its own measurement window.
+
+There is **no direct diagnosis-to-encounter, prescription-to-encounter or
+claim-to-encounter model relationship**, despite `encounter_key` columns and
+descriptive comments. Single-direction dimension relationships don't
+automatically propagate a diagnosis filter back through patient to encounters.
+Diagnosis-coded patient counts are supported by existing diagnosis measures;
+diagnosis-specific readmission rates need a model-owner verified cohort measure
+or verified filter propagation. Otherwise report the gap, not invented joins.
+No facility dimension/name mapping or eligible-index/linked-stay measure is
+present. A `facility_key` or provider `facility_id` is not a verified hospital
+name; don't relabel provider departments as hospitals.
 
 ## Step 2 - Paste the Analytics instructions
 
 Select **Data agent instructions** in the Fabric agent editor. Compare the
 current text, then paste the entire block below into that instructions pane
-if applying this baseline. Use the editor's save/apply control if shown and
+if applying this approved revision. Use the editor's save/apply control if shown and
 read the text back; control labels can vary by Fabric runtime.
 
 ```text
@@ -98,6 +134,9 @@ Answer questions about:
 - Patient population comparisons by age group, gender, insurance type, and geography
 - Social determinants of health
 - Medication adherence when available
+- Recorded diagnosis-coded populations using supported measures and filters
+- Named-medication costs and observed prescription-fill patterns
+- Bounded model row examples for an explicitly requested investigation
 
 RESPONSE RULES
 
@@ -107,15 +146,22 @@ RESPONSE RULES
 - For ranking questions, return a concise ranked table and identify the leading category.
 - Include the relevant denominator or volume when interpreting a rate.
 - State the time period when one is specified or present in the result.
+- Preserve exact filters, date basis, as-of date, numerator, denominator and record grain.
+- Use approved model relationships and model-owner Prep for AI guidance; do not invent cross-fact joins or assume diagnosis filters reach encounters.
+- Readmission flags over all encounters are not necessarily eligible-index 30-day readmissions. Do not substitute denominators or infer linked index stays.
+- Use adherence measurement periods explicitly. Observed fill gaps are estimated possession gaps, not proof of nonadherence, no treatment or actual consumption.
+- For requested examples, retrieve at most 10 rows by default from the same model population/window, with a stated ordering and minimal IDs. Disclose truncation and unsupported filters; examples never establish the aggregate denominator.
 - Do not claim that a patient will definitely be readmitted or that a claim will definitely be denied.
 - Do not provide diagnoses, treatment recommendations, or clinical advice.
 - Do not expose unnecessary patient-identifying information.
-- If a question requires traversing individual patient, provider, claim, diagnosis, medication, or community relationships, explain that it belongs to the Healthcare Relationship Agent.
+- Bounded rows within a supported semantic-model query belong here. Traversing connected journeys or explaining paths across entities belongs to the Healthcare Relationship Agent; do not route every detail request to the ontology.
 - If the data cannot answer the question, state that clearly instead of inventing an answer.
 ```
 
 **Expected result:** the instructions describe governed semantic-model
-analytics and defer individual relationship traversal to the other specialist.
+analytics, including supported bounded rows, and defer ontology path traversal
+to the other specialist. Update model Prep for AI as well: agent instructions
+alone do not tune model query generation.
 
 ### Keep model guidance separate
 
@@ -227,10 +273,15 @@ Use the Fabric agent chat only when testing is authorized:
 | Agent | Prompt | What to check |
 |---|---|---|
 | Analytics | `Which providers have the highest denial rates?` | Concise ranked table, percentages, denied/total volumes and leading provider from the actual governed result |
+| Analytics | `Rank recorded chronic diagnosis categories by patients with chronic conditions.` | Actual diagnosis measure; distinct patient-key grain, chronic filter, inactive diagnosis-date relationship handled explicitly |
+| Analytics | `Compare total fills and total prescription cost by named medication for the last complete quarter available.` | Actual medication fields, existing measures, active fill-date relationship and explicit quarter |
+| Analytics | `For an observed insulin product I select, show up to 10 fill records for the requested review population, including fill dates and days supply.` | Resolve actual product values, preserve filters, minimal IDs, date basis and bound; no diagnosis/treatment advice |
+| Analytics | `Compare readmission rates by diagnosis and hospital.` | Report missing cohort propagation/facility mapping unless the live owner has verified support; no improvised join or hospital labels |
 | Relationship | `For synthetic patient <known patient ID>, show encounters and treating providers.` | Replace the placeholder with an operator-verified synthetic ID; explain the actual ontology path; at most 10 records unless more requested |
 
-The user reports the Analytics prompt worked; no numeric results or successful
-Relationship traversal are invented here. Inspect available run steps for
+The user reported the original provider-ranking prompt worked. The expanded
+scope and new tests have **not** been applied or run against live Fabric here;
+no numeric results or successful Relationship traversal are invented. Inspect run steps for
 source grounding. A risk score is not a guaranteed outcome and a linked record
 is not causal evidence.
 
@@ -245,7 +296,7 @@ the published version changed. Then follow
 | Problem | Check |
 |---|---|
 | Analytics asks for SQL tables or returns raw joins | Confirm `HealthcareAnalyticsAgent`, semantic-model-only source, selected fields and model Prep for AI; do not use legacy HLS instructions |
-| A medication/diagnosis/fill question cannot be answered | Check selected schema and available measures; don't add excluded sources just to force an answer |
+| A medication/diagnosis/fill question cannot be answered | Check the four added tables, Prep for AI fields, published version and supported relationships/measures; report any remaining gap, never add SQL to force an answer |
 | Relationship returns a rate or financial total | Use Analytics for the aggregate; use Relationship only for connected examples |
 | A relationship is missing or results are empty | Inspect actual ontology definitions/bindings with the owner; do not invent an edge or redeploy the ontology |
 | An agent is absent from Studio's picker | Confirm publication, same tenant/account and authorized access to the agent and sources |

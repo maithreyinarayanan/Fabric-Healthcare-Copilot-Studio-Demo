@@ -125,8 +125,10 @@ Under value-based reimbursement, quality measures are directly tied to payment. 
 
 **Demo mapping.** Curated encounter data includes actual outcomes and predicted
 risk fields. Ask Analytics to compare governed readmission measures and risk by
-available encounter/population attributes. Diagnosis-specific aggregates are
-not enabled by the current Analytics table selection. A bounded relationship
+available encounter/population attributes. The approved Analytics expansion
+enables recorded diagnosis-coded counts after application/testing; diagnosis-
+specific readmission rates still need verified cohort filter propagation.
+A bounded relationship
 example is not a validated clinical worklist or a guarantee of readmission.
 
 #### Featured end-to-end scenario

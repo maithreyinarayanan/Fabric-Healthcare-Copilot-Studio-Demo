@@ -1,0 +1,6 @@
+{
+  "name": "pharmacy-leader",
+  "version": "1.0.0",
+  "description": "Review chronic medication coverage and observed fills, then prepare a pharmacy team review workbook.",
+  "skills": "./skills/"
+}

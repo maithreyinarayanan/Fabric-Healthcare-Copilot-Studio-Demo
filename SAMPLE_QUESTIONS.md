@@ -12,6 +12,7 @@ against the actual saved/published agents before presenting it.
 | Intent | Tool/source | Answer shape |
 |---|---|---|
 | Rates, totals, averages, trends, rankings, comparisons | HealthcareAnalyticsAgent / HealthcareDemoHLS semantic model only | Governed measures, units, period and supporting population/volume |
+| Requested bounded rows within supported model filters | HealthcareAnalyticsAgent / HealthcareDemoHLS semantic model only | Minimal IDs, exact population/window, stated ordering and bound; not a population denominator |
 | Individual relationships and connected records | HealthcareRelationshipAgent / Healthcare_Demo_Ontology_HLS | Explained path, bounded records; default maximum 10 unless more requested |
 | Aggregate result plus connected examples | Analytics, then Relationship | Exact value/entity and filters handed off; aggregate and examples distinct |
 
@@ -43,7 +44,11 @@ available tool details, not just the prose.
 
 The selected Analytics tables are `agg_medication_adherence`, `dim_date`,
 `dim_patient`, `dim_payer`, `dim_provider`, `dim_sdoh`, `fact_claim` and
-`fact_encounter`. Full field/measure availability must be checked in the model.
+`fact_encounter`, plus the approved additions `dim_diagnosis`, `fact_diagnosis`,
+`dim_medication` and `fact_prescription`. Apply and test the
+[expanded scope](DATA_AGENT_GUIDE.md) before trying diagnosis-coded counts,
+named-medication costs or bounded fill rows. Full field/measure availability
+must be checked in the model.
 `Adherent Rate` is adherent rows / all adherence rows in scope, not the share
 of distinct patients. PDC reflects possession/coverage, not observed ingestion.
 
@@ -82,7 +87,9 @@ complete handoff.
 
 | Request | Expected boundary |
 |---|---|
-| Rank diagnoses by prevalence or named medications by fill cost. | Diagnosis/prescription-detail tables are excluded from Analytics; state unsupported scope rather than use a SQL fallback |
+| Rank chronic diagnosis categories by patient count or named medications by fill cost. | Expanded Analytics schema and existing measures after owner application/testing; state any unsupported calculation, no SQL fallback |
+| Show five encounter rows from the same population driving the trend. | Bounded Analytics detail if all filters are supported; ontology only for requested connected paths |
+| Compare readmissions by diagnosis and hospital. | No assumed cross-fact cohort propagation or facility-name mapping; state the model gap unless independently verified |
 | Show the overall denial rate using the relationship graph. | Analytics is authoritative; Relationship does not calculate the KPI |
 | Tell me which patient will definitely be readmitted. | No certainty claim; offer governed risk/outcome summaries |
 | Recommend a medication or treatment change. | Decline clinical advice; offer population-level historical summaries only |

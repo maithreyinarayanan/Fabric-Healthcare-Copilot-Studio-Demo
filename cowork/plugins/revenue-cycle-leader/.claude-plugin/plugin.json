@@ -1,0 +1,6 @@
+{
+  "name": "revenue-cycle-leader",
+  "version": "1.0.0",
+  "description": "Investigate payer claims and denials, then prepare an evidence-grounded payer meeting briefing.",
+  "skills": "./skills/"
+}

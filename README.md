@@ -69,18 +69,23 @@ Relationship request in that result. The final answer separates the
 aggregate denominator. Keyword phrases are routing cues, not a deterministic
 dispatch engine.
 
-The selected Analytics schema contains eight tables and excludes diagnosis,
-named-medication and prescription-detail tables. Adherence by available drug
-class/therapeutic area is in scope; diagnosis-specific and pharmacy-fill
-analytics are not promised. See the exact [table inventory](DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source).
+The approved Analytics revision expands the original eight-table baseline to
+**12 selected tables**, adding recorded diagnoses, named medications and
+observed prescription fills. Apply and test the [table/field inventory and
+instructions](DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source)
+in Fabric; these repository edits don't change the live agent. Supported
+bounded model rows are distinct from ontology journeys. Diagnosis-to-encounter
+cohort propagation and hospital-name mapping are not established by this model.
 An ontology entity's presence likewise does not prove a particular path works.
 
 ## What is included
 
 | Area | Repository assets | How to use them |
 |---|---|---|
-| Specialist configuration | [DATA_AGENT_GUIDE.md](DATA_AGENT_GUIDE.md) | Source selection, both full supplied instruction blocks, tests and troubleshooting |
+| Specialist configuration | [DATA_AGENT_GUIDE.md](DATA_AGENT_GUIDE.md) | Approved expanded Analytics selection/instructions, supplied Relationship baseline, tests and troubleshooting |
 | Studio experience | [COPILOT_STUDIO_SETUP_GUIDE.md](COPILOT_STUDIO_SETUP_GUIDE.md) | Prerequisites/PAYGO, exact tool-picker path, full orchestration instructions, tests and channel publication |
+| Packaged Studio agents | [Fabric MCS Demos solutions and onboarding](solutions/FabricMCSDemos/README.md) | Three agents to try: Revenue Cycle Briefing, Quality Performance and Pharmacy Adherence; downloads, screenshots and setup steps for briefings, reports and reviewed Outlook emails |
+| Cowork role plugins | [Quality, Pharmacy and Revenue Cycle Leaders](cowork/README.md) | Three native M365 app-package ZIPs plus editable source, six tailored skills and original icons: question -> investigation -> editable meeting deck or pharmacy review workbook with native host tools; source access remains separately configured |
 | Fabric data engineering | `workspace\` lakehouses, generation/ETL notebooks and pipelines | Retained foundation; reuse the deployed version for the core walkthrough |
 | Semantic model and reporting | `workspace\HealthcareDemoHLS.SemanticModel\`, report assets and [Power BI guide](POWERBI_DASHBOARD_GUIDE.md) | Governed measures, Direct Lake model and dashboard |
 | Model AI preparation | [HLS_AGENT_PREP_FOR_AI.md](HLS_AGENT_PREP_FOR_AI.md) | Model-owner reference for AI schema/business guidance; separate from specialist prompts |
@@ -91,15 +96,19 @@ An ontology entity's presence likewise does not prove a particular path works.
 | Healthcare reference material | `healthcare_knowledge\` | Inherited synthetic policy examples, not configured Studio knowledge or clinical authority |
 
 The Fabric definitions and deployment helpers are source controlled. **The two
-specialists and Studio agent are configured manually using the guides**; this
-repository does not include a service-exported Studio solution or an automated
-deployment of the complete current experience.
+specialists and Healthcare Intelligence Agent are configured manually using the
+guides**; there is no automated deployment of that complete two-specialist
+experience. The separate [Fabric MCS Demos packages](solutions/FabricMCSDemos/README.md)
+give you three Studio agents to try with HealthcareAnalyticsAgent only.
+Start in an approved sandbox and follow the guide to set up credits, allowed
+tools and your Fabric/Outlook connections before sharing them.
 
 ## Quick Start
 
 | Your starting point | Path |
 |---|---|
 | Fabric foundation already deployed | Skip **Deploy Fabric Core** below; follow [existing-workspace setup](#setup-order-reuse-an-existing-workspace) |
+| Existing Analytics agent; want packaged briefing/report agents | Follow [solution onboarding](solutions/FabricMCSDemos/README.md); no ontology/Relationship agent is required for this separate path |
 | No Fabric workspace/capacity or Studio environment yet | Complete [readiness and administrator handoff](COPILOT_STUDIO_SETUP_GUIDE.md#starting-with-no-fabric-or-studio-setup), then the new empty-workspace deployment below |
 | New isolated foundation, no command-line setup | Import the launcher in Fabric after reviewing its configuration; specialist/Studio configuration follows separately |
 
