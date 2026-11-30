@@ -166,26 +166,15 @@ consumption and limits.
    Outlook connections. There are two per agent, six altogether. If the wizard
    doesn't prompt, open the solution's connection references and check them.
 4. Once import finishes, open each agent's
-   **Build > Tools > HealthcareAnalyticsAgent**. Reconnect/select your published
-   Fabric agent using the Fabric IQ Data MCP/OneLake picker where editing is
-   allowed. Check that both the workspace and Fabric item point to your target.
+   **Build > Tools > HealthcareAnalyticsAgent**. Select your published
+   HealthcareAnalyticsAgent in the intended Fabric workspace using the
+   Fabric IQ Data MCP/OneLake picker, then try a query in Preview.
 5. Open **Send an email (V2)** for each agent. Check the Outlook connection,
    Invoker/User authentication and input mappings. Keep the email review and
    explicit confirmation step.
 6. Check the instructions, both skills and their bundled files. Save changes,
    then check authentication, channels and sharing settings. You may need to
    configure these after import.
-
-**Changing the connection isn't always enough.** The Fabric tool also stores
-the original workspace and item IDs (`workspaceObjectId` and `artifactObjectId`).
-A new connection can still point to the old item. Check both, then run a query
-against your known target. If the managed solution or environment policy won't
-let you change them, ask for a configurable export or use unmanaged in a
-separate approved authoring environment. Don't edit the ZIP to work around it.
-
-If import fails, download its log and resolve the missing dependencies with
-the owner. Microsoft's general solution-import article covers the standard
-harness; these newer-harness packages still need testing in your target.
 
 ## Try it in Preview
 
@@ -222,11 +211,10 @@ part of this contribution; these steps are how you check your own setup.
 | If you see this | Check here |
 |---|---|
 | Import fails | Import log, Dataverse/harness support, licenses and missing components |
-| Fabric agent missing or wrong data returned | Published target agent, same tenant, caller access, and both workspace/item IDs |
+| Fabric agent missing or wrong data returned | Selected Fabric workspace, published Analytics agent, same tenant and caller access |
 | Tool blocked | ACP, DLP and inherited group rules; correct Fabric server and Outlook/internal action scope |
 | Preview asks for credits | Funding for this environment, available credits, cap, MAC policy priority or PPAC association, and propagation |
 | Skill or download unavailable | Dedicated agent settings, bundled files, permitted execution and the runtime error |
-| Managed tool can't be edited | Managed settings and environment customization policy; request a configurable export or separate unmanaged authoring target |
 | Email missing or attachment empty | Confirmation, action result, Name/ContentBytes mapping and recipient mailbox before retrying |
 | Agents already show Published after import | Automatic publication can happen; review connections and sharing before use |
 | Someone else can't use it | Their Fabric/source access, Outlook connection, licenses and app/channel access |
@@ -241,6 +229,6 @@ can vary by tenant.
 - [Set up pay-as-you-go](https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-set-up)
 - [Microsoft Copilot harness billing and credits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview)
 - [Fabric data agent as a Studio tool](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio-tool)
-- [Solution import/export workflow (standard-harness scope)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export)
+- [Solution import/export](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export)
 - [Agent skills overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview)
 - [Created files (preview)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/created-files-overview)
