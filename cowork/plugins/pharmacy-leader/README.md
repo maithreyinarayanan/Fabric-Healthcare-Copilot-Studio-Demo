@@ -2,12 +2,11 @@
 
 ![Pharmacy Leader: capsule and coverage marks](color.png)
 
-Start with chronic medication coverage, focus on an observed product, then
-prepare a review list. This portable source plugin has
-[medication-coverage-review](skills/medication-coverage-review/SKILL.md) and
-[pharmacy-review-list](skills/pharmacy-review-list/SKILL.md).
+If you're reviewing medication coverage with the pharmacy team, start with the
+overall pattern, focus on a medication, then put together a list the team can
+take a closer look at.
 
-## Paste these in order
+## Try it
 
 > When are we seeing the biggest gaps in chronic medication coverage?
 
@@ -15,40 +14,18 @@ prepare a review list. This portable source plugin has
 
 > Put together a review list for the pharmacy team, with a short summary of why each patient needs a closer look.
 
-Resolve insulin to the actual product/class values, including strength/form/
-route. Don't assume different products are interchangeable. Estimated gaps
-are possession evidence, **not** observed consumption, nonadherence, absence
-of treatment or an instruction to restart insulin.
+## What to expect
 
-Artifact naming example from the historical workflow:
-`Insulin_Refill_Gap_Review_List.xlsx`, with **Summary**, **Review List**,
-**Fill History**, **Monthly Trend**, **By Drug Class** tabs. Use the resolved
-medication and actual observation period/as-of in a fresh file; no fixed
-patient identities, months or results are bundled.
+An editable Excel workbook such as `Insulin_Refill_Gap_Review_List.xlsx`, with
+**Summary**, **Review List**, **Fill History**, **Monthly Trend** and
+**By Drug Class** tabs. Each review entry should have a short reason and the
+fill history behind it.
 
-## Dependencies and review
+Use the Fabric IQ and Excel setup in the [main guide](../../README.md), with
+named-medication and fill fields enabled in Analytics. The gaps are estimates
+from observed fills, not proof that someone isn't taking their medication.
+Review the list with the pharmacy team before using it.
 
-Separately configured, approved Fabric access to published
-`HealthcareAnalyticsAgent` / `HealthcareDemoHLS` with named medications,
-prescription fills and adherence measurement-window fields, plus native host
-Excel tools, are required. This plugin grants neither tools nor access and
-configures no Cowork-to-Studio route. No report engine or patient report is
-bundled. Missing data means a clearly labeled structure-only draft; missing
-Office tools means verified content in chat, not a claimed workbook.
-
-Keep governed PDC/Adherent Rate separate from derived observed fill gaps.
-State complete-history/truncation limits, supply/overlap rules, exact windows
-and reconciliation. No SQL fallback, invented joins, clinical urgency from
-days alone or autonomous treatment/record changes. Use minimal approved IDs;
-review lists are sensitive even for synthetic data. No sending/publication.
-
-This directory is editable **source**. Upload
-[Pharmacy_Leader_Cowork.zip](../../packages/Pharmacy_Leader_Cowork.zip), the native
-M365 app package containing its reviewed `manifest.json`, two skills and PNGs.
-The [upload guide](../../README.md) records user-supplied publisher/URL metadata
-and the outstanding tenant/policy acceptance caveat. Original `color.svg` /
-`outline.svg` accompany the 192x192 color and 32x32 white/transparent PNGs.
-Official-schema/local archive checks passed. The user's screenshots show
-Pharmacy Leader in Added, its two skills and enabled toggle, with Fabric IQ
-already added. Data access, runtime queries and artifact generation remain
-unverified.
+[Download Pharmacy Leader](../../packages/Pharmacy_Leader_Cowork.zip).
+Its two skills are [medication coverage review](skills/medication-coverage-review/SKILL.md)
+and [pharmacy review list](skills/pharmacy-review-list/SKILL.md).
