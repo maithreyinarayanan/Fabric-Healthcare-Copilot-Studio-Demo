@@ -227,7 +227,7 @@ after creating the specialist in Module 5, then retain useful cases for Studio.
 - **Build or customize Power BI reports:** the
   [full upstream authoring guide](../docs/optional/POWERBI_DASHBOARD_GUIDE.md)
   retains its DAX, page layouts, visuals, and formatting instructions.
-- **Create verified answers:** [Prep for AI, Section 5](../HLS_AGENT_PREP_FOR_AI.md#5-verified-answers--verified-answers)
+- **Create verified answers:** [Prep for AI, Section 5](../docs/reference/HLS_AGENT_PREP_FOR_AI.md#5-verified-answers--verified-answers)
   covers trigger phrases and approved report visuals. These can guide query
   generation, but authoring the visuals is not required for this core lab.
   Fabric data agents use their metadata; they do not return the visual itself.

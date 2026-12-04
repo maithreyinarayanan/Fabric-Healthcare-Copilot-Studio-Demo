@@ -39,7 +39,7 @@ Check that you can access the intended **HealthcareAnalyticsAgent /
 HealthcareDemoHLS** data, and that Cowork has the Excel and PowerPoint tools
 for the outputs you want. The plugins don't grant those permissions. For
 diagnosis, named-medication and fill questions, follow the
-[Analytics setup](../DATA_AGENT_GUIDE.md) to enable the required fields.
+[Analytics setup](../docs/reference/DATA_AGENT_GUIDE.md) to enable the required fields.
 
 Keep initial sharing to **Only you** if prompted. The screenshots show the
 plugins added; they don't show completed data queries or generated Office files.

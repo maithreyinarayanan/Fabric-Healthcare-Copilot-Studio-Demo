@@ -52,6 +52,6 @@ illustrations, not the current Studio/Cowork architecture or proof of a working
 path. Use the root README for the active architecture.
 
 Historical story pages are preserved under
-[review-before-delete](../../review-before-delete/README.md), outside the
+[review-before-delete](../archive/README.md), outside the
 learner route. Do not use their proposed clinical actions or outcome narratives
 as evidence that this demo performs those actions.

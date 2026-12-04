@@ -1,7 +1,7 @@
 > **Fabric foundation configuration reference.** Retained from the upstream
 > HLS/graph instructions. Compare templates with the actual saved configuration
 > before applying them. Do not paste these combined-agent instructions into
-> [HealthcareAnalyticsAgent](../../DATA_AGENT_GUIDE.md).
+> [HealthcareAnalyticsAgent](DATA_AGENT_GUIDE.md).
 > The upstream feature-branch test harness is not part of this walkthrough;
 > use the existing-workspace manual checks instead of redeploying the ontology.
 

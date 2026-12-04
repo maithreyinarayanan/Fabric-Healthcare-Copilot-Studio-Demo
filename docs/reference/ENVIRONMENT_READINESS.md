@@ -43,6 +43,9 @@ Fabric guide. Do not run deployment against an existing workspace.
   tenant settings. These are service prerequisites, not a workload-sizing
   guarantee. Have the administrator review the linked tenant requirements;
   do not enable settings without approval.
+- **F8** is a modest-scale deployment example, not a performance guarantee.
+  F64 is not a universal lab requirement; do not assume trial capacity meets
+  the paid-capacity requirement.
 - Both Fabric agents must be published and answer their intended questions in
   Fabric. Use the same tenant and account in Fabric and Studio for setup.
 - Obtain appropriate read access to each agent and its underlying source.
@@ -121,6 +124,33 @@ the Fabric agents/sources; with **Maker** authentication consumers see data
 through the maker's access. Have the owner approve the identity/audience;
 never switch modes to bypass a user's denied access. Publication does not
 grant app approval, licensing or source permissions.
+
+## Microsoft 365 and Cowork licensing
+
+- Confirm an eligible Microsoft 365 base subscription and assign the applicable
+  Copilot entitlement. E3/E5, Power BI Pro/PPU, and Studio credits alone do not
+  establish that entitlement.
+- For the documented Cowork work-account route, assign **Microsoft 365 Copilot**
+  and enable Cowork with approved usage billing. In worldwide tenants, confirm
+  a spending policy covers the user and includes Cowork. Government tenants
+  have different availability and enablement rules.
+- Permit the selected custom role ZIP and start with **Only you** sharing.
+  Confirm authorized Fabric, Excel, PowerPoint, and Outlook access for the
+  intended workflow; uploading a plugin does not grant these services.
+- Microsoft also documents PAYGO for agents in Copilot Chat. Treat that as a
+  separate deployment/licensing route, not a replacement for this guide's
+  Studio builder or licensed Cowork requirements.
+
+### Official licensing and billing references
+
+- [Fabric licenses](https://learn.microsoft.com/fabric/enterprise/licenses)
+  and [Fabric-to-Studio prerequisites](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool).
+- [Copilot license options](https://learn.microsoft.com/copilot/plan/copilot-license-options)
+  and [license assignment](https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users).
+- [Studio usage billing](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview)
+  and [Copilot Chat PAYGO](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up#create-billing-plan-for-microsoft-365-copilot-chat).
+- [Cowork prerequisites](https://learn.microsoft.com/copilot/cowork/get-started#prerequisites)
+  and [administration](https://learn.microsoft.com/copilot/cowork/cowork-admin-governance).
 
 This reference preserves supplied procedures and observed UI paths from
 **November 17, 2026**. Integration, Fabric licensing, and newer-harness billing

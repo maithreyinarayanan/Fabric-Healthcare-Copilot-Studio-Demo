@@ -13,7 +13,7 @@ knowledge sources and actions as your workflow grows.
 
 They use **HealthcareAnalyticsAgent only**. You don't need an ontology or
 `HealthcareRelationshipAgent` for this walkthrough. The existing
-[Healthcare Intelligence Agent setup](../../COPILOT_STUDIO_SETUP_GUIDE.md)
+[Healthcare Intelligence Agent setup](../../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md)
 is still there if you want the two-specialist analytics and relationship demo.
 
 > **Start in an approved sandbox.** Importing can publish the agents
@@ -63,7 +63,7 @@ Review that full snapshot before sharing it. Revenue produces HTML only.
 For a question -> investigation -> editable Office artifact workflow, see the
 separate [Cowork role source plugins](../../cowork/README.md). They use the same
 three leadership personas with native host document tools, not these bundled
-report engines. The [approved Analytics expansion](../../DATA_AGENT_GUIDE.md)
+report engines. The [approved Analytics expansion](../../docs/reference/DATA_AGENT_GUIDE.md)
 adds recorded diagnoses, named medications and observed fills after owner
 application/testing. The Studio ZIPs and their historical examples are unchanged;
 their imported instructions/skills may need maker review for expanded questions.
@@ -128,14 +128,14 @@ connected-record investigation or clinical action tools.
 | A Studio environment | An approved Dataverse environment that supports solution imports and the newer Microsoft/GitHub Copilot harness, in the same tenant as Fabric |
 | Maker access and licenses | Permission to import solutions and edit agents, plus the required builder/user licenses; your environment owner can confirm the roles |
 | A working Fabric agent | Populated `HealthcareDemoHLS` and published `HealthcareAnalyticsAgent`, using the semantic model only, on supported paid capacity with the required tenant AI settings |
-| The right model scope | Check [Analytics source setup](../../DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source) and the [Prep for AI reference](../../HLS_AGENT_PREP_FOR_AI.md) with the model owner |
+| The right model scope | Check [Analytics source setup](../../docs/reference/DATA_AGENT_GUIDE.md#step-1---open-the-analytics-agent-and-confirm-its-source) and the [Prep for AI reference](../../docs/reference/HLS_AGENT_PREP_FOR_AI.md) with the model owner |
 | Allowed tools and skills | Fabric IQ Data MCP, Outlook Send an email (V2), uploaded skills, bundled Python execution and file downloads allowed in the target |
 | Credits | Available credits or approved billing coverage for the environment where you'll import the solutions |
 | A small test audience | Synthetic data, approved Fabric-to-Studio data handling, and permission to send a test email to yourself |
 
 **Already have the Fabric workspace? Reuse it.** You don't need to rerun the
 launcher, regenerate data, deploy an ontology or connect the workspace to Git.
-See the [Fabric prerequisites](../../COPILOT_STUDIO_SETUP_GUIDE.md#fabric-capacity-tenant-and-source-access)
+See the [Fabric prerequisites](../../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md#fabric-capacity-tenant-and-source-access)
 for capacity and access details. Your administrator should also review how
 Studio processes Fabric results across the services' data/geographic boundaries.
 
@@ -240,7 +240,7 @@ mailbox before retrying so you don't send duplicates.
 Once the tests look right, publish your saved changes and invite a small
 approved audience. Check their licenses, app/channel availability, Fabric
 access and Outlook connections using the
-[consumer checklist](../../COPILOT_STUDIO_SETUP_GUIDE.md#teams-and-microsoft-365-consumer-readiness).
+[consumer checklist](../../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md#teams-and-microsoft-365-consumer-readiness).
 Import, reports and email delivery haven't been tested in a live target as
 part of this contribution; these steps are how you check your own setup.
 

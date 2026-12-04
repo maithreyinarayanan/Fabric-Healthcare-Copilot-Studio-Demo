@@ -110,7 +110,7 @@ create a replacement graph, or independently join records to force a result.
 
 The launcher includes inherited ontology/graph setup, but successful deployment
 output alone does not verify usable traversals. The
-[Relationship source reference](../DATA_AGENT_GUIDE.md#step-3---open-the-relationship-agent-and-confirm-its-ontology)
+[Relationship source reference](../docs/reference/DATA_AGENT_GUIDE.md#step-3---open-the-relationship-agent-and-confirm-its-ontology)
 documents the supplied baseline and its limits.
 
 ## Checkpoint
