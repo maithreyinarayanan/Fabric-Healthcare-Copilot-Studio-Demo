@@ -1,3 +1,8 @@
+> **Separate Fabric extension.** Full upstream dashboard instructions and
+> KQL examples are retained. Demo-script numbers are illustrative source values,
+> not expected live counts. Alert/Operations Agent wiring requires separate
+> setup; the current Studio agent does not acquire RTI data automatically.
+
 # Healthcare RTI Real-Time Dashboard Guide
 
 ## Overview
@@ -434,12 +439,9 @@ RTI Streaming Notebooks
         │
         ├──► RTI Dashboard (human monitoring — this guide)
         │
-        ├──► Optional RTI data-agent surface (separate configuration)
+        ├──► Fabric Data Agent / Graph (contextual queries)
         │
-        └──► Operations scaffolding / Activator (delivery requires setup)
+        └──► Operations Agent / Activator (automated alerts)
 ```
 
-The two-specialist Studio walkthrough does not automatically connect to this
-KQL database. Keep RTI separate from the semantic-model-only Analytics source;
-see [the current architecture](README.md#architecture). Scoring/alerts are
-synthetic operational signals, not clinical recommendations or proven fraud.
+> **Streaming detects the signal. The graph connects the context. Qualified users review the evidence. The dashboard gives humans the visibility to verify and intervene.**

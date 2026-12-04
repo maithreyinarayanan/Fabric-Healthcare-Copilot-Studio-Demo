@@ -8,7 +8,7 @@ scope expansion.
 
 ## Before you begin
 
-- Check [prerequisites and funding](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding)
+- Check [prerequisites and Copilot licensing](lab-guide/00-prerequisites.md)
   for Fabric capacity/tenant settings, Studio environment funding and channel
   licensing before building or testing.
 - Sign in to [Microsoft Fabric](https://app.fabric.microsoft.com) with access to
@@ -18,6 +18,10 @@ scope expansion.
 - Confirm the existing `HealthcareDemoHLS` semantic model and
   `Healthcare_Demo_Ontology_HLS` ontology are available. Do not redeploy an
   existing backend or create duplicate agents.
+- Complete [model inspection and Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md)
+  and [ontology inspection](lab-guide/04-ontology-and-relationships.md) **before
+  creating the specialists**. Agent-level instructions do not replace saved
+  model AI schema/instructions.
 - Work with synthetic data only. Do not run the inherited launcher, connect
   the working workspace to Git, or migrate the ontology.
 
@@ -314,4 +318,4 @@ Microsoft Learn checked November 17, 2026:
 [configuration layers](https://learn.microsoft.com/fabric/data-science/data-agent-configurations),
 [Studio tool prerequisites](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool).
 For the inherited dual-source agent only, see
-[Legacy HealthcareHLSAgent reference](LEGACY_HLS_DATA_AGENT_GUIDE.md).
+[HealthcareHLSAgent foundation reference](docs/reference/HEALTHCARE_HLS_AGENT_GUIDE.md).

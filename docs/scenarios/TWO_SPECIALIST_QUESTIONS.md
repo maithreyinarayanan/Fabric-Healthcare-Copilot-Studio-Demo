@@ -1,8 +1,8 @@
 # Sample Questions - Healthcare Intelligence Agent
 
 Use these in **Healthcare Intelligence Agent** after completing
-[Fabric specialist setup](DATA_AGENT_GUIDE.md) and
-[Studio prerequisites/setup](COPILOT_STUDIO_SETUP_GUIDE.md). They are prompts
+[Fabric specialist setup](../../DATA_AGENT_GUIDE.md) and
+[Studio prerequisites/setup](../../COPILOT_STUDIO_SETUP_GUIDE.md). They are prompts
 and expected behaviors, **not fixed result fixtures or claims of live testing**.
 The user reported a successful provider-denial ranking; rehearse each question
 against the actual saved/published agents before presenting it.
@@ -46,7 +46,7 @@ The selected Analytics tables are `agg_medication_adherence`, `dim_date`,
 `dim_patient`, `dim_payer`, `dim_provider`, `dim_sdoh`, `fact_claim` and
 `fact_encounter`, plus the approved additions `dim_diagnosis`, `fact_diagnosis`,
 `dim_medication` and `fact_prescription`. Apply and test the
-[expanded scope](DATA_AGENT_GUIDE.md) before trying diagnosis-coded counts,
+[expanded scope](../../DATA_AGENT_GUIDE.md) before trying diagnosis-coded counts,
 named-medication costs or bounded fill rows. Full field/measure availability
 must be checked in the model.
 `Adherent Rate` is adherent rows / all adherence rows in scope, not the share
@@ -112,12 +112,12 @@ These are synthetic rule/scoring outputs, not proof of fraud or future clinical
 events. Unified operations triage/action-routing scaffolding and webhook/
 Activator setup must be inspected separately; don't claim EHR/SIU task closure
 or a working alert merely because a notebook prints a module description.
-See [RTI streaming](RTI_STREAMING_GUIDE.md) and
-[RTI dashboard](RTI_DASHBOARD_GUIDE.md).
+See [RTI streaming](../optional/RTI_STREAMING_GUIDE.md) and
+[RTI dashboard](../optional/RTI_DASHBOARD_GUIDE.md).
 
 ## Optional combined HLS agent
 
 The inherited launcher/default `HealthcareHLSAgent` retains a different
-SQL/DAX design. Its [technical reference](LEGACY_HLS_DATA_AGENT_GUIDE.md)
-and [legacy instructions](DATA_AGENT_INSTRUCTIONS.md) are not the routing or
+SQL/DAX design. Its [technical reference](../reference/HEALTHCARE_HLS_AGENT_GUIDE.md)
+and [legacy instructions](../reference/FABRIC_AGENT_INSTRUCTIONS.md) are not the routing or
 question contract for this two-specialist Studio demo.

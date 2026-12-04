@@ -9,6 +9,11 @@
 > are artifact capabilities, not instructions to connect the working workspace
 > to Git. Compare all model/UI guidance to the current service before applying.
 
+> **Required walkthrough:** complete [model inspection and Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md)
+> before ontology inspection and manual specialist creation. **Sections 3-4 are
+> the core model-owner setup.** Section 5's report visuals/verified answers are
+> an optional enhancement, not a requirement to build a Power BI dashboard.
+
 Companion to the AI-readiness work on `HealthcareDemoHLS.SemanticModel`. The model now
 carries `///` table, column, and measure descriptions (DirectLake on `lh_gold_curated`).
 
@@ -23,9 +28,10 @@ carries `///` table, column, and measure descriptions (DirectLake on `lh_gold_cu
 > - Make the model AI-ready with the three **Prep for AI** features: an **AI data schema**
 >   (the field subset Copilot may use), **AI instructions** (business context + rules), and
 >   **verified answers** (trigger phrases mapped to an approved report visual).
-> - A **verified answer is a saved report visual**, not a query and not a text answer. Copilot
->   returns that visual when a user prompt matches one of its trigger phrases. **RLS/OLS is not
->   fully enforced on verified answers**, so don't rely on them to hide row-restricted data.
+> - A **verified answer is authored from an approved report visual**, not a saved text answer.
+>   Power BI Copilot can return a visual; a **Fabric data agent uses the question and visual
+>   metadata to guide DAX generation**, not to return the visual itself.
+>   AI schemas and verified answers do not replace effective-user permission/security checks.
 
 ## What deploys how (read first)
 
@@ -33,44 +39,52 @@ carries `///` table, column, and measure descriptions (DirectLake on `lh_gold_cu
 |---|---|---|
 | **A. Agent-level instructions** (operational prompt) | `HealthcareHLSAgent.DataAgent/.../stage_config.json` | ✅ API / Git sync |
 | **B. Lakehouse data-source instructions** (SQL schema, rules, values) | `.../datasource.json` | ✅ API / Git sync |
-| **C. Prep for AI — AI data schema** (field subset Copilot may use) — *Section 3* | Semantic model → *Prep data for AI → Simplify the data schema* | ⚠️ **Service UI only** |
-| **D. Prep for AI — AI instructions** (business context + rules) — *Section 4* | Semantic model → *Prep data for AI → Add AI instructions* | ⚠️ **Service UI only** |
+| **C. Prep for AI — AI data schema** (field subset Copilot may use) — *Section 3* | Semantic model → *Prep data for AI → Simplify the data schema* | ⚠️ **Manual service UI in this walkthrough** |
+| **D. Prep for AI — AI instructions** (business context + rules) — *Section 4* | Semantic model → *Prep data for AI → Add AI instructions* | ⚠️ **Manual service UI in this walkthrough** |
 | **E. Prep for AI — Verified answers** (trigger phrases → approved visual) — *Section 5* | Right-click a report visual → *Set up a verified answer (preview)*. Works in the **Power BI service** directly on a published report, and in **Power BI Desktop**. Surfaces in *Prep data for AI → Verified answers* | ⚠️ **Service or Desktop UI** |
 | **F. Q&A linguistic schema** (synonyms — e.g. "bounce-backs"→readmissions, "compliance"→PDC) | `HealthcareDemoHLS.SemanticModel/definition/cultures/en-US.tmdl` | ✅ **Git sync** |
 
-**Why the split:** the three Prep for AI features (C, D, E) **cannot be set through the API
-today**, so they're documented here to configure in the UI by hand. Layer **F** (synonyms) is
-the one model-intelligence artifact that *is* Git-deployable — it ships in TMDL and helps both
+**Why the split in this walkthrough:** the launcher **does not configure C, D, or E**.
+Apply C and D manually in the service and save/read them back; E is an optional
+report-authoring exercise. Current authoring and deployment capabilities can
+change; see [Microsoft's Prep for AI guidance](https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai).
+Layer **F** (synonyms) is
+one of the supplied model-intelligence artifacts that ships in TMDL and helps both
 the agent and plain Copilot/Q&A map everyday phrasing to the right measure. Keep A intentionally thin —
 it should only tell the agent *how to reason over the sources and shape its answers*, never
 repeat the lakehouse SQL detail that belongs in B, or the model context that belongs in C–E.
 
-## ⚠️ To get good answers from the semantic model, you MUST do the UI steps
+## ⚠️ Required before the specialists: AI schema and AI instructions
 
-Git sync deploys Layers A and B automatically. But when the agent answers from the
+The inherited combined-agent configuration supplies Layers A and B; this does
+not require connecting a working workspace to Git. When the agent answers from the
 **`HealthcareDemoHLS` semantic model** (the PRIMARY source), the DAX generation tool **ignores
-the agent prompt and `datasource.json`** and reads **only** the model's **Prep data for AI**
-configuration. So these UI steps are not optional polish — they are *where the agent's
-semantic-model intelligence comes from*. Skip them and the agent guesses at business terms,
-picks the wrong measure, and misses your standard breakdowns.
+the agent prompt and `datasource.json`** for DAX generation and relies on model
+metadata and **Prep data for AI**. Schema and instruction preparation is not
+optional polish in this lab; it reduces ambiguity but does not guarantee a
+correct answer. Validate against the existing measures and actual model limits.
 
 **One-time setup for the model owner.** Open `HealthcareDemoHLS` in the Fabric / Power BI
-**service** → **Prep data for AI**. (If the tabs are greyed out, click **Turn on Q&A** first.)
-There are three features — do them in this order:
+**service** → **Prep data for AI**. If controls are unavailable, check the
+current feature/permission and Q&A/indexing prerequisites with the owner rather
+than assuming a legacy UI switch is the universal fix.
+For the core lab, complete steps 1-2, then test in Module 5:
 
 1. **Simplify the data schema** (service UI) → tick only the analytic fields Copilot should use;
    hide keys, timestamps, and PII. Use the KEEP/EXCLUDE lists in **Section 3**.
 2. **Add AI instructions** (service UI) → paste the block in **Section 4** (business context,
    terminology, measure-first rules, join rules, benchmarks).
-3. **Verified answers** → for each entry in **Section 5**, build the described visual on a report
+3. **Optional verified answers** → for entries you choose from **Section 5**, use an
+   existing approved visual or build the described visual on a report
    over this model, right-click the visual header → **Set up a verified answer (preview)**, add
    the trigger phrases, **Apply**. This works directly in the **Power BI service** on a published
    report (no Desktop round-trip needed) and also in Desktop. They then appear under Prep data
    for AI → Verified answers.
-4. Re-test the agent and iterate — add an instruction or verified answer whenever you see a
-   wrong answer. Start lean; don't do everything at once.
+4. After agent creation, re-test and diagnose the actual failure before adding
+   instructions or optional verified answers. Start lean; don't do everything at once.
 
-Until these UI steps are done, only the lakehouse (SQL) path is fully tuned.
+Do not treat the combined HLS agent's SQL fallback as a workaround for an
+unprepared semantic-model-only specialist.
 
 ---
 
@@ -246,9 +260,14 @@ REVIEW CONTEXT
 
 ## 5. Verified answers — *Verified answers*
 
+**Optional enhancement:** neither these visuals nor report-building are required
+for the core specialist/Studio/Cowork path. Use existing governed visuals where
+available. For Fabric data agents, the saved questions and visual properties
+guide DAX generation; the agent does not return the saved visual itself.
+
 A **verified answer = trigger phrases + one approved report visual + optional filters.** It is
-**not** a query and **not** a text answer. You build the visual once; Copilot returns that exact
-human-approved visual whenever a user's prompt matches a trigger phrase.
+**not** a query and **not** a text answer. The saved visual and trigger phrases
+provide curated context; how that context is consumed depends on the experience.
 
 **How to create each one:**
 1. On a report over this model — in the **Power BI service** or in **Power BI Desktop** — build
@@ -287,8 +306,9 @@ SUMMARIZECOLUMNS(dim_payer[payer_name],
   "Denial Rate", [Denial Rate], "Total Claims", [Total Claims])
 ```
 
-### VA3 — 30-day readmission rate (trend)
-- **Trigger phrases:** "What's our readmission rate?" · "30-day readmission rate" · "Readmission rate over time" · "How are readmissions trending?" · "Show readmission rate by month"
+### VA3 — Recorded readmission rate (trend)
+- **Trigger phrases:** "What's our recorded readmission rate?" · "Observed readmission flags" · "Readmission rate over time" · "How are recorded readmissions trending?" · "Show readmission rate by month"
+- **Definition boundary:** the existing measure is not a verified eligible-index 30-day rate. Use year-aware date context, not month names combined across years.
 - **Visual:** Line chart. Axis = `dim_date[month_name]` (in date order), Value = **Readmission Rate**; optionally a Card showing the overall **Readmission Rate**.
 - **Available-to-users filter:** `fact_encounter[encounter_type]`.
 ```dax
@@ -355,7 +375,7 @@ phrases need tuning. Every measure/column below exists in the model.
 |---|----------|---------------------------|----------------|-----------|
 | Q1 | "What's our overall denial rate?" | `[Denial Rate]` (fact_claim) | single value | VA2 |
 | Q2 | "Show denial rate by payer" | `[Denial Rate]` × `dim_payer[payer_name]` | by payer | VA2 |
-| Q3 | "What's the 30-day readmission rate?" | `[Readmission Rate]` (fact_encounter) | single value | VA3 |
+| Q3 | "What's the recorded readmission rate?" | `[Readmission Rate]` (fact_encounter); state its actual denominator | single value | VA3 |
 | Q4 | "Readmission rate by month" | `[Readmission Rate]` × `dim_date[month_name]` | monthly trend | VA3 |
 | Q5 | "Which drug classes have the lowest adherence?" | `[Avg PDC Score]` × `agg_medication_adherence[drug_class]` | by drug class, asc | VA4 |
 | Q6 | "Average length of stay for inpatients" | `[Avg Length of Stay]` × `fact_encounter[encounter_type]` | by encounter type | VA5 |

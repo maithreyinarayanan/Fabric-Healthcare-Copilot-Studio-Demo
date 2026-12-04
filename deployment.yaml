@@ -7,8 +7,8 @@
 # ============================================================================
 
 github:
-  repo_owner: kwame-one
-  repo_name: Fabric-Payer-Provider-HealthCare-Demo
+  repo_owner: mnarayanan_microsoft
+  repo_name: Fabric-Healthcare-Copilot-Studio-Demo
   branch: main
   workspace_folder: workspace
   token: ''                              # Leave empty for public repos
