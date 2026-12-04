@@ -9,8 +9,8 @@ After running this script, commit the JSON to the repo.
 The Healthcare_Launcher will deploy it to new workspaces automatically.
 
 Usage:
-    python export_rti_dashboard.py
-    python export_rti_dashboard.py --dashboard-name "Healthcare_RTI_Dashboard"
+    python scripts/maintenance/export_rti_dashboard.py
+    python scripts/maintenance/export_rti_dashboard.py --dashboard-name "Healthcare_RTI_Dashboard"
 """
 
 import sys
@@ -20,14 +20,15 @@ import base64
 import argparse
 import requests
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(REPO_ROOT))
 from fabric_auth import get_fabric_token, get_auth_headers
 from config import TENANT_ID, ADMIN_ACCOUNT, WORKSPACE_NAME
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 FABRIC_API = "https://api.fabric.microsoft.com/v1"
-RTI_DASHBOARD_DIR = os.path.join(os.path.dirname(__file__), "rti_dashboard")
+RTI_DASHBOARD_DIR = os.path.join(REPO_ROOT, "rti_dashboard")
 
 # Known workspace-specific values to tokenize
 # These will be replaced with placeholders so the JSON is portable

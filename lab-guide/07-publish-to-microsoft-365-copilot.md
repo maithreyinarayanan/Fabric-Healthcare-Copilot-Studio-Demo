@@ -60,6 +60,6 @@ settings, app policy/approval, and consumer access. Do not change data-agent
 instructions to fix an installation or licensing problem.
 
 See [Microsoft's tool-based publishing instructions](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool#step-10-publish-your-agent)
-and the [Studio troubleshooting reference](../COPILOT_STUDIO_SETUP_GUIDE.md#troubleshooting).
+and the [Studio troubleshooting reference](../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md#troubleshooting).
 
 [Previous: tested Studio integration](06-connect-copilot-studio.md) | [Next: Cowork, Fabric IQ, and the final outcome](08-cowork-and-outcomes.md)

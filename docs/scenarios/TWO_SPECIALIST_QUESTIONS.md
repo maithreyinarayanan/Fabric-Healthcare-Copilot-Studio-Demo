@@ -1,8 +1,8 @@
 # Sample Questions - Healthcare Intelligence Agent
 
 Use these in **Healthcare Intelligence Agent** after completing
-[Fabric specialist setup](../../DATA_AGENT_GUIDE.md) and
-[Studio prerequisites/setup](../../COPILOT_STUDIO_SETUP_GUIDE.md). They are prompts
+[Fabric specialist setup](../reference/DATA_AGENT_GUIDE.md) and
+[Studio prerequisites/setup](../reference/COPILOT_STUDIO_SETUP_GUIDE.md). They are prompts
 and expected behaviors, **not fixed result fixtures or claims of live testing**.
 The user reported a successful provider-denial ranking; rehearse each question
 against the actual saved/published agents before presenting it.
@@ -46,7 +46,7 @@ The selected Analytics tables are `agg_medication_adherence`, `dim_date`,
 `dim_patient`, `dim_payer`, `dim_provider`, `dim_sdoh`, `fact_claim` and
 `fact_encounter`, plus the approved additions `dim_diagnosis`, `fact_diagnosis`,
 `dim_medication` and `fact_prescription`. Apply and test the
-[expanded scope](../../DATA_AGENT_GUIDE.md) before trying diagnosis-coded counts,
+[expanded scope](../reference/DATA_AGENT_GUIDE.md) before trying diagnosis-coded counts,
 named-medication costs or bounded fill rows. Full field/measure availability
 must be checked in the model.
 `Adherent Rate` is adherent rows / all adherence rows in scope, not the share

@@ -163,7 +163,7 @@ not evidence that the Microsoft 365 channel is already available.
 | Access error / 404 | Correct item and authorized identity with the owner; do not bypass access |
 
 **Optional background:** the
-[Studio integration references](../COPILOT_STUDIO_SETUP_GUIDE.md#microsoft-references)
+[Studio integration references](../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md#microsoft-references)
 collect the product documentation. The required orchestrator prompt and route
 tests are already on this page.
 

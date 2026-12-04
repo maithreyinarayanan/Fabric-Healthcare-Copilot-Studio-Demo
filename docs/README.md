@@ -1,20 +1,19 @@
-# Repository map and content sources
+# Reference library and repository map
 
-Start with the [demo flow](../README.md#follow-the-demo). The folder structure
-separates the learning path from implementation detail; it does not replace
-the detailed Fabric instructions or the curated Copilot experiences.
+**Looking for the walkthrough?** Use the [learning path](../README.md#follow-the-demo).
+This page is for extra examples, administrator procedures, technical assets,
+and credits. You do not need to read every reference to complete the demo.
 
 ## Core Copilot experiences
 
-| Experience | Original curated guide |
+| Experience | Guide |
 |---|---|
 | Revenue Cycle, Quality, and Pharmacy Studio agents | [Solution onboarding, screenshots, and packages](../solutions/FabricMCSDemos/README.md) |
 | Cowork role skills and the Fabric IQ connection | [Leadership role plugins and walkthroughs](../cowork/README.md) |
 
-These are core stages of the demo. Their guides, packages, source skills, icons,
-examples, and screenshots are unchanged from the pinned main-branch source.
-The three existing root configuration guides remain available so their original
-links and schema instructions continue to work.
+These are core stages of the demo. Their guides, packages, skills, and
+screenshots are retained. Full configuration references live in `docs/reference`;
+required setup is included directly in the lab.
 
 ## Detailed Fabric and setup references
 
@@ -25,9 +24,9 @@ links and schema instructions continue to work.
 | Optional full report authoring and DAX examples | [Power BI authoring exercise](optional/POWERBI_DASHBOARD_GUIDE.md) |
 | Combined foundation HLS agent: SQL/DAX sources, schemas, few-shots, customization | [HealthcareHLSAgent guide](reference/HEALTHCARE_HLS_AGENT_GUIDE.md) |
 | Foundation HLS/graph instructions and ontology inventory | [Fabric agent instructions](reference/FABRIC_AGENT_INSTRUCTIONS.md) |
-| Current two-specialist source inventory and complete prompts | [DATA_AGENT_GUIDE.md](../DATA_AGENT_GUIDE.md) |
-| Full two-tool Studio setup and orchestration | [COPILOT_STUDIO_SETUP_GUIDE.md](../COPILOT_STUDIO_SETUP_GUIDE.md) |
-| Model-owner AI schema and instructions, including curated Analytics additions | [HLS_AGENT_PREP_FOR_AI.md](../HLS_AGENT_PREP_FOR_AI.md) |
+| Current two-specialist source inventory and complete prompts | [DATA_AGENT_GUIDE.md](reference/DATA_AGENT_GUIDE.md) |
+| Full two-tool Studio setup and orchestration | [COPILOT_STUDIO_SETUP_GUIDE.md](reference/COPILOT_STUDIO_SETUP_GUIDE.md) |
+| Model-owner AI schema and instructions, including curated Analytics additions | [HLS_AGENT_PREP_FOR_AI.md](reference/HLS_AGENT_PREP_FOR_AI.md) |
 | Administrator environment setup and funding | [Environment readiness](reference/ENVIRONMENT_READINESS.md) |
 | Deterministic batches, retries, and deployment cautions | [Data lifecycle](reference/DATA_LIFECYCLE.md) |
 
@@ -35,7 +34,7 @@ links and schema instructions continue to work.
 
 | Need | Guide |
 |---|---|
-| Present the upstream Fabric patient investigation | [Fabric executive runbook](scenarios/EXECUTIVE_DEMO_RUNBOOK.md) |
+| Present a Fabric patient investigation | [Fabric executive runbook](scenarios/EXECUTIVE_DEMO_RUNBOOK.md) |
 | Present the two-specialist Studio experience | [Studio runbook](scenarios/TWO_SPECIALIST_DEMO_RUNBOOK.md) |
 | Explore the source HLS and graph agents | [Fabric question library](scenarios/SAMPLE_QUESTIONS.md) |
 | Test specialist routing and unsupported-question boundaries | [Specialist questions](scenarios/TWO_SPECIALIST_QUESTIONS.md) |
@@ -50,15 +49,21 @@ links and schema instructions continue to work.
 | [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb), [`deployment.yaml`](../deployment.yaml) | Empty-workspace deployment entry points |
 | [`workspace`](../workspace) | Fabric notebooks, pipelines, lakehouses, semantic model, reports, and inherited agents |
 | [`ontology`](../ontology), [`data_agents`](../data_agents) | Foundation ontology/agent definitions consumed by deployment helpers |
-| [`scripts`](../scripts), [`tools`](../tools) | Deployment, diagnostic, and instruction-scoring utilities |
+| [`scripts`](../scripts), [`maintenance`](../scripts/maintenance) | Deployment helpers and less frequently used diagnostic/export tools |
 | [`healthcare_knowledge`](../healthcare_knowledge) | Synthetic reference documents; uploading does not configure knowledge retrieval |
-| [`solutions`](../solutions), [`cowork`](../cowork) | Unchanged curated Studio and Cowork experiences |
-| [`images`](images), [`diagrams`](../diagrams) | Original screenshots and inherited conceptual diagrams |
+| [`solutions`](../solutions), [`cowork`](../cowork) | Core Studio and Cowork experiences |
+| [`images`](images), [`architecture`](images/architecture) | Screenshots, the current architecture image, and its editable source |
 | [`rti_dashboard`](../rti_dashboard) | Separate RTI dashboard definition |
-| [`review-before-delete`](../review-before-delete/README.md) | Retained historical story pages for owner review |
+| [`archive`](archive/README.md) | Historical story pages retained for owner review |
 
-Deployment-sensitive paths remain stable. Inherited architecture illustrations
-can include components outside this demo; use the root README's active flow.
+Deployment-sensitive paths remain stable. You do not need to browse these
+implementation folders to follow the lab. Older architecture illustrations
+are retained under `images/architecture/reference`; they may include components
+outside the current demo.
+
+The current diagram is available as an
+[SVG image](images/architecture/healthcare-learning-path.svg) and an
+[editable Excalidraw source](images/architecture/healthcare-learning-path.excalidraw).
 
 ## Setup screenshot coverage
 
@@ -86,6 +91,9 @@ records. Label UI-version differences and distinguish expected examples from
 the evidence of a particular run.
 
 ## Sources and adaptations
+
+The modular navigation is inspired by
+[nairsanjeev/FabricHackathon](https://github.com/nairsanjeev/FabricHackathon).
 
 The primary Fabric content source is
 [rasgiza/Fabric-Payer-Provider-HealthCare-Demo at `0b330d3`](https://github.com/rasgiza/Fabric-Payer-Provider-HealthCare-Demo/tree/0b330d3ef48cca66c8741757e783cb2c2cd2ed04).
@@ -124,3 +132,4 @@ Root guides moved in this organization:
 | `LEGACY_HLS_DATA_AGENT_GUIDE.md` | `docs/reference/HEALTHCARE_HLS_AGENT_GUIDE.md` |
 | `EXECUTIVE_DEMO_RUNBOOK.md`, `SAMPLE_QUESTIONS.md`, `PROVIDER_USE_CASES.md`, `POST_DISCHARGE_READMISSION_PREVENTION.md` | `docs/scenarios` |
 | `RTI_STREAMING_GUIDE.md`, `RTI_DASHBOARD_GUIDE.md` | `docs/optional` |
+| `DATA_AGENT_GUIDE.md`, `COPILOT_STUDIO_SETUP_GUIDE.md`, `HLS_AGENT_PREP_FOR_AI.md` | `docs/reference` |

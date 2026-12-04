@@ -9,7 +9,7 @@ shared healthcare data foundation supports reporting, natural-language
 analytics, operational alerts, and AI-assisted investigation.
 
 > [!IMPORTANT]
-> **New to this demo?** Start with [prerequisites and licensing](lab-guide/00-prerequisites.md).
+> **New to this demo?** Follow the [learning path](#follow-the-demo) below.
 > **Already have the Fabric foundation?** [Inspect the existing data](lab-guide/02-explore-the-data-foundation.md)
 > instead. **Do not run the deployment launcher against a working workspace.**
 
@@ -62,10 +62,6 @@ visual authoring, or RTI.
 
 ## Quick Start
 
-The Fabric Quick Start follows
-[rasgiza/Fabric-Payer-Provider-HealthCare-Demo](https://github.com/rasgiza/Fabric-Payer-Provider-HealthCare-Demo),
-with this repository's configuration and Copilot continuation.
-
 1. **Check readiness.** Confirm [capacity, access, and licensing](lab-guide/00-prerequisites.md).
    You need an **approved empty Fabric workspace** to deploy; arrange the
    Studio and Cowork requirements before their stages.
@@ -106,8 +102,7 @@ with this repository's configuration and Copilot continuation.
 | **7** | [Publish and test in Microsoft 365 Copilot](lab-guide/07-publish-to-microsoft-365-copilot.md) | Approved channel access and intended-user validation, after Studio integration works |
 | **8** | [Cowork, Fabric IQ, and the final outcome](lab-guide/08-cowork-and-outcomes.md) | Follow the [original role/plugin walkthrough](cowork/README.md), review its output, and close the leadership story |
 
-The curated **Studio and Cowork** instructions and assets are retained as published on this repo's
-main branch. The packaged Studio agents use Analytics only; Cowork uses its own
+The packaged Studio agents use Analytics only; Cowork uses its own
 authorized Fabric connection, not a Studio publishing channel.
 
 ## Finish: what you've achieved
@@ -125,19 +120,7 @@ to finish the demo.
 
 ## Architecture
 
-```text
-Synthetic healthcare domains
-          |
-          v
-Bronze --> Silver --> Gold
-          |
-          +--> Semantic model --> Power BI / Analytics specialist
-          +--> Ontology -------> Relationship specialist
-          |                         |
-          |                   Copilot Studio --> Microsoft 365 Copilot / Teams
-          +--> Analytics ---------> Cowork + Fabric IQ --> reviewed Office files
-          +--> Eventhouse/KQL ----> RTI alerts and dashboard (separate extension)
-```
+![Healthcare architecture: Gold data feeds the prepared semantic model and ontology; Analytics and Relationship specialists connect to Studio and Microsoft 365, while Cowork uses a separate Fabric IQ connection to Analytics](docs/images/architecture/healthcare-learning-path.svg)
 
 ## Demonstrate and explore
 
@@ -153,16 +136,9 @@ Bronze --> Silver --> Gold
   is an optional owner-led follow-up.
 - [Repository map, sources, and detailed references](docs/README.md).
 
-## Scope and credits
+## Scope
 
 All data is synthetic. This repository is for demonstrations, learning, and
 proofs of concept, not clinical decisions or a production healthcare platform.
 Production use requires organization-specific integration, privacy, security,
 governance, clinical validation, human review, and operational design.
-
-Fabric content is adapted primarily from
-[rasgiza/Fabric-Payer-Provider-HealthCare-Demo](https://github.com/rasgiza/Fabric-Payer-Provider-HealthCare-Demo),
-excluding Foundry integration. Copilot Studio and Cowork leadership content is
-preserved from Rafael's contributions to this repository. The numbered
-navigation is inspired by
-[nairsanjeev/FabricHackathon](https://github.com/nairsanjeev/FabricHackathon).

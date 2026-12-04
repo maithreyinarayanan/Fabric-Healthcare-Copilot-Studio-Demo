@@ -11,8 +11,8 @@ Static checks (no Fabric calls):
 Outputs a 0-100 score and per-criterion pass/fail.
 
 Usage:
-    python tools/score_agent_instructions.py            # score current
-    python tools/score_agent_instructions.py --json     # machine-readable
+    python scripts/maintenance/score_agent_instructions.py            # score current
+    python scripts/maintenance/score_agent_instructions.py --json     # machine-readable
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import json
 import os
 import sys
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AGENT_DIR = os.path.join(
     REPO_ROOT, "workspace", "HealthcareHLSAgent.DataAgent", "Files", "Config"
 )

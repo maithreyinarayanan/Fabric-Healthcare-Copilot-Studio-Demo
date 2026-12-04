@@ -27,6 +27,7 @@ RTI assets, and the legacy combined HLS agent are retained at functional paths.
 They have active consumers or need a broader dependency review; their names or
 upstream origin are not enough reason to remove them.
 
-Inherited conceptual diagrams stay in place but are not the current
-architecture. See the [repository map](../docs/README.md) and
-[active learning path](../README.md).
+Older conceptual diagrams are retained in
+[`images/architecture/reference`](../images/architecture/reference), not used
+as the current architecture. See the [repository map](../README.md) and
+[active learning path](../../README.md).

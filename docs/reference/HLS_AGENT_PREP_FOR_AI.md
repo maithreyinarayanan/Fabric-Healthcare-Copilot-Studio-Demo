@@ -9,7 +9,7 @@
 > are artifact capabilities, not instructions to connect the working workspace
 > to Git. Compare all model/UI guidance to the current service before applying.
 
-> **Required walkthrough:** complete [model inspection and Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md)
+> **Required walkthrough:** complete [model inspection and Prep for AI](../../lab-guide/03-prepare-semantic-model-for-ai.md)
 > before ontology inspection and manual specialist creation. **Sections 3-4 are
 > the core model-owner setup.** Section 5's report visuals/verified answers are
 > an optional enhancement, not a requirement to build a Power BI dashboard.
