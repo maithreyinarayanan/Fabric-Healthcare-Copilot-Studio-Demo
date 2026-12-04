@@ -4,17 +4,21 @@ Connect the two existing Fabric specialists to **Healthcare Intelligence Agent**
 paste its orchestration instructions, and test the experience before publishing
 to **Teams + Microsoft 365**.
 
-**Check the prerequisites below before building or testing.** Then complete
+**Check [prerequisites and Copilot licensing](lab-guide/00-prerequisites.md) before
+building or testing.** The detailed environment/funding procedures remain below.
+Then complete
 [Fabric Data Agent setup](DATA_AGENT_GUIDE.md) before connecting the tools.
+Both specialists must be **tested and published** after model Prep for AI and
+ontology inspection. Complete Studio tool/routing tests before channel publication.
 No separate search deployment, workspace Git connection or ontology migration
 is needed for this path.
 
-**Want to try the packaged agents instead?** Follow the
+**Continue with the curated leadership agents.** Follow the
 [Fabric MCS Demos walkthrough](solutions/FabricMCSDemos/README.md) to download
 and import three agents for briefings, reports and reviewed Outlook emails.
 They use HealthcareAnalyticsAgent only. The guide walks through environment
 credits, allowed tools and connecting your existing Fabric backend; this guide
-continues with the manual two-specialist setup.
+documents the manual two-specialist setup before that leadership experience.
 
 ## Prerequisites and funding
 

@@ -1,14 +1,20 @@
-# Provider Use Cases — What This Demo Demonstrates
+> **Upstream use-case catalog.** Preserved for business context, with the
+> excluded orchestration integration removed. Coverage labels describe source
+> capabilities, not proof that every alert, connector, or workflow is configured
+> in your workspace. RTI requires its own setup; external actions and planned
+> workflow integrations require separate validation. For the main demo's agent
+> boundaries use [the specialist setup](../../DATA_AGENT_GUIDE.md).
 
-This is the business-context companion to the [README](README.md). The active
-experience is **Healthcare Intelligence Agent in Studio**, with governed
-semantic-model Analytics and ontology Relationship specialists.
+# Provider Use Cases — What This Demo Solves
 
-Foundation data coverage is broader than the selected agent schema. Existing
-artifact definitions are not proof a measure, traversal, alert or action is
-configured in the live workspace. See [agent scope](DATA_AGENT_GUIDE.md) and
-[prerequisites](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding).
-RTI below is a separate optional extension, not a third Studio tool.
+This document catalogs the **industry-wide use cases in the healthcare provider space** and maps each one to the specific capability this demo delivers. It is the "why this matters" companion to the [README](../../README.md): the README explains *what gets deployed*; this document explains *which real provider problems it answers* and *how*.
+
+Every use case below is grounded in a recognized industry pain point (with
+sources) and traced to a concrete artifact in this repo — a Gold table, a
+semantic-model measure, a data agent, an RTI scoring notebook, or a
+Teams/Activator action. Available, optional, and extendable capabilities are
+labeled explicitly so the document does not present roadmap functionality as
+already deployed.
 
 > **Scope note.** This demo covers the **operations, analytics, revenue cycle, quality, population health, and program-integrity** surface of a provider organization. It is intentionally complementary to — not a replacement for — clinical documentation (Dragon / DAX Copilot), patient front-door/contact-center (Microsoft Cloud for Healthcare), and EHR-native workflows (Epic / Oracle Health). Those are called out as **complementary** where relevant.
 
@@ -51,18 +57,18 @@ Figures are drawn from public industry sources (CMS, NCQA, HFMA, NHCAA, KFF, AHA
 | 3 | Revenue Cycle | Payer contract & underpayment analytics | ✅ 12-payer model + agent |
 | 4 | Revenue Cycle | Discharged-not-final-billed (DNFB) / AR | 🟡 Encounter + billing fields; extendable |
 | 5 | Value-Based Care | 30-day readmission risk (HRRP) | ✅ Risk score + SDOH-informed + dashboard |
-| 6 | Value-Based Care | HEDIS care-gap visibility | Optional RTI scoring/alerts; not a task-closure workflow |
-| 7 | Value-Based Care | Medication adherence (PDC) | Selected adherence aggregate by drug class/therapeutic area; not ingestion or discharge non-fill |
+| 6 | Value-Based Care | HEDIS care-gap closure | ✅ 8 HEDIS measures + real-time alerts |
+| 7 | Value-Based Care | Medication adherence (PDC / Star Ratings) | ✅ PDC by drug class + care-manager lists |
 | 8 | Population Health | SDOH-informed risk stratification | ✅ Zip-level SDOH joined to every patient |
 | 9 | Population Health | Health-equity reporting | ✅ SDOH + demographics segmentation |
-| 10 | Clinical Ops | ADT-driven operational alerts | Optional RTI; delivery requires separate setup |
-| 11 | Clinical Ops | High-cost / rising-risk member trajectory | Optional RTI rolling-spend/ED scoring |
+| 10 | Clinical Ops | Real-time ADT-driven point-of-care alerts | ✅ RTI ADT events → Teams cards |
+| 11 | Clinical Ops | High-cost / rising-risk member trajectory | ✅ Rolling-spend + ED superutilizer scoring |
 | 12 | Clinical Ops | Capacity / throughput & length-of-stay | 🟡 LOS + ADT modeled; extendable |
-| 13 | Program Integrity | Claims fraud-risk signals (FWA / SIU) | Optional RTI rule scoring, not a fraud finding |
+| 13 | Program Integrity | Real-time claims fraud (FWA / SIU) | ✅ 4-signal real-time fraud scoring |
 | 14 | Provider Network | Provider performance & outlier detection | ✅ Provider metrics + dashboard page |
-| 15 | Data & AI | Natural-language self-service analytics | Semantic-model Analytics + ontology Relationship tools orchestrated by Studio |
-| 16 | Data & AI | Relationship traversal | 11 UI-visible entity types; actual paths/bindings require checks |
-| 17 | Data & AI | Guided foundation stand-up | Optional new empty-workspace launcher; separate from manual specialist/Studio setup |
+| 15 | Data & AI | Natural-language self-service analytics | ✅ SQL agent + graph agent |
+| 16 | Data & AI | Knowledge-graph / relationship traversal | ✅ 11-entity / 17-relationship ontology |
+| 17 | Data & AI | Guided analytics environment stand-up | ✅ Single-notebook, typically 45-75 minutes |
 
 ✅ = directly delivered by the demo   🟡 = data modeled; a small extension completes it
 
@@ -78,12 +84,7 @@ Revenue cycle is where providers lose the most money to preventable operational 
 
 **Why it's hard.** Most organizations only learn a claim was denied *after* submission and adjudication. There is rarely a real-time view of *which* claims are at risk *before* they go out the door, or *which payer* drives which denial reason.
 
-**Demo mapping.** `HealthcareAnalyticsAgent` uses the existing
-`HealthcareDemoHLS` measures for questions such as *"What is the denial rate by
-payer?"* and *"Which denial reasons are most common?"*. Show rates with denied/
-total volumes and risk separately from observed denials. The Power BI report
-provides a complementary revenue-cycle view. Neither a reason code nor an
-association establishes clinical/operational causation.
+**How this demo solves it.** The Gold layer computes a **denial-risk signal** on claims and exposes denial reason, payer, and appeal outcome through the `HealthcareDemoHLS` semantic model. The **`HealthcareHLSAgent`** answers questions like *"What is the overall denial rate by payer?"* and *"Which denial reasons are most common for Aetna?"*, and the Power BI **Claim Denials** page shows root cause, payer breakdown, and financial impact (waterfall + matrix). This turns reactive denial management into a proactive, root-cause workflow.
 
 ### 1.2 Prior-authorization (PA) visibility & turnaround time
 
@@ -99,11 +100,7 @@ association establishes clinical/operational causation.
 
 **Why it's hard.** Without contract-level analytics, systems can't see which payers underpay, deny most, or create the most rework.
 
-**Demo mapping.** Analytics can compare denial and collection rates by available
-payer fields. Relationship can show connected claim/encounter/provider/payer
-examples through supported paths. Studio uses the exact Analytics result to
-ground mixed questions. Paid/billed collection rate is not contract variance;
-do not infer underpayment without a governed expected-payment definition.
+**How this demo solves it.** The demo models **12 simulated payers** with realistic contract rates, denial patterns, and formulary coverage. The agent answers *"Which payer has the highest denial rate and lowest collection rate?"*, and the graph agent can trace **claim → encounter → provider → payer** relationships to reveal where contract negotiation should focus.
 
 ### 1.4 Discharged-not-final-billed (DNFB) & accounts receivable
 
@@ -123,40 +120,30 @@ Under value-based reimbursement, quality measures are directly tied to payment. 
 
 **Why it's hard.** Effective risk scoring must combine clinical history with social risk — and SDOH data rarely sits next to clinical data.
 
-**Demo mapping.** Curated encounter data includes actual outcomes and predicted
-risk fields. Ask Analytics to compare governed readmission measures and risk by
-available encounter/population attributes. The approved Analytics expansion
-enables recorded diagnosis-coded counts after application/testing; diagnosis-
-specific readmission rates still need verified cohort filter propagation.
-A bounded relationship
-example is not a validated clinical worklist or a guarantee of readmission.
+**How this demo solves it.** `fact_encounter` carries a **readmission risk score and category** computed from encounter history, diagnosis complexity, and SDOH factors; `agg_readmission` aggregates rates by facility and diagnosis. Care managers get a targetable worklist *before discharge*. Ask *"Which patients have the highest readmission risk?"* or drill into the Power BI **Readmission Risk** page (heatmap + decomposition tree). When streaming is enabled, ADT events trigger real-time alerts (see [4.1](#41-real-time-adt-driven-point-of-care-alerts)).
 
 #### Featured end-to-end scenario
 
 [Post-Discharge Readmission Prevention](POST_DISCHARGE_READMISSION_PREVENTION.md)
-explains current population summaries/connected-record investigation and future
-workflow requirements. Discharge-prescription non-fill detection, care-manager
-tasks, policy recommendations and intervention-to-outcome tracking are **not**
-part of the demonstrated Studio flow.
+extends this risk signal into an evidence-grounded care-coordination workflow.
+The current accelerator supports cohort prioritization, patient investigation,
+PDC adherence analysis, and separately configured streaming signals. Policy
+interpretation remains a human-review step, not a deployed policy-search tool
+in this walkthrough. Discharge-prescription non-fill detection, care-manager task
+integration, and intervention-to-outcome tracking remain clearly labeled
+extensions rather than deployed capabilities.
 
 ### 2.2 HEDIS care-gap closure
 
 **The industry pain.** Payers spend real money per member per month chasing HEDIS gaps, but the highest-leverage moment to close a gap is **when the patient is already in front of a provider** — and the care team usually doesn't know a gap is open. (Sources: NCQA HEDIS; industry outreach-cost benchmarks.)
 
-**Optional extension.** `NB_RTI_Care_Gap_Alerts` demonstrates scoring synthetic
-events against care-gap data. Inspect the RTI pipeline and separately configure
-Activator/Teams delivery before claiming a live notification. This does not
-prove HEDIS certification or task closure.
+**How this demo solves it.** When `DEPLOY_STREAMING=True`, **`NB_RTI_Care_Gap_Alerts`** fires on each ADT event, joins the patient's **8 HEDIS measures** (CDC, COL, BCS, SPC, CBP, SPD, OMW, PPC), ranks open gaps by priority, and writes human-readable alerts to `rti_care_gap_alerts`. Activator pushes the alert to the care team in **Microsoft Teams** at the point of care.
 
 ### 2.3 Medication adherence (PDC) & Star Ratings
 
 **The industry pain.** **CMS Star Ratings triple-weight** medication-adherence measures (diabetes medications, RAS antagonists, statins). Adherence is one of the single largest drivers of plan quality ratings and associated bonus payments — but gaps are invisible without pharmacy-claims integration. (Source: CMS Star Ratings technical notes; PQA PDC methodology.)
 
-**Demo mapping.** Ask Analytics for adherence rate/average PDC by available
-drug class/therapeutic area. `Adherent Rate` counts adherence rows, not distinct
-patients. PDC reflects possession/coverage, not ingestion or a newly missed
-discharge fill. Relationship may provide bounded connected examples where
-supported; no outreach/intervention list is automatically created.
+**How this demo solves it.** The Gold layer computes **Proportion of Days Covered (PDC)** per patient per drug class and flags non-adherent members with chronic conditions. Ask *"Show medication adherence by drug class for high-risk patients"* to produce a care-manager intervention list; the Power BI **Medication Adherence** page shows PDC gauges and non-adherent populations.
 
 ---
 
@@ -182,10 +169,7 @@ supported; no outreach/intervention list is automatically created.
 
 **The industry pain.** The most valuable operational signals — an admission, a discharge, a transfer — are perishable. Batch analytics that refresh nightly miss the window when a care manager could actually act.
 
-**Optional extension.** Simulated ADT events flow through Eventstream/Eventhouse
-and scoring notebooks. Latency depends on ingestion mode, pipeline and refresh;
-Activator/Teams delivery needs separate approved configuration. Do not promise
-instant clinical action or add RTI as an implicit Analytics source.
+**How this demo solves it.** With streaming enabled, ADT events land in the KQL database (`rti_adt_events`), scoring notebooks evaluate them in seconds, and **Activator → Teams cards** push the alert into the workflow the user already lives in. This is the demo's "push" surface: intelligence delivered the instant an event fires, not the next morning.
 
 ### 4.2 High-cost / rising-risk member trajectory
 
@@ -219,32 +203,19 @@ The cross-cutting reason the above is possible: one governed data foundation wit
 
 **The industry pain.** Clinical, quality, and finance stakeholders can't wait in a BI backlog for every question, and most can't write SQL or DAX.
 
-**Demo mapping.** `HealthcareAnalyticsAgent` uses the semantic model only for
-governed measures; `HealthcareRelationshipAgent` uses ontology paths, not
-independent joins. Healthcare Intelligence Agent in Studio calls these through
-Fabric IQ Data MCP and can be published to approved Teams/Microsoft 365
-channels. See [sample questions](SAMPLE_QUESTIONS.md) for expected behavior,
-not a blanket claim of tested results.
+**How this demo solves it.** Two complementary agents make the data conversational: **`HealthcareHLSAgent`** (SQL-based, for aggregations/rates/trends) and the **Healthcare Ontology Agent** (graph traversal, for entity lookups and relationships). See [SAMPLE_QUESTIONS.md](SAMPLE_QUESTIONS.md) for 90+ tested questions, including an **Executive Pain-Point** set framed for CFO/CMO/CMIO/COO/VP Population Health/CIO.
 
 ### 6.2 Knowledge-graph / relationship traversal
 
 **The industry pain.** Many provider questions are inherently about **relationships** — "trace this claim from patient to payer," "show this patient's care pathway" — which flatten badly into SQL joins.
 
-**Demo mapping.** The shared UI shows 11 ontology entity types. Relationship
-answers must explain actual supported paths and return no more than 10 records
-unless more are requested. Visible entities are not evidence of working edge
-directions/bindings or executed traversals. Connections provide context, not
-causal or clinical conclusions.
+**How this demo solves it.** An auto-deployed ontology (**11 entities, 17 relationships**) connects patients → encounters → claims → providers → payers → diagnoses → prescriptions, letting the graph agent answer traversal questions directly. The primary customer-value scenario is cross-system patient journey and care-coordination investigation: reveal fragmented prescribing, reconstruct the clinical and financial path, and identify the provider or payer positioned to act.
 
 ### 6.3 One-click analytics environment stand-up
 
 **The industry pain.** Traditional healthcare analytics projects take **weeks to provision** — installing Python, configuring credentials, deploying infrastructure, debugging auth — before a single question is answered.
 
-**Optional foundation deployment.** The [README Quick Start](README.md#quick-start)
-retains the single-notebook path for a new empty workspace, with approximate
-45-75 minute planning guidance subject to capacity/Spark variability. It does
-not deploy the complete two-specialist/Studio configuration. Reuse an existing
-backend without rerunning the launcher.
+**How this demo solves it.** **One guided notebook deployment, typically 45-75 minutes without the optional streaming scenario.** SQL-only analysts, clinical informaticists, and business users get a fully functional Fabric environment — medallion lakehouses, semantic model, ontology, agents, dashboards — with no command line. Timing varies with capacity availability, Spark session startup, and Fabric provisioning. This is itself a provider use case: *time-to-insight* as a competitive lever.
 
 ---
 
@@ -252,11 +223,11 @@ backend without rerunning the launcher.
 
 | Use case | Primary demo asset(s) | Sample question |
 |----------|-----------------------|-----------------|
-| Denial risk & reasons | `HealthcareDemoHLS` · `HealthcareAnalyticsAgent` · PBI *Claim Denials* | "What is the denial rate by payer, and the top reasons?" |
-| Prior-auth denial examples | Available claims fields · Relationship paths | "Show up to 10 connected denied claims with recorded prior-authorization reasons." |
+| Denial risk & root-cause | `HealthcareDemoHLS` SM · `HealthcareHLSAgent` · PBI *Claim Denials* | "What is the denial rate by payer, and the top reasons?" |
+| Prior-auth visibility | Claims PA fields · `HealthcareHLSAgent` | "Which claims were denied for prior-authorization gaps?" |
 | Contract / underpayment | 12-payer model · Ontology Agent | "Trace denied claims from provider to payer for Aetna." |
-| Readmission outcomes vs risk | `fact_encounter` measures · Analytics · PBI *Readmission Risk* | "Compare actual readmission rate with predicted risk by encounter type." |
-| Connected patient context | Relationship paths · [scenario boundaries](POST_DISCHARGE_READMISSION_PREVENTION.md) | "For a known synthetic patient, show up to 10 encounters and treating providers." |
+| Readmission risk (HRRP) | `fact_encounter` risk score · `agg_readmission` · PBI *Readmission Risk* | "Which patients have the highest readmission risk?" |
+| Post-discharge intervention prioritization | `HealthcareHLSAgent` · optional RTI · [flagship workflow](POST_DISCHARGE_READMISSION_PREVENTION.md) | "Which recently discharged patients need care-manager review?" |
 | HEDIS care-gap closure ⚡ | `NB_RTI_Care_Gap_Alerts` · `rti_care_gap_alerts` · Teams | "Which facilities have the most open care gaps?" |
 | Medication adherence | Gold PDC measures · PBI *Medication Adherence* | "Show medication adherence by drug class for high-risk patients." |
 | SDOH stratification | Zip-level SDOH join · PBI *Social Determinants* | "Which zip codes have the highest SVI and readmission risk?" |
@@ -264,8 +235,8 @@ backend without rerunning the launcher.
 | High-cost trajectory ⚡ | `NB_RTI_HighCost_Trajectory` · `HealthcareOpsAgent` | "Which members are trending toward high-cost this month?" |
 | Fraud / FWA ⚡ | `NB_RTI_Fraud_Detection` · `rti_fraud_scores` · RTI Dashboard | "Show the highest-risk fraud claims and hotspots." |
 | Provider performance | SM provider metrics · PBI *Provider Performance* | "Rank providers by cost and outlier behavior." |
-| NL self-service analytics | Analytics · Relationship · Studio | Only questions supported by each tool's selected scope |
-| Foundation stand-up | `Healthcare_Launcher.ipynb` | New isolated empty workspace only; specialist/Studio configuration follows separately |
+| NL self-service analytics | `HealthcareHLSAgent` · Ontology Agent | (any of the above, in natural language) |
+| Environment stand-up | `Healthcare_Launcher.ipynb` | (one-click deploy) |
 
 ⚡ = requires `DEPLOY_STREAMING = True`
 
@@ -277,8 +248,7 @@ Being explicit here builds credibility in customer conversations. This demo is *
 
 - **Clinical documentation / ambient scribe** — complementary to Dragon Copilot / DAX Copilot.
 - **Patient front door, contact center, scheduling** — complementary to Microsoft Cloud for Healthcare patient-experience accelerators.
-- **EHR-native clinical workflows** — no Epic/Oracle Health task integration,
-  autonomous outreach or care-manager task closure is demonstrated.
+- **EHR-native clinical workflows** — care managers ultimately act in Epic (Healthy Planet / In Basket) or Oracle Health; this demo produces the *signals and worklists* that feed those surfaces.
 - **FHIR interoperability surface** — the data foundation is FHIR-alignable, but the demo does not expose a FHIR endpoint out of the box.
 
 ---

@@ -1,0 +1,126 @@
+# Repository map and content sources
+
+Start with the [demo flow](../README.md#follow-the-demo). The folder structure
+separates the learning path from implementation detail; it does not replace
+the detailed Fabric instructions or the curated Copilot experiences.
+
+## Core Copilot experiences
+
+| Experience | Original curated guide |
+|---|---|
+| Revenue Cycle, Quality, and Pharmacy Studio agents | [Solution onboarding, screenshots, and packages](../solutions/FabricMCSDemos/README.md) |
+| Cowork role skills and the Fabric IQ connection | [Leadership role plugins and walkthroughs](../cowork/README.md) |
+
+These are core stages of the demo. Their guides, packages, source skills, icons,
+examples, and screenshots are unchanged from the pinned main-branch source.
+The three existing root configuration guides remain available so their original
+links and schema instructions continue to work.
+
+## Detailed Fabric and setup references
+
+| Need | Reference |
+|---|---|
+| New-workspace deployment, configuration, and fixture checks | [Fabric Quick Start](../lab-guide/01-deploy-fabric.md) |
+| Required model inspection, AI schema, and model instructions | [Model readiness and Prep for AI](../lab-guide/03-prepare-semantic-model-for-ai.md) |
+| Optional full report authoring and DAX examples | [Power BI authoring exercise](optional/POWERBI_DASHBOARD_GUIDE.md) |
+| Combined foundation HLS agent: SQL/DAX sources, schemas, few-shots, customization | [HealthcareHLSAgent guide](reference/HEALTHCARE_HLS_AGENT_GUIDE.md) |
+| Foundation HLS/graph instructions and ontology inventory | [Fabric agent instructions](reference/FABRIC_AGENT_INSTRUCTIONS.md) |
+| Current two-specialist source inventory and complete prompts | [DATA_AGENT_GUIDE.md](../DATA_AGENT_GUIDE.md) |
+| Full two-tool Studio setup and orchestration | [COPILOT_STUDIO_SETUP_GUIDE.md](../COPILOT_STUDIO_SETUP_GUIDE.md) |
+| Model-owner AI schema and instructions, including curated Analytics additions | [HLS_AGENT_PREP_FOR_AI.md](../HLS_AGENT_PREP_FOR_AI.md) |
+| Administrator environment setup and funding | [Environment readiness](reference/ENVIRONMENT_READINESS.md) |
+| Deterministic batches, retries, and deployment cautions | [Data lifecycle](reference/DATA_LIFECYCLE.md) |
+
+## Scenarios and separate extensions
+
+| Need | Guide |
+|---|---|
+| Present the upstream Fabric patient investigation | [Fabric executive runbook](scenarios/EXECUTIVE_DEMO_RUNBOOK.md) |
+| Present the two-specialist Studio experience | [Studio runbook](scenarios/TWO_SPECIALIST_DEMO_RUNBOOK.md) |
+| Explore the source HLS and graph agents | [Fabric question library](scenarios/SAMPLE_QUESTIONS.md) |
+| Test specialist routing and unsupported-question boundaries | [Specialist questions](scenarios/TWO_SPECIALIST_QUESTIONS.md) |
+| Explain business value and scenario limits | [Provider use cases](scenarios/PROVIDER_USE_CASES.md), [readmission workflow](scenarios/POST_DISCHARGE_READMISSION_PREVENTION.md) |
+| Add Real-Time Intelligence separately | [Streaming](optional/RTI_STREAMING_GUIDE.md), [dashboard](optional/RTI_DASHBOARD_GUIDE.md) |
+| Finish the Cowork story and review the final artifact | [Cowork, Fabric IQ, and outcomes](../lab-guide/08-cowork-and-outcomes.md) |
+
+## Technical asset locations
+
+| Location | Purpose |
+|---|---|
+| [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb), [`deployment.yaml`](../deployment.yaml) | Empty-workspace deployment entry points |
+| [`workspace`](../workspace) | Fabric notebooks, pipelines, lakehouses, semantic model, reports, and inherited agents |
+| [`ontology`](../ontology), [`data_agents`](../data_agents) | Foundation ontology/agent definitions consumed by deployment helpers |
+| [`scripts`](../scripts), [`tools`](../tools) | Deployment, diagnostic, and instruction-scoring utilities |
+| [`healthcare_knowledge`](../healthcare_knowledge) | Synthetic reference documents; uploading does not configure knowledge retrieval |
+| [`solutions`](../solutions), [`cowork`](../cowork) | Unchanged curated Studio and Cowork experiences |
+| [`images`](images), [`diagrams`](../diagrams) | Original screenshots and inherited conceptual diagrams |
+| [`rti_dashboard`](../rti_dashboard) | Separate RTI dashboard definition |
+| [`review-before-delete`](../review-before-delete/README.md) | Retained historical story pages for owner review |
+
+Deployment-sensitive paths remain stable. Inherited architecture illustrations
+can include components outside this demo; use the root README's active flow.
+
+## Setup screenshot coverage
+
+The [Fabric Quick Start](../lab-guide/01-deploy-fabric.md#1-download-and-import-the-launcher)
+includes an attributed **Microsoft Learn import screenshot**. The README also
+previews the existing **Quality Agent report**. Module 3 adds an attributed
+**Prep data for AI** reference screenshot. Original agent-source selection,
+Studio, and Cowork screenshots remain with their corresponding setup steps.
+
+The following **project-specific setup captures are still missing**. Capture
+them from a clean synthetic-data demo, after the corresponding checks pass;
+do not substitute mock UI or use a generated image as deployment evidence.
+
+| Capture to add | Place it beside | What it should make clear |
+|---|---|---|
+| **Workspace capacity assignment** | Prerequisites, Fabric access | Correct workspace type and active approved capacity; no suggestion that F64 is universally required |
+| **Launcher CONFIGURATION cell** | Quick Start, configuration review | Repository/branch and core flags before **Run all**, with no token visible |
+| **Saved HealthcareDemoHLS AI schema/instructions** | Model readiness walkthrough | The actual approved healthcare selections and saved model guidance, not the generic reference screenshot |
+| **Successful full-load run and activity details** | Quick Start, verification | The real Cell 7 pipeline succeeded, not just a final printed message |
+| **Populated Gold tables and deployed items** | Data foundation walkthrough | Where the four lakehouses, model, report, and agents appear after setup |
+
+Crop to the relevant controls. **Redact tenant/account details, workspace IDs,
+subscription/billing identifiers, and any credentials**; use only synthetic
+records. Label UI-version differences and distinguish expected examples from
+the evidence of a particular run.
+
+## Sources and adaptations
+
+The primary Fabric content source is
+[rasgiza/Fabric-Payer-Provider-HealthCare-Demo at `0b330d3`](https://github.com/rasgiza/Fabric-Payer-Provider-HealthCare-Demo/tree/0b330d3ef48cca66c8741757e783cb2c2cd2ed04).
+The detailed Power BI, streaming, dashboard, foundation-agent, use-case, question,
+and scenario pages retain that content and section structure rather than
+replacing them with short summaries.
+
+Adaptations remove the excluded orchestration integration, fix relative links,
+use this repository's configuration, distinguish the source combined HLS agent
+from the current two specialists, and qualify source fixture/clinical/ROI claims.
+The current upstream optional follow-up-table and side-by-side new-ontology
+launcher steps are not copied as runnable instructions: this checkout does not
+implement those launcher options. No runtime feature port or ontology migration
+is implied.
+
+Rafael's curated experience content comes from
+[this repository at `fa5e413`](https://github.com/mnarayanan_microsoft/Fabric-Healthcare-Copilot-Studio-Demo/tree/fa5e413349e7aa17cf1d770de69a975b67f91633):
+`cowork`, `solutions/FabricMCSDemos`, and their screenshots are preserved.
+The specialist and Prep for AI configuration linked by those pages is retained.
+The Fabric agent-setup screenshots already match the upstream source and are
+used in the manual specialist-creation walkthrough, after ontology inspection.
+
+The optional
+[Semantic Model AI Readiness Assessment](https://github.com/justinbarry_microsoft/fabric-semantic-model-ai-readiness/tree/3e6342a28642e5e92aa325274108fa78a8f9016a)
+was reviewed as an independent, read-only assessment reference. Its
+structure/business-meaning/AI-preparation review is useful context, not a
+required installation, a Microsoft certification, or proof of answer accuracy.
+Product guidance and runtime checks remain authoritative.
+
+Root guides moved in this organization:
+
+| Former root guide | Current location |
+|---|---|
+| `POWERBI_DASHBOARD_GUIDE.md` | `docs/optional/POWERBI_DASHBOARD_GUIDE.md` |
+| `DATA_AGENT_INSTRUCTIONS.md` | `docs/reference/FABRIC_AGENT_INSTRUCTIONS.md` |
+| `LEGACY_HLS_DATA_AGENT_GUIDE.md` | `docs/reference/HEALTHCARE_HLS_AGENT_GUIDE.md` |
+| `EXECUTIVE_DEMO_RUNBOOK.md`, `SAMPLE_QUESTIONS.md`, `PROVIDER_USE_CASES.md`, `POST_DISCHARGE_READMISSION_PREVENTION.md` | `docs/scenarios` |
+| `RTI_STREAMING_GUIDE.md`, `RTI_DASHBOARD_GUIDE.md` | `docs/optional` |

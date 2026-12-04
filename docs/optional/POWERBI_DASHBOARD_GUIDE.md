@@ -1,6 +1,12 @@
-# Power BI Dashboard Guide
+<!-- Fabric content adapted from rasgiza/Fabric-Payer-Provider-HealthCare-Demo; see docs/README.md. -->
 
-Step-by-step instructions for building Power BI reports on the **HealthcareDemoHLS** semantic model deployed by this demo. The semantic model uses **Direct Lake** mode -- no data import or refresh scheduling needed.
+# Optional exercise: Semantic Model and Power BI Dashboard
+
+**Not required for the Copilot walkthrough.** The launcher supplies the model
+and attempts to deploy a prebuilt report. Use this preserved authoring guide
+only to build or customize reports after the core path.
+
+Step-by-step instructions for building Power BI reports on the **HealthcareDemoHLS** semantic model deployed by this demo. The semantic model uses **Direct Lake** mode. Check source binding and refresh/framing after data changes rather than assuming every report is current.
 
 ---
 
@@ -377,3 +383,9 @@ CALCULATE(
 | Can't find semantic model | Check workspace -- it deploys in Stage 5, after notebooks and pipelines |
 | Date slicer not working | Ensure `dim_date[full_date]` is used (not date_key), and Time Intelligence is enabled |
 | Inactive relationships | Use `USERELATIONSHIP` in measure DAX for encounter_date, payment_date, diagnosis_date |
+
+## Return to the main walkthrough
+
+Report authoring is optional; **model inspection and Prep for AI are required**.
+Return to [Module 3](../../lab-guide/03-prepare-semantic-model-for-ai.md).
+Review [Power BI licensing](../../lab-guide/00-prerequisites.md) before editing.

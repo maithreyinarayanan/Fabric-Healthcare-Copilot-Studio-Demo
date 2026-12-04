@@ -1,8 +1,10 @@
-# Legacy HealthcareHLSAgent Reference
+> **Fabric foundation reference.** This is the upstream combined
+> `HealthcareHLSAgent` guide, not the current semantic-model-only specialist.
+> Keep its SQL/DAX routing separate from [the two-specialist setup](../../DATA_AGENT_GUIDE.md).
+> Reported counts/benchmarks describe the source baseline; inspect your actual
+> deployed configuration. Synthetic healthcare documents are not clinical authority.
 
-> Inherited SQL/DAX HLS agent reference, not the two-specialist Studio setup.
-> Start with [Fabric Data Agent setup](DATA_AGENT_GUIDE.md) for Analytics and
-> Relationship, then [Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md).
+# Healthcare Data Agent Guide
 
 Complete reference for the **HealthcareHLSAgent** Fabric Data Agent -- setup, configuration, AI instructions, data sources, and customization.
 
@@ -31,7 +33,7 @@ The agent is deployed automatically by the launcher notebook (Stage 5). It inclu
 4. **Curated few-shot examples** -- pre-built SQL queries the agent uses as reference
 5. **Knowledge documents** -- 21 markdown files uploaded to `lh_gold_curated/Files/healthcare_knowledge/`
 
-After deployment, open the agent in your Fabric workspace and start asking questions. See [SAMPLE_QUESTIONS.md](SAMPLE_QUESTIONS.md) for 60+ ready-to-use prompts.
+After deployment, open the agent in your Fabric workspace and start asking questions. See [SAMPLE_QUESTIONS.md](../scenarios/SAMPLE_QUESTIONS.md) for 60+ ready-to-use prompts.
 
 ---
 
@@ -161,7 +163,10 @@ These cover:
 
 ## Knowledge Base (21 Documents)
 
-The agent has access to healthcare domain knowledge uploaded to `lh_gold_curated/Files/healthcare_knowledge/`. These documents provide clinical context, regulatory references, and operational guidelines.
+Healthcare reference documents are uploaded to `lh_gold_curated/Files/healthcare_knowledge/`.
+Uploading files alone does not make them patient-data tables or configure
+knowledge retrieval in the Fabric or Studio agents. These are synthetic demo
+references, not approved clinical or billing policies.
 
 ### Clinical Guidelines (5 docs)
 | Document | Content |
@@ -277,7 +282,7 @@ workspace/HealthcareHLSAgent.DataAgent/
 | Issue | Solution |
 |-------|----------|
 | Agent returns generic/wrong answers | Check that Gold lakehouse tables are populated (run the pipeline first) |
-| Agent doesn't use knowledge docs | Verify docs exist in `lh_gold_curated/Files/healthcare_knowledge/` |
+| Agent doesn't use knowledge docs | Uploading to `lh_gold_curated/Files/healthcare_knowledge/` does not configure retrieval; no policy-search connection is set up in this walkthrough |
 | Agent queries wrong table | Review concept-to-table routing in `stage_config.json` |
 | Agent fabricates data | The system prompt says "never fabricate" -- ensure it's not overridden |
 | Agent can't find patients | Ensure `is_current = 1` filter is applied (SCD2 dimension) |

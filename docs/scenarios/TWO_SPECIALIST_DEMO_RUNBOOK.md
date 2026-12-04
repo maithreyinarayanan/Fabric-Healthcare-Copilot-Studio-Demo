@@ -16,9 +16,9 @@ that an intervention prevents an outcome.
 
 ## Before the session
 
-1. Complete [funding/access prerequisites](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding),
-   [Fabric specialist setup](DATA_AGENT_GUIDE.md) and
-   [Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md).
+1. Complete [funding/access prerequisites](../../COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding),
+   [Fabric specialist setup](../../DATA_AGENT_GUIDE.md) and
+   [Studio setup](../../COPILOT_STUDIO_SETUP_GUIDE.md).
 2. Confirm the saved/published version, both tools, authentication mode and
    access for the **presenting user**. Preview success does not prove channel
    availability for another user.
@@ -42,7 +42,7 @@ Say:
 > rate with a handful of examples. Fabric supplies two specialists: one for
 > measures, one for relationships. Studio brings them into this conversation."
 
-Show the [architecture](README.md#architecture). Explain that Analytics uses
+Show the [architecture](../../README.md#architecture). Explain that Analytics uses
 **HealthcareDemoHLS only**, not a SQL fallback; Relationship uses ontology
 paths, not independently reconstructed joins.
 
@@ -136,7 +136,7 @@ agent has live alerts, task creation or an intervention-to-outcome loop.
 
 | Symptom | Presentation-safe action |
 |---|---|
-| Credit/access error | Stop the live test; use the [Studio checks](COPILOT_STUDIO_SETUP_GUIDE.md#troubleshooting), not an identity/billing workaround |
+| Credit/access error | Stop the live test; use the [Studio checks](../../COPILOT_STUDIO_SETUP_GUIDE.md#troubleshooting), not an identity/billing workaround |
 | Wrong tool/routing | Inspect both saved tools, descriptions and full instructions; save and start New Chat after an authorized fix |
 | Empty/unsupported path | State the limitation; do not claim a traversal or substitute an ungoverned join |
 | Different numbers than rehearsal | Check filters, period and refresh; present the actual result or defer |
