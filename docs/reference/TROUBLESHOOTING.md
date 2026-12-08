@@ -44,7 +44,7 @@ GitHub field; it cannot grant GitHub repository access.
 | Model missing/refresh fails | Cell 8 creation/refresh status and target Gold/OneLake bindings; do not delete a model containing saved AI preparation |
 | Ontology create/read/refresh/query fails | Exact Fabric endpoint/error, supported generation/definition format, AI/ontology enablement, source bindings, graph job readiness and permissions |
 | Ontology appears but traversal is empty | Actual entity/edge definitions, data coverage and known synthetic ID; visibility is not query success |
-| `NoSuchElementException` / result-parse error | Actual child notebook run status and query/data evidence | 
+| `NoSuchElementException` / result-parse error | Actual child notebook run status and query/data evidence |
 
 A result-parsing exception is **not automatically success**. The launcher stops
 and requires investigation. If the underlying run did succeed, an authorized
