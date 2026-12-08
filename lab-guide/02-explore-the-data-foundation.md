@@ -1,8 +1,12 @@
-# Module 2: Explore the data foundation
+# Module 2: Optional - explore the data foundation
 
 - **Outcome:** explain how one synthetic record reaches Gold and the AI sources.
 - **Who:** Fabric builder, with the Copilot builder at the handoff.
 - **Before:** a verified or owner-approved existing foundation from [Module 1](01-deploy-fabric.md).
+
+**This is an optional learning tour, not a deployment step.** If your goal is
+to build data agents, [continue to Module 3](03-prepare-semantic-model-for-ai.md).
+Read on if you want to understand the notebooks, pipelines and data sources.
 
 **Inspect only.** Do not rerun ETL, trigger a full load or change lakehouse
 bindings to follow this module.

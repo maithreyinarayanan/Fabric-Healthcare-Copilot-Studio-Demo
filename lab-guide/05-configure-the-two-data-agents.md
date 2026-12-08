@@ -4,6 +4,15 @@
 - **Who:** Fabric agent builder and Copilot builder together.
 - **Before:** complete the model and ontology checks in Modules 3-4.
 
+**Build these yourself to learn the two data sources.** The launcher leaves
+this step manual. Leave `HealthcareHLSAgent` and `HealthcareOntologyAgent`
+unchanged; do not rename or repurpose them for this exercise.
+
+| Data agent you create | Source you choose | What you learn |
+|---|---|---|
+| **HealthcareAnalyticsAgent** | **HealthcareDemoHLS** semantic model | Governed measures, model AI preparation and analytical questions |
+| **HealthcareRelationshipAgent** | **Healthcare_Demo_Ontology_HLS** ontology | Connected records, supported paths and relationship questions |
+
 **Entry gate:** [AI schema and model instructions](03-prepare-semantic-model-for-ai.md)
 are saved, and [ontology bindings and a supported path](04-ontology-and-relationships.md)
 are verified. The inherited **HealthcareHLSAgent** and **HealthcareOntologyAgent**
@@ -17,8 +26,9 @@ you saved in Module 3.
 
 ## 1. Configure Analytics
 
-1. Open **HealthcareAnalyticsAgent** in the Fabric workspace. If absent in a new
-   foundation, select **+ New item > Fabric data agent** and use that name.
+1. In your Fabric workspace, select **+ New item > Fabric data agent** and
+   name it **HealthcareAnalyticsAgent**. If your lab already has your own
+   correctly configured agent with that name, open it rather than duplicating it.
 2. In **Explorer > + Data source**, select the existing **HealthcareDemoHLS**
    semantic model in OneLake catalog. Reuse an existing correct binding.
 3. Select the **12 tables below**. Keep **`agg_readmission_by_date` unselected**.
@@ -95,8 +105,9 @@ RESPONSE RULES
 
 ## 2. Configure Relationship
 
-1. Open **HealthcareRelationshipAgent**. If absent, create a Fabric data agent
-   with that name.
+1. Select **+ New item > Fabric data agent** again and name the second agent
+   **HealthcareRelationshipAgent**. Reuse your own correctly configured
+   existing agent if you have already completed this lab.
 2. Add the existing **Healthcare_Demo_Ontology_HLS** ontology through OneLake
    catalog, or inspect the existing binding.
 3. Confirm the entity inventory below and the actual

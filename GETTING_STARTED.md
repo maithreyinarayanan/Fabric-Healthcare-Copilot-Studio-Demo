@@ -22,7 +22,8 @@ the service prerequisites and Microsoft Learn licensing references in one place.
 
 ## Work together, on the same path
 
-- **Fabric builder:** lead Modules 1-4; hand over the verified model, saved AI
+- **Fabric builder:** lead deployment and source preparation in Modules 1, 3-4;
+  Module 2 is optional. Hand over the verified model, saved AI
   preparation, ontology bindings, a supported synthetic ID/path and comparison results.
 - **Both builders:** complete Module 5 together so the published data agents
   match the prepared sources and intended-user permissions.
@@ -40,11 +41,12 @@ before handing over to the next builder.
 
 - [0. Check readiness](lab-guide/00-prerequisites.md).
 - [1. Deploy and verify](lab-guide/01-deploy-fabric.md).
-- [2. Inspect notebooks, pipelines and Gold](lab-guide/02-explore-the-data-foundation.md).
+- [2. Optional: explore notebooks, pipelines and Gold](lab-guide/02-explore-the-data-foundation.md).
 
 **One import route:** Module 1 shows how to download the raw
 [`Healthcare_Launcher.ipynb`](Healthcare_Launcher.ipynb) and import it into
-Fabric. Review its configuration before **Run all**. Do not import every
+Fabric. Enter your workspace ID and confirm the target before **Run all**;
+leave the public source and deployment defaults unchanged. Do not import every
 notebook, install local Python, clone the repository or create a GitHub PAT.
 The launcher triggers the foundation notebooks for you.
 
@@ -52,20 +54,23 @@ The launcher triggers the foundation notebooks for you.
 a refreshed model and verified ontology/graph results.
 
 Already have a working foundation? **Do not run the launcher against it.**
-Confirm readiness with its owner, then begin the read-only inspection in
-Module 2. Then follow the remaining checkpoints against that foundation.
+Confirm the Module 1 foundation checks with its owner, then continue to
+**Module 3**. If you want to understand how the data was built, take the
+**optional Module 2 tour** first. Do not rerun ETL for that tour.
 
 <a id="2-ai-preparation-and-specialists"></a>
 
 ### 2. AI preparation and data agents
 
-- [3. Inspect the model and save Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md).
-- [4. Inspect ontology bindings and relationships](lab-guide/04-ontology-and-relationships.md).
-- [5. Configure, test and publish both data agents](lab-guide/05-configure-the-two-data-agents.md).
+- [3. Save model Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md).
+- [4. Confirm the ontology source and a supported path](lab-guide/04-ontology-and-relationships.md).
+- [5. Create, test and publish your two data agents](lab-guide/05-configure-the-two-data-agents.md).
 
 **You should see:** saved model preparation, a supported ontology path, and
 working **HealthcareAnalyticsAgent** and **HealthcareRelationshipAgent**.
-The inherited HLS/Ontology agents are not substitutes.
+You build these two agents yourself to learn the different data sources,
+instructions and publishing steps. Leave the inherited HLS/Ontology agents
+unchanged; they are not substitutes.
 
 ### 3. Copilot experiences and close
 
@@ -83,7 +88,8 @@ you start the separate Cowork conversation.
 - Read **Outcome / Who / Before** at the top.
 - Follow the numbered actions, then check **You should see**.
 - If a check fails, stop at that layer and use its safe troubleshooting step.
-- Use **Continue** at the bottom. Keep optional/reference tabs for later.
+- Use **Continue** at the bottom. Optional tours and expandable deep dives
+  explain more; they are not additional setup requirements.
 
 Full copy-and-paste schemas and instructions stay beside their required setup
 steps. The [Cowork walkthrough](cowork/README.md) remains at the exact handoff.

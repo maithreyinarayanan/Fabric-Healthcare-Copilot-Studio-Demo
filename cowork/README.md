@@ -1,13 +1,5 @@
 # Healthcare leaders in Cowork
 
-**Required for the Revenue Cycle journey.** Run Revenue Cycle Leader and review
-its six-slide payer-meeting deck after the required Studio scorecard.
-Quality and Pharmacy remain reference personas. Cowork has its own licensing,
-funding and authorized Fabric IQ/PowerPoint connections. Publishing a Studio
-agent does not configure it, and a published Studio channel is not a prerequisite. See
-[readiness](../lab-guide/00-prerequisites.md#studio-package-and-cowork-readiness) and
-[cleanup](../lab-guide/09-cleanup.md).
-
 The idea here is the same as the
 [Copilot Studio demos](../solutions/FabricMCSDemos/README.md): Fabric does the
 data analysis, and Cowork helps turn it into something the team can use.

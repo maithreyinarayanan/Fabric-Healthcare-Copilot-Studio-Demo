@@ -24,7 +24,7 @@ Maintainers can use the [release checklist](reference/VALIDATION.md).
 | Need | Reference |
 |---|---|
 | New-workspace deployment, configuration, and fixture checks | [Fabric Quick Start](../lab-guide/01-deploy-fabric.md) |
-| Required model inspection, AI schema, and model instructions | [Model readiness and Prep for AI](../lab-guide/03-prepare-semantic-model-for-ai.md) |
+| Required source checks, AI schema, and model instructions; optional model tour | [Model readiness and Prep for AI](../lab-guide/03-prepare-semantic-model-for-ai.md) |
 | Optional full report authoring and DAX examples | [Power BI authoring exercise](optional/POWERBI_DASHBOARD_GUIDE.md) |
 | Combined foundation HLS agent: SQL/DAX sources, schemas, few-shots, customization | [HealthcareHLSAgent guide](reference/HEALTHCARE_HLS_AGENT_GUIDE.md) |
 | Foundation HLS/graph instructions and ontology inventory | [Fabric agent instructions](reference/FABRIC_AGENT_INSTRUCTIONS.md) |
@@ -91,7 +91,7 @@ UI-version differences in the caption; do not substitute mock UI.
 | Priority / capture | Exact placement | What to select and show |
 |---|---|---|
 | **P1 - approved capacity and empty target** | [Module 0, Section 1](../lab-guide/00-prerequisites.md#1-confirm-access) | Workspace **Settings > Workspace type** with the approved capacity assignment; a second workspace-list view showing only the imported launcher before deployment |
-| **P2 - launcher configuration** | [Module 1, Section 2](../lab-guide/01-deploy-fabric.md#2-review-configuration-and-authorize-the-target) | Open **CONFIGURATION**: public owner/repo, reviewed published ref, core flags on and optional flags off. Keep `GITHUB_TOKEN` empty; redact the target ID |
+| **P2 - launcher configuration** | [Module 1, Section 2](../lab-guide/01-deploy-fabric.md#2-review-configuration-and-authorize-the-target) | Open **CONFIGURATION - Your workspace**: show the workspace-ID field and confirmation flag; redact the target ID. Source and deployment options stay preset |
 | **P3 - successful pipeline and Gold** | [Module 1, Section 4](../lab-guide/01-deploy-fabric.md#4-verify-the-foundation) and [Module 2, Section 3](../lab-guide/02-explore-the-data-foundation.md#3-follow-a-pipeline-run) | Select the actual Cell 7-triggered **PL_Healthcare_Master** run, **Check_Load_Mode > Execute_Full_Load**, then child **PL_Healthcare_Full_Load** activities. Also show **lh_gold_curated > Tables** and small synthetic previews of `dim_patient`, `fact_encounter`, `fact_claim` |
 | **P4 - saved healthcare AI preparation** | [Module 3, Sections 2-3](../lab-guide/03-prepare-semantic-model-for-ai.md#2-configure-the-ai-data-schema) | **HealthcareDemoHLS > Prep data for AI > Simplify the data schema** after saving/reopening; show actual selected healthcare tables/fields and the saved **AI instructions**. Capture both panes, not generic product examples |
 | **P5 - ontology bindings and path** | [Module 4, Sections 1-2](../lab-guide/04-ontology-and-relationships.md#1-find-the-ontology) | Open **Healthcare_Demo_Ontology_HLS**, its actual source bindings, then a successful supported Patient/Encounter/Provider traversal. Keep only minimal synthetic IDs; redact workspace/source identifiers |

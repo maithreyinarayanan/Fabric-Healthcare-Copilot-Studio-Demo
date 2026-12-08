@@ -10,7 +10,7 @@ revenue-cycle evidence into a reviewed briefing and payer-meeting deck.
 
 - **A Fabric foundation:** synthetic data, Bronze/Silver/Gold lakehouses,
   notebooks, pipelines, a semantic model and an ontology.
-- **Two Fabric data agents:** Analytics for measures; Relationship for connected records.
+- **Two Fabric data agents you create:** Analytics for measures; Relationship for connected records.
 - **One Copilot Studio agent:** connect both data agents to **Healthcare
   Intelligence Agent**, then follow Rafael's **Revenue Cycle scenario** using
   sample questions and prompts to prepare a reviewed payer-meeting briefing.
@@ -32,7 +32,9 @@ email delivery, channel publication and streaming are separate references/extens
 
 ### [Open the Getting Started guide](GETTING_STARTED.md)
 
-Check readiness, understand the handoff, then follow Modules **0-8** in order.
+Check readiness, understand the handoff, then follow the required modules.
+**Module 2 is an optional data tour**; continue from Module 1 to Module 3 if
+you want to start preparing your AI sources.
 The deployment route imports **one launcher notebook** into Fabric; no local
 Python, repository clone, private-repository access or GitHub token is required.
 
@@ -68,15 +70,15 @@ The arrows show data and tool access. Studio and Cowork use separate connections
 
 - [0. Check readiness](lab-guide/00-prerequisites.md) - access, approved capacity and costs.
 - [1. Deploy once](lab-guide/01-deploy-fabric.md) - import the launcher and verify its results.
-- [2. Inspect notebooks and data](lab-guide/02-explore-the-data-foundation.md) - follow CSV to Gold without rerunning ETL.
+- [2. Optional: explore notebooks and data](lab-guide/02-explore-the-data-foundation.md) - learn how CSV reaches Gold without rerunning ETL.
 
 <a id="ai-preparation-and-specialists"></a>
 
 ### AI preparation and data agents
 
 - [3. Prepare the model for AI](lab-guide/03-prepare-semantic-model-for-ai.md) - save the schema and instructions.
-- [4. Inspect the ontology](lab-guide/04-ontology-and-relationships.md) - verify bindings and a supported path.
-- [5. Publish two data agents](lab-guide/05-configure-the-two-data-agents.md) - configure and test each source.
+- [4. Confirm the ontology source](lab-guide/04-ontology-and-relationships.md) - check bindings and a supported path.
+- [5. Create and publish two data agents](lab-guide/05-configure-the-two-data-agents.md) - learn each source, configure instructions and test.
 
 ### Copilot experiences and close
 

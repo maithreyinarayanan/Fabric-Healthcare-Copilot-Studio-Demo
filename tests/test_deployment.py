@@ -207,6 +207,43 @@ class OperationTests(unittest.TestCase):
 
 
 class NotebookTests(unittest.TestCase):
+    def test_imported_launcher_uses_public_main_without_account_edits_or_token(self):
+        notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text(encoding="utf-8"))
+        settings = "".join(notebook["cells"][2]["source"])
+        preflight = ast.parse("".join(notebook["cells"][3]["source"]))
+        bootstrap = next(
+            i for i, node in enumerate(preflight.body)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "_bootstrap" for target in node.targets)
+        )
+        resolve_source = compile(
+            ast.Module(body=preflight.body[:bootstrap], type_ignores=[]),
+            "launcher-source-preflight", "exec",
+        )
+        for token, revision in (("", SHA), ("", "main"), ("unexpected-token", SHA)):
+            with self.subTest(token_present=bool(token), revision=revision):
+                namespace = {}
+                with contextlib.redirect_stdout(io.StringIO()):
+                    exec(settings, namespace)
+                    namespace["GITHUB_TOKEN"] = token
+                    with patch("requests.get", return_value=response({"sha": revision})) as get:
+                        if token:
+                            with self.assertRaisesRegex(RuntimeError, "no GitHub token"):
+                                exec(resolve_source, namespace)
+                            get.assert_not_called()
+                        else:
+                            if revision == SHA:
+                                exec(resolve_source, namespace)
+                                self.assertEqual(namespace["GITHUB_BRANCH"], SHA)
+                            else:
+                                with self.assertRaisesRegex(RuntimeError, "full source commit SHA"):
+                                    exec(resolve_source, namespace)
+                            get.assert_called_once_with(
+                                "https://api.github.com/repos/maithreyinarayanan/"
+                                "Fabric-Healthcare-Copilot-Studio-Demo/commits/main",
+                                timeout=60,
+                            )
+
     def test_model_refresh_waits_for_its_own_operation_and_requires_tracking(self):
         notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text())
         tree = ast.parse("".join(notebook["cells"][9]["source"]))

@@ -43,13 +43,13 @@
 <tspan x="80" dy="0">Analytics data agent</tspan>
 </text>
 <text x="80" y="509" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#000000">
-<tspan x="80" dy="0">Model only</tspan>
+<tspan x="80" dy="0">Create yours: model only</tspan>
 </text>
 <text x="540" y="470" font-family="Segoe UI,Arial,sans-serif" font-size="28" fill="#000000">
 <tspan x="540" dy="0">Relationship data agent</tspan>
 </text>
 <text x="540" y="509" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#000000">
-<tspan x="540" dy="0">Ontology only</tspan>
+<tspan x="540" dy="0">Create yours: ontology only</tspan>
 </text>
 <rect x="160" y="620" width="680" height="230" rx="16" fill="#dff6dd" stroke="#107c10" stroke-width="1.5"/>
 <text x="185" y="661" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#000000">

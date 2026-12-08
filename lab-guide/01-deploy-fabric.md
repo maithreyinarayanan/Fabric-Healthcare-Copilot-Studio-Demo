@@ -7,7 +7,8 @@
 > [!WARNING]
 > Do not run deployment against a working backend, disable the empty-workspace
 > safeguard, or rerun the whole notebook after a partial failure.
-> Existing-backend users [start with read-only exploration](02-explore-the-data-foundation.md).
+> Existing-backend users confirm the foundation checks below with its owner,
+> then [prepare the model for AI](03-prepare-semantic-model-for-ai.md).
 
 ## Before starting
 
@@ -21,8 +22,8 @@ required. No tenant resource is created from the GitHub settings page.
 
 ## 1. Import the raw notebook
 
-1. Open [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb) on the
-   **reviewed published branch or release**. Select **Download raw file**.
+1. Open [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb) from this
+   repository's **main** branch. Select **Download raw file**.
 2. In [Fabric](https://app.fabric.microsoft.com), open the approved disposable
    workspace and confirm its tenant and capacity.
 3. Select **Import > Notebook > From this computer**, then the `.ipynb`.
@@ -40,30 +41,21 @@ do not import all the technical assets individually.
 
 ## 2. Review configuration and authorize the target
 
-Find **CONFIGURATION - Edit these values** (the notebook may show a long dash),
-after the package-install cell. Copy the workspace ID from your intended
+Find **CONFIGURATION - Your workspace**, after the package-install cell.
+Only two settings need your input. Copy the workspace ID from your intended
 workspace URL/settings into the configuration; keep that ID in your private
 run record, not a public issue or commit.
 
 ```python
-GITHUB_OWNER = "maithreyinarayanan"
-GITHUB_REPO = "Fabric-Healthcare-Copilot-Studio-Demo"
-GITHUB_BRANCH = "main"          # Or the reviewed published branch/full commit
-GITHUB_TOKEN = ""              # Public sources: no GitHub token
-
 EXPECTED_WORKSPACE_ID = ""     # Fill in the approved target's workspace ID
 CONFIRM_NEW_WORKSPACE = False  # Set True AFTER target, costs and scope review
-
-GENERATE_DATA = True
-RUN_PIPELINE = True
-UPLOAD_KNOWLEDGE_DOCS = False
-DEPLOY_REPORT = False
-DEPLOY_STREAMING = False
 ```
 
-Use the same published branch or commit for the notebook download and
-`GITHUB_BRANCH`. Use `main` for the published main-branch guide; use the PR's
-published branch when reviewing changes.
+The notebook already points to the public
+**maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo** repository on
+**main**. Leave its source settings and deployment options unchanged.
+You do not replace an author's account name, edit ETL notebook code or
+supply a GitHub token.
 
 Before setting `CONFIRM_NEW_WORKSPACE=True`, confirm that this is the intended
 empty workspace and approve synthetic-only scope and billable work. The
@@ -75,9 +67,9 @@ Fabric item deployment. It resolves your ref to one full commit; all later
 source downloads use that commit. Keep the logged revision for troubleshooting.
 Public deployment deliberately rejects a non-empty `GITHUB_TOKEN`.
 
-**You should see:** the intended public repository/ref and target ID in your
-configuration, no token, and optional flags off. **If not:** correct them before
-**Run all**. Review costs and target ownership before confirming the empty workspace.
+**You should see:** your approved target ID and `CONFIRM_NEW_WORKSPACE=True`,
+with the preset source and deployment options unchanged. **If not:** correct
+the target before **Run all**.
 
 ## 3. Run from the top
 
@@ -96,7 +88,7 @@ there is an unnumbered configuration cell and Cell 8b.
 | Cells 6-7 | Generate synthetic files, trigger the full-load pipeline | Actual generator run and the exact pipeline job/activity results |
 | Cell 8 | Bind/create the Direct Lake model and refresh | Correct Gold source and successful refresh |
 | Cell 8b | Import/rebind PBIX only if enabled | Optional report outcome, not proof of model correctness |
-| Cell 9 | Deploy definition-backed ontology, verify child graph/path, run graph notebook | Supported generation, actual bindings, successful data load/query and no omitted configured nodes |
+| Cell 9 | Deploy ontology, graph and `HealthcareOntologyAgent`; run graph notebook | Actual bindings, successful data load/query and supported path |
 | Cells 10-11 | Bind inherited HLS sources and check ontology agent | Correct IDs and present inherited agents; query testing remains required |
 | Cells 12-13 | RTI only when enabled | Separate optional extension; leave off for the required route |
 | Cell 14 | Organize items and show inventory | Inventory is not end-to-end acceptance |
@@ -108,7 +100,9 @@ when streaming is off. The launcher no longer deletes items by name/prefix to
 hide them. It does not run those workloads or provision streaming capacity
 features with the flag off.
 
-The launcher does **not** configure model Prep for AI, your two data agents,
+The launcher leaves **Prep data for AI** and **your two data agents** as
+hands-on learning steps. You will create Analytics over the semantic model
+and Relationship over the ontology in Module 5. It does not configure
 Studio, channels or Cowork. It never replaces an incompatible ontology or
 deletes an existing model/report to recover. A model that already exists is a
 reason to inspect the partial deployment, not permission to recreate it.
@@ -172,4 +166,8 @@ binding, ontology and verification steps by itself.
 **You should see:** successful pipeline/model runs, populated Gold tables and
 a working ontology path. **If not:** resolve the failing layer using the checks above.
 
-[Back: readiness](00-prerequisites.md) | **[Continue: Module 2 - notebooks and data](02-explore-the-data-foundation.md)**
+**Want to learn more about the data?** Take the
+[optional Module 2 tour](02-explore-the-data-foundation.md). It explains the
+notebook/pipeline chain without running it again.
+
+[Back: readiness](00-prerequisites.md) | **[Continue: Module 3 - prepare the model for AI](03-prepare-semantic-model-for-ai.md)**

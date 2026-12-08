@@ -17,12 +17,13 @@ completed run in your tenant.
 
 ## Operator-run acceptance
 
-Follow Modules 0-8 in an approved disposable workspace. Check each group:
+Follow the required modules in an approved disposable workspace. Module 2
+and the expandable source tours are optional learning material. Check each group:
 
 ### Fabric foundation
 
-- [ ] Download the launcher and use the same published branch or commit in its configuration.
-- [ ] Leave the GitHub token empty; confirm the target workspace before running.
+- [ ] Download the launcher from main; leave the preset public source and deployment options unchanged.
+- [ ] Enter the approved target workspace ID and confirm it before running; no GitHub token is needed.
 - [ ] Confirm the generator, master pipeline and required child activities succeed.
 - [ ] Inspect populated Gold tables, keys and fact grain.
 - [ ] Check model binding, refresh and governed measure results.
@@ -31,7 +32,8 @@ Follow Modules 0-8 in an approved disposable workspace. Check each group:
 
 ### Data agents and Healthcare agent
 
-- [ ] Publish Analytics with the model only and Relationship with the ontology only.
+- [ ] Create your own Analytics agent with the model only and Relationship agent with the ontology only; save instructions, test and publish both.
+- [ ] Leave the inherited HLS/Ontology agents unchanged.
 - [ ] Test supported questions, bounded examples and unsupported/denied requests.
 - [ ] Connect both data agents to **one Healthcare Intelligence Agent** in Studio.
 - [ ] Test Analytics, Relationship and sequential mixed routing.

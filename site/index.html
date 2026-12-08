@@ -113,7 +113,7 @@
         <div class="journey-layout">
           <nav class="stage-nav" aria-label="Module overview cards">
             <a href="#readiness"><span class="step-number">0</span><span>Approve the setup<small>Module 0 / access &amp; costs</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
-            <a href="#foundation"><span class="step-number">1–2</span><span>Build the foundation<small>Modules 1–2 / deploy &amp; inspect</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
+            <a href="#foundation"><span class="step-number">1–2</span><span>Build the foundation<small>1 / deploy · 2 / optional data tour</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
             <a href="#sources"><span class="step-number">3–4</span><span>Prepare trusted sources<small>Modules 3–4 / model &amp; ontology</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
             <a href="#specialists"><span class="step-number">5</span><span>Publish two data agents<small>Module 5 / Analytics + Relationship</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
             <a href="#studio"><span class="step-number">6</span><span>Connect the Healthcare agent<small>Module 6 / test both data-agent tools</small></span><span class="stage-arrow" aria-hidden="true">&#8599;</span></a>
@@ -141,23 +141,23 @@
             </article>
 
             <article class="stage" id="foundation" aria-labelledby="foundation-title">
-              <p class="stage-kicker">MODULES 1–2 / FOLLOW THE DATA <span class="badge">REQUIRED</span></p>
+              <p class="stage-kicker">MODULE 1 / DEPLOY THE FOUNDATION <span class="badge">REQUIRED</span></p>
               <h3 id="foundation-title" tabindex="-1">Turn synthetic claims<br>into a reusable foundation.</h3>
-              <p class="stage-lead">Deploy once into an approved empty workspace. Follow the notebooks and pipelines, not just the launcher's final message.</p>
+              <p class="stage-lead">Deploy once into an approved empty workspace and check the results. Then continue to Module 3. Module 2 is an optional tour if you want to learn how the data was built.</p>
               <div class="data-flow" aria-label="Data flow"><span>CSV</span><b aria-hidden="true">&#8594;</b><span>Bronze</span><b aria-hidden="true">&#8594;</b><span>Silver</span><b aria-hidden="true">&#8594;</b><span>Gold</span></div>
-              <div class="evidence"><span>COMPLETION EVIDENCE</span><p>Successful required pipeline activities, populated Gold tables, understood fact/dimension grain and model refresh.</p></div>
-              <details open><summary>Deploy or explore safely</summary><p>For a fresh deployment, download and import only the customer launcher. Confirm the workspace ID, source revision and costs. Keep optional launcher flags off. If a foundation already exists, explore it read-only rather than rerunning the launcher.</p></details>
-              <details><summary>Inspect the claims story</summary><p>Trace a synthetic claim through the data layers. Explain its grain and how billed, paid and denied statuses are represented before interpreting a rate or financial total.</p></details>
+              <div class="evidence"><span>COMPLETION EVIDENCE</span><p>Successful required pipeline activities, populated Gold tables, model refresh and a supported ontology path.</p></div>
+              <details open><summary>Deploy safely</summary><p>Import the customer launcher from main. Enter your approved workspace ID and confirm the target and costs; leave the public source and deployment defaults unchanged. If a foundation already exists, confirm its checks with the owner rather than rerunning the launcher.</p></details>
+              <details><summary>Optional: explore the claims story</summary><p>Module 2 traces a synthetic claim through the notebooks and data layers without rerunning ETL. Learn the grain and how billed, paid and denied statuses are represented.</p></details>
               <div class="guide-links">
                 <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/01-deploy-fabric.md">Deploy &amp; verify <span aria-hidden="true">&#8599;</span></a>
-                <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/02-explore-the-data-foundation.md">Explore the foundation <span aria-hidden="true">&#8599;</span></a>
+                <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/02-explore-the-data-foundation.md">Optional data tour <span aria-hidden="true">&#8599;</span></a>
               </div>
             </article>
 
             <article class="stage" id="sources" aria-labelledby="sources-title">
               <p class="stage-kicker">MODULES 3–4 / DEFINE WHAT IS TRUSTED <span class="badge">REQUIRED</span></p>
               <h3 id="sources-title" tabindex="-1">Measures answer “how much.”<br>Relationships add context.</h3>
-              <p class="stage-lead">Prepare the semantic model for governed analytics. Verify the ontology's source bindings and real paths independently.</p>
+              <p class="stage-lead">Save the model's Prep for AI schema and instructions. Confirm the ontology source and one supported path. Detailed model and ontology tours are optional.</p>
               <div class="source-grid"><div><span class="badge">SEMANTIC MODEL</span><h4>Governed measures</h4><p>Rates, amounts, periods and denominators.</p></div><div><span class="badge">ONTOLOGY</span><h4>Connected examples</h4><p>Supported entities, filters and record paths.</p></div></div>
               <div class="evidence"><span>COMPLETION EVIDENCE</span><p>Trusted model baseline, saved Prep for AI schema/instructions, verified ontology bindings and an actual supported traversal.</p></div>
               <details open><summary>What to verify</summary><p>Check Gold source bindings, date basis, measure definitions and available populations. Inspect ontology compatibility and source bindings in the actual tenant. An entity list alone does not establish a working relationship path.</p></details>
@@ -171,7 +171,7 @@
             <article class="stage" id="specialists" aria-labelledby="specialists-title">
               <p class="stage-kicker">MODULE 5 / GIVE EACH DATA AGENT ONE JOB <span class="badge">REQUIRED</span></p>
               <h3 id="specialists-title" tabindex="-1">One data agent measures.<br>The other connects.</h3>
-              <p class="stage-lead">Create, test and publish the two Fabric data agents. Inherited foundation agents are not substitutes for these configured sources.</p>
+              <p class="stage-lead">Create, test and publish your own two Fabric data agents to learn the different sources. Leave the inherited HLS/Ontology agents unchanged.</p>
               <div class="source-grid"><div><span class="badge">ANALYTICS</span><h4>Model only</h4><p>HealthcareAnalyticsAgent uses HealthcareDemoHLS.</p></div><div><span class="badge">RELATIONSHIP</span><h4>Ontology only</h4><p>HealthcareRelationshipAgent follows verified paths.</p></div></div>
               <div class="evidence"><span>COMPLETION EVIDENCE</span><p>Both data agents published and tested under intended permissions, including bounded examples, unsupported questions and denied access.</p></div>
               <details open><summary>Keep sources and permissions explicit</summary><p>Confirm each source, instruction set and published version. Test with the approved user identity. Publication does not grant access to either the agent or underlying data.</p></details>

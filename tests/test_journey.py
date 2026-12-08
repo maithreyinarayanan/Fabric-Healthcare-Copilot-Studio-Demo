@@ -59,7 +59,7 @@ class JourneyMarkup(HTMLParser):
 
 
 class JourneyTests(unittest.TestCase):
-    def test_primary_path_is_contiguous_and_has_one_continue_link(self):
+    def test_primary_path_has_one_continue_link_and_bypasses_optional_tour(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         start = (ROOT / "GETTING_STARTED.md").read_text(encoding="utf-8")
         self.assertIn("](GETTING_STARTED.md)", readme)
@@ -73,9 +73,27 @@ class JourneyTests(unittest.TestCase):
                     self.assertIn(f"**{label}:", text)
                 if index + 1 < len(MODULES):
                     continuations = re.findall(r"\[Continue:[^]]+\]\(([^)]+)\)", text)
-                    self.assertEqual(continuations, [MODULES[index + 1]])
+                    next_index = 3 if index == 1 else index + 1
+                    self.assertEqual(continuations, [MODULES[next_index]])
                 self.assertIn("You should see", text)
                 self.assertIn("If not", text)
+
+    def test_optional_exploration_does_not_gate_model_preparation(self):
+        tour = (ROOT / "lab-guide" / MODULES[2]).read_text(encoding="utf-8")
+        model = (ROOT / "lab-guide" / MODULES[3]).read_text(encoding="utf-8")
+        self.assertIn("optional learning tour, not a deployment step", tour)
+        self.assertIn(f"](lab-guide/{MODULES[2]})", (ROOT / "GETTING_STARTED.md").read_text(encoding="utf-8"))
+        before = next(line for line in model.splitlines() if "**Before:" in line)
+        self.assertIn(f"]({MODULES[1]})", before)
+        self.assertNotIn(f"]({MODULES[2]})", before)
+        self.assertIn("<summary>Optional:", model)
+        self.assertIn("manual model-owner preparation", model)
+        agents = (ROOT / "lab-guide" / MODULES[5]).read_text(encoding="utf-8")
+        self.assertIn("Build these yourself to learn the two data sources", agents)
+        self.assertIn("Leave `HealthcareHLSAgent` and `HealthcareOntologyAgent`", agents)
+        for section in ("## 1. Configure Analytics", "## 2. Configure Relationship"):
+            actions = agents.split(section)[1].split("###")[0]
+            self.assertIn("+ New item > Fabric data agent", actions)
 
     def test_primary_guide_links_fragments_assets_and_exact_path_case(self):
         pages = [ROOT / "README.md", ROOT / "GETTING_STARTED.md", ROOT / "docs/README.md"]
@@ -119,6 +137,9 @@ class JourneyTests(unittest.TestCase):
         introduction = "".join(notebook["cells"][0]["source"])
         self.assertIn("Studio and Cowork are required", introduction)
         self.assertNotIn("Cowork are optional", introduction)
+        code = "\n".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
+        self.assertNotRegex(code, r'print\(".*Optional:.*Cowork')
+        self.assertIn("lab-guide/08-reconcile-and-cleanup.md", code)
         for path, anchor in (
             ("README.md", "architecture"),
             ("README.md", "follow-the-demo"),

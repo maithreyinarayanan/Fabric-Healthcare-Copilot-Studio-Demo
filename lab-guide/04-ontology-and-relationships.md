@@ -1,18 +1,25 @@
-# Module 4: Inspect the ontology and relationships
+# Module 4: Confirm the ontology source
 
 - **Outcome:** verified ontology bindings and one supported synthetic-record path.
 - **Who:** Fabric/ontology owner, with the Copilot builder.
 - **Before:** complete [Module 3](03-prepare-semantic-model-for-ai.md); model and ontology are distinct sources.
 
 > [!IMPORTANT]
-> **Inspect the existing ontology here; do not create a data agent yet.**
+> **Use the existing ontology; do not redeploy it or create a data agent yet.**
 > The required model-level AI schema and instructions are in
 > [Module 3](03-prepare-semantic-model-for-ai.md). The two data agents are
 > created, instructed, tested, and published together in **Module 5**.
 
-## What the launcher creates, and what remains manual
+**Required here:** locate the ontology, confirm its source bindings and
+identify one supported synthetic-record path for your Relationship data agent.
+The background sections are optional learning material.
 
-| Item | Actual setup path in this checkout |
+<details>
+<summary>Optional: what the launcher creates, and how the sources differ</summary>
+
+### What the launcher creates, and what remains manual
+
+| Item | Setup |
 |---|---|
 | **`Healthcare_Demo_Ontology_HLS`** | Launcher **Cell 9** calls `scripts/deploy_ontology_agent.py` to create/configure the definition-backed ontology |
 | **Ontology child graph / standalone `Healthcare_Demo_Graph` fallback** | Cell 9 invokes **`NB_Deploy_Graph_Model`**; inspect the actual selected graph name/ID, bindings, data load and queries rather than assume a separate named item exists |
@@ -20,9 +27,8 @@
 | **Our two data agents** | **Manual in Module 5:** `HealthcareAnalyticsAgent` and `HealthcareRelationshipAgent` are not those inherited agents |
 | **Model Prep for AI** | **Manual in Module 3:** a model's existence does not establish its saved AI schema/instructions |
 
-These are **automation attempts, not guaranteed outcomes**. Inspect Cell 9's
-actual result, graph-notebook execution, and source bindings. Do not rerun the
-whole launcher or migrate an existing ontology to repair a missing item.
+Use Cell 9's result and source bindings to confirm the deployed items.
+Do not rerun the whole launcher to repair a missing item.
 
 **Why some instructions look manual:** adding an ontology as a **data source
 to a manually created agent** is a separate operation from creating the ontology.
@@ -33,7 +39,7 @@ definition-backed generation-1 path, not a side-by-side new-UI migration.
 Check [current ontology guidance](https://learn.microsoft.com/fabric/iq/ontology/overview)
 with the owner if version compatibility blocks the lab.
 
-## Why use the healthcare ontology?
+### Why use the healthcare ontology?
 
 The primary ontology use case is **cross-system patient journey and
 care-coordination investigation**. Healthcare data is usually split across
@@ -70,15 +76,14 @@ and [foundation configuration](../docs/reference/FABRIC_AGENT_INSTRUCTIONS.md)
 for the inherited experience. Use the data-agent instructions in Module 5 for
 the Studio route; do not paste combined HLS instructions into Analytics.
 
+</details>
+
 ## 1. Find the ontology
 
 1. In the Fabric workspace, open `Healthcare_Demo_Ontology_HLS`.
-2. Inspect entity types such as **Patient**, **Encounter**, **Claim**,
-   **Provider**, **Payer**, and **Medication**.
-3. With the owner, inspect their data bindings and the actual relationship
-   definitions/direction. Compare against the curated source tables.
-4. Check graph/binding refresh status. An entity's presence does not prove a
-   particular relationship path works.
+2. With the owner, confirm **Patient**, **Encounter** and **Provider** source
+   bindings point to the intended curated data.
+3. Check graph/binding refresh status and the supported relationship direction.
 
    **You should see:** the actual entity definitions, source bindings and refresh
    status. **If not:** check access/version with the owner using Section 3 below;
@@ -112,17 +117,12 @@ not establish causation or support a clinical recommendation.
 
 ## 3. Handle version or binding gaps safely
 
-The deployment helper refuses to replace an incompatible existing ontology,
-requires tracked refresh completion and queries a Patient/Encounter/Provider
-path. Those checks must still pass in your tenant; product generations and
-APIs are not guaranteed compatible by the repository.
-
 If the ontology is missing, unsupported in the picker, or reports a newer
 version, stop and confirm access/version with its owner. Do not migrate it,
 create a replacement graph, or independently join records to force a result.
 
-The launcher includes inherited ontology/graph setup, but successful deployment
-output alone does not verify usable traversals. The
+Use [Microsoft Learn's ontology guidance](https://learn.microsoft.com/fabric/iq/ontology/overview)
+for current controls and prerequisites. The
 [Relationship source reference](../docs/reference/DATA_AGENT_GUIDE.md#step-3---open-the-relationship-agent-and-confirm-its-ontology)
 documents the supplied baseline and its limits.
 

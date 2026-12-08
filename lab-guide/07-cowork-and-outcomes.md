@@ -11,6 +11,11 @@
 Follow Rafael's original walkthrough; its instructions, screenshots and
 packages are maintained in his section.
 
+**Stay with Revenue Cycle.** The shared setup page illustrates other roles,
+including Quality and Pharmacy. Use it for the upload controls only, select
+**Revenue Cycle Leader**, then return here for the Revenue Cycle prompts.
+You do not need to run those other scenarios or import a packaged Studio agent.
+
 1. [Download Revenue Cycle Leader](../cowork/packages/Revenue_Cycle_Leader_Cowork.zip).
 2. Follow [Get started: upload and enable the plugin](../cowork/README.md#get-started).
 3. Confirm **Revenue Cycle Leader** is enabled and connect the authorized

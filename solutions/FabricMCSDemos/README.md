@@ -1,14 +1,5 @@
 # Fabric MCS Demos: solution onboarding
 
-**Required Revenue Cycle Studio experience.** After the
-[two-specialist Studio checks](../../lab-guide/06-connect-copilot-studio.md),
-configure **Revenue Cycle Briefing Agent** and produce a reviewed
-`revenue-cycle-scorecard.html`. Continue to the required
-[Cowork payer-meeting deck](../../lab-guide/08-cowork-and-outcomes.md).
-Quality and Pharmacy remain reference examples. Import, file skills and
-approved Fabric/Outlook connections are required; actually sending email is
-optional. Apply the separate validation and [cleanup](../../lab-guide/09-cleanup.md) checks.
-
 The idea here is to let the Fabric data agent do the heavy lifting: query the
 semantic model and return governed analytics. Copilot Studio then uses those
 results to do something useful, like prepare a leadership briefing, create a
@@ -23,8 +14,7 @@ knowledge sources and actions as your workflow grows.
 They use **HealthcareAnalyticsAgent only**. You don't need an ontology or
 `HealthcareRelationshipAgent` for this walkthrough. The existing
 [Healthcare Intelligence Agent setup](../../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md)
-is also required for the full builder journey; the packaged agent is a
-separate Analytics-only experience, not a replacement for that orchestrator.
+is still there if you want the two-specialist analytics and relationship demo.
 
 > **Start in an approved sandbox.** Importing can publish the agents
 > automatically, so check their connections and sharing settings before
@@ -226,11 +216,8 @@ consumption and limits.
 
 ## Try it in Preview
 
-Start **New chat** in Revenue Cycle Briefing Agent. First check the data
-connection, then test its briefing and HTML scorecard skills using the actual
-payer/period from the verified results. Download and open the HTML and compare
-it with source evidence. Quality and Pharmacy runs are reference exercises;
-email sending is optional. Use tool/run details to see what actually ran.
+Start **New chat** for each agent. First check the data connection, then try
+the briefing and report skills. Use tool/run details to see what actually ran.
 
 | Try this | Example | What to look for |
 |---|---|---|
@@ -245,9 +232,8 @@ isn't the attachment. Quality/Pharmacy's `email-attachments.json` helps prepare
 those entries; don't attach that payload file itself or encode the bytes twice.
 Start with HTML only and add CSV/evidence JSON when requested.
 
-If file generation fails, the in-chat briefing is diagnostic evidence, not a
-substitute for the required Revenue Cycle HTML scorecard. Resolve and retest.
-Attachment mapping matters only if you choose email. Don't replace missing evidence with sample data or send
+If file generation or attachment mapping fails, use the in-chat briefing while
+you resolve the error. Don't replace missing evidence with sample data or send
 an empty attachment. If a send's outcome is unclear, check Outlook and your
 mailbox before retrying so you don't send duplicates.
 
