@@ -7,15 +7,8 @@ guards, paste tokens or switch identities to bypass a denied operation.
 ## 1. Public GitHub source access
 
 Expected source: `maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo`.
-The original owner's source is not required. Keep `GITHUB_TOKEN` empty.
-
-The audit found that the launcher/YAML/guide previously named
-`mnarayanan_microsoft`. Its anonymous API ZIP and raw helper requests returned
-404; this public copy's archive and baseline assets were accessible. The
-original private route also fetched the ontology helper and its parts without
-GitHub authentication even if the archive downloader had a token.
-That is a verified configuration problem, **not proof of the peer's exact
-historical error**; the actual failure log has not been supplied.
+The launcher already supplies this public source. Leave its source settings
+unchanged and keep `GITHUB_TOKEN` empty.
 
 | Symptom | Check | Safe response |
 |---|---|---|

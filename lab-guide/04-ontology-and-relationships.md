@@ -117,6 +117,15 @@ not establish causation or support a clinical recommendation.
 
 ## 3. Handle version or binding gaps safely
 
+**Version note:** this launcher's definition-backed ontology uses the old
+experience, which Microsoft retires on **January 31, 2027**. The notice also
+appears in the Relationship editor screenshot in Module 5.
+
+Review [Microsoft's migration guidance](https://learn.microsoft.com/fabric/iq/ontology/overview#migrate-from-old-experience)
+with the workspace owner before starting a new deployment. Migration creates
+a separate item and requires downstream connections to be reviewed; it is
+not performed by this launcher.
+
 If the ontology is missing, unsupported in the picker, or reports a newer
 version, stop and confirm access/version with its owner. Do not migrate it,
 create a replacement graph, or independently join records to force a result.

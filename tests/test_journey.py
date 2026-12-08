@@ -135,7 +135,8 @@ class JourneyTests(unittest.TestCase):
             self.assertIn(f"]({new})", (ROOT / "lab-guide" / old).read_text(encoding="utf-8"))
         notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text(encoding="utf-8"))
         introduction = "".join(notebook["cells"][0]["source"])
-        self.assertIn("Studio and Cowork are required", introduction)
+        self.assertIn("Module 6 connects your Fabric data agents", introduction)
+        self.assertIn("Module 7 connects Cowork", introduction)
         self.assertNotIn("Cowork are optional", introduction)
         code = "\n".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
         self.assertNotRegex(code, r'print\(".*Optional:.*Cowork')
@@ -175,16 +176,16 @@ class JourneyTests(unittest.TestCase):
 
     def test_revenue_cycle_is_a_scenario_in_the_healthcare_agent(self):
         studio = (ROOT / "lab-guide" / MODULES[6]).read_text(encoding="utf-8")
-        self.assertIn("one Studio agent: Healthcare Intelligence Agent", studio)
+        self.assertIn("**Healthcare Intelligence Agent**", re.sub(r"\s+", " ", studio))
         self.assertIn("HealthcareAnalyticsAgent", studio)
         self.assertIn("HealthcareRelationshipAgent", studio)
-        self.assertIn("It is not a second agent to create or import.", studio)
+        self.assertIn("## 6. Continue the Revenue Cycle workflow", studio)
         self.assertIn("reviewed in-chat payer-meeting briefing", studio)
         self.assertNotRegex(studio, r"(?i)Revenue Cycle Briefing Agent|import one|generate .+\.html")
         site = JourneyMarkup()
         site.feed((ROOT / "site/index.html").read_text(encoding="utf-8"))
         visible = " ".join(site.text)
-        self.assertIn("same Healthcare Intelligence Agent", visible)
+        self.assertIn("Use Healthcare Intelligence Agent to summarize denial patterns", visible)
         self.assertNotIn("revenue-cycle-scorecard.html", visible)
         self.assertNotIn("separate packaged Revenue Cycle Briefing Agent", visible)
         _, source = render()
@@ -206,11 +207,68 @@ class JourneyTests(unittest.TestCase):
                 self.assertNotRegex(text, r"(?i)\bspecialists?\b")
         notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text(encoding="utf-8"))
         introduction = "".join(notebook["cells"][0]["source"])
-        self.assertIn("one Healthcare Intelligence Agent", introduction)
+        self.assertIn("Healthcare Intelligence Agent", introduction)
         self.assertNotRegex(introduction, r"(?i)\bspecialists?\b|Revenue Cycle Briefing Agent")
         site = JourneyMarkup()
         site.feed((ROOT / "site/index.html").read_text(encoding="utf-8"))
         self.assertNotRegex(" ".join(site.text), r"(?i)\bspecialists?\b")
+
+    def test_customer_copy_describes_the_workflow_without_editing_history(self):
+        pages = [ROOT / "README.md", ROOT / "GETTING_STARTED.md", ROOT / "docs/README.md"]
+        pages += [ROOT / "lab-guide" / name for name in MODULES]
+        pages += [ROOT / "docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md"]
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT)):
+                text = re.sub(r"<[^>]+>", "", page.read_text(encoding="utf-8"))
+                self.assertNotRegex(
+                    text, r"(?i)Rafael|not another (?:required )?Studio agent|not a second agent to create",
+                )
+        start = (ROOT / "GETTING_STARTED.md").read_text(encoding="utf-8")
+        self.assertLess(start.index("This guide walks you through"), start.index("## "))
+
+    def test_claims_questions_keep_order_scope_and_runtime_payer(self):
+        agents = (ROOT / "lab-guide" / MODULES[5]).read_text(encoding="utf-8")
+        questions = [
+            "How many claims were denied?",
+            "Which payers have the most denied claims?",
+            "Which payer has the highest denial rate?",
+            "What are the most common denial reasons for that payer?",
+        ]
+        positions = [agents.index(f"`{question}`") for question in questions]
+        self.assertEqual(positions, sorted(positions))
+        investigation = agents.split("### Try Analytics: four questions")[1].split("<details>")[0]
+        for safeguard in (
+            "same conversation", "**previous turn**", "same period",
+            "unrounded values", "choose one explicitly",
+            "Replace `<payer>` with the actual payer selected in Analytics",
+            "use your own results, not the screenshot's counts",
+        ):
+            self.assertIn(safeguard, investigation)
+
+    def test_screenshots_are_beside_matching_actions_not_an_end_gallery(self):
+        agents = (ROOT / "lab-guide" / MODULES[5]).read_text(encoding="utf-8")
+        sections = (
+            ("## 1. Configure Analytics", "## 2. Configure Relationship",
+             ("agent-new-item.png", "analytics-instructions.png")),
+            ("## 2. Configure Relationship", "## 3. Test in Fabric, then publish",
+             ("agent-select-ontology.png", "relationship-source-and-instructions.png")),
+            ("### Try Analytics: four questions", "### Try Relationship: investigate one claim",
+             ("analytics-test-and-dax.png",)),
+            ("### Publish both data agents", "## You should see",
+             ("publish-data-agent.png",)),
+        )
+        for start, end, images in sections:
+            section = agents.split(start)[1].split(end)[0]
+            for image in images:
+                with self.subTest(section=start, image=image):
+                    self.assertIn(image, section)
+        self.assertNotIn("### Source screenshots:", agents)
+        self.assertIn("Also publish to Microsoft Copilot", agents)
+        self.assertIn("separate option **off**", agents)
+        studio = (ROOT / "lab-guide" / MODULES[6]).read_text(encoding="utf-8")
+        tools = studio.split("## 2.")[1].split("## 3.")[0]
+        self.assertIn("studio-fabric-data-mcp.png", tools)
+        self.assertIn("studio-fabric-data-agent-tools.png", tools)
 
     def test_customer_path_keeps_licensing_in_readiness_and_uses_checkpoints(self):
         readiness = (ROOT / "lab-guide" / MODULES[0]).read_text(encoding="utf-8")

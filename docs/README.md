@@ -4,15 +4,15 @@
 This page is for extra examples, administrator procedures, technical assets,
 and credits. You do not need to read every reference to complete the demo.
 
-## Rafael's walkthroughs and examples
+## Walkthroughs and examples
 
 - **Cowork:** [original role plugins, prompts and walkthrough](../cowork/README.md).
   Module 7 links directly to the Revenue Cycle workflow.
 - **Packaged Studio examples:** [original onboarding, screenshots and packages](../solutions/FabricMCSDemos/README.md).
   Explore these separately from the required Healthcare agent setup.
 
-These sections are maintained by Rafael. The modular guides link to his
-files without rewriting their contents.
+The modular guides link to the complete setup instructions, prompts and
+packages at the relevant step.
 
 For the shared learning path, use [Getting started](../GETTING_STARTED.md).
 For presentation prompts, use the
@@ -58,7 +58,7 @@ Maintainers can use the [release checklist](reference/VALIDATION.md).
 | [`ontology`](../ontology), [`data_agents`](../data_agents) | Foundation ontology/agent definitions consumed by deployment helpers |
 | [`scripts`](../scripts), [`maintenance`](../scripts/maintenance) | Deployment helpers and less frequently used diagnostic/export tools |
 | [`healthcare_knowledge`](../healthcare_knowledge) | Synthetic reference documents; uploading does not configure knowledge retrieval |
-| [`solutions`](../solutions), [`cowork`](../cowork) | Rafael's packaged Studio reference examples and the Cowork walkthrough/plugins |
+| [`solutions`](../solutions), [`cowork`](../cowork) | Packaged Studio reference examples and the Cowork walkthrough/plugins |
 | [`images`](images), [`architecture`](images/architecture) | Screenshots, the current architecture image, and its editable source |
 | [`rti_dashboard`](../rti_dashboard) | Separate RTI dashboard definition |
 | [`archive`](archive/README.md) | Historical story pages retained for owner review |
@@ -80,11 +80,17 @@ The matching static diagram is available as an
 
 The [Fabric Quick Start](../lab-guide/01-deploy-fabric.md#1-import-the-raw-notebook)
 includes an attributed **Microsoft Learn import screenshot**. Module 3 has an
-attributed **Prep data for AI** reference screenshot. Original agent-source
-selection, Studio, Cowork and report screenshots remain beside the curated
-walkthroughs; keep those assets rather than replacing them with mock UI.
+attributed **Prep data for AI** reference screenshot.
 
-For the next screenshot update, capture the following from a clean
+- **Module 5:** real captures sit beside the Analytics instruction editor,
+  Relationship source/instructions, Analytics test and publication steps.
+  The ontology source-picker example is available beside source selection.
+- **Module 6:** the tool picker and two-agent Tools panel sit beside the
+  Fabric IQ Data MCP connection steps.
+- **Additional walkthroughs:** original Studio, Cowork and report screenshots
+  remain unchanged beside their instructions.
+
+For remaining coverage, capture the following from a clean
 synthetic-data demo in priority order. Use actual tenant controls and describe
 UI-version differences in the caption; do not substitute mock UI.
 
@@ -95,7 +101,7 @@ UI-version differences in the caption; do not substitute mock UI.
 | **P3 - successful pipeline and Gold** | [Module 1, Section 4](../lab-guide/01-deploy-fabric.md#4-verify-the-foundation) and [Module 2, Section 3](../lab-guide/02-explore-the-data-foundation.md#3-follow-a-pipeline-run) | Select the actual Cell 7-triggered **PL_Healthcare_Master** run, **Check_Load_Mode > Execute_Full_Load**, then child **PL_Healthcare_Full_Load** activities. Also show **lh_gold_curated > Tables** and small synthetic previews of `dim_patient`, `fact_encounter`, `fact_claim` |
 | **P4 - saved healthcare AI preparation** | [Module 3, Sections 2-3](../lab-guide/03-prepare-semantic-model-for-ai.md#2-configure-the-ai-data-schema) | **HealthcareDemoHLS > Prep data for AI > Simplify the data schema** after saving/reopening; show actual selected healthcare tables/fields and the saved **AI instructions**. Capture both panes, not generic product examples |
 | **P5 - ontology bindings and path** | [Module 4, Sections 1-2](../lab-guide/04-ontology-and-relationships.md#1-find-the-ontology) | Open **Healthcare_Demo_Ontology_HLS**, its actual source bindings, then a successful supported Patient/Encounter/Provider traversal. Keep only minimal synthetic IDs; redact workspace/source identifiers |
-| **P6 - data agents and Studio routes** | [Module 5](../lab-guide/05-configure-the-two-data-agents.md) and [Module 6, Section 4](../lab-guide/06-connect-copilot-studio.md#4-test-three-routes) | Add only where existing images are insufficient: Analytics model-only and Relationship ontology-only bindings, published state, Studio **Build > Tools** and Preview traces for analytics/relationship/mixed. Show the exact payer/filter handoff, not credentials |
+| **P6 - complete source scope and Studio routes** | [Module 5](../lab-guide/05-configure-the-two-data-agents.md) and [Module 6, Section 4](../lab-guide/06-connect-copilot-studio.md#4-test-three-routes) | Supplement the existing captures with the saved 12-table Analytics scope and published test state. Capture Preview traces for analytics, relationship and a mixed question, showing Analytics first and the exact payer/filter handoff |
 | **P7 - reviewed briefing and deck** | [Module 6, Section 5](../lab-guide/06-connect-copilot-studio.md#5-produce-and-review-the-briefing) and [Module 7, Section 3](../lab-guide/07-cowork-and-outcomes.md#3-review-the-deck) | Show the Healthcare Intelligence Agent's reviewed Revenue Cycle in-chat briefing and tool evidence; show the actual Cowork PowerPoint's **six-slide** thumbnail view and one readable evidence slide. Reconcile payer/period/figures before capture |
 
 Crop to the relevant controls. **Redact tenant/account details, workspace IDs,
@@ -105,7 +111,7 @@ the evidence of a particular run.
 
 Use the [walkthrough review checklist](reference/VALIDATION.md) when preparing
 an update. Add images only after captures are available; keep existing
-screenshots in Rafael's sections unchanged.
+screenshots in the original walkthroughs unchanged.
 
 ## Sources and adaptations
 
@@ -129,12 +135,14 @@ launcher steps are not copied as runnable instructions: this checkout does not
 implement those launcher options. No runtime feature port or ontology migration
 is implied.
 
-Rafael's curated experience content comes from
-[this repository at `fa5e413`](https://github.com/mnarayanan_microsoft/Fabric-Healthcare-Copilot-Studio-Demo/tree/fa5e413349e7aa17cf1d770de69a975b67f91633):
+The curated experience content comes from
+[this repository at `fa5e413`](https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/tree/fa5e413349e7aa17cf1d770de69a975b67f91633):
 `cowork`, `solutions/FabricMCSDemos`, and their screenshots are preserved.
 The data-agent and Prep for AI configuration linked by those pages is retained.
 The Fabric agent-setup screenshots already match the upstream source and are
 used in the manual data-agent creation walkthrough, after ontology inspection.
+The additional setup captures supplied for this lab are cropped to relevant
+controls; their figures illustrate a particular run rather than expected results.
 
 The optional
 [Semantic Model AI Readiness Assessment](https://github.com/justinbarry_microsoft/fabric-semantic-model-ai-readiness/tree/3e6342a28642e5e92aa325274108fa78a8f9016a)

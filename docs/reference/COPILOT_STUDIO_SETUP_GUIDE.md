@@ -14,12 +14,9 @@ is needed for this path.
 **Follow the Revenue Cycle story in this Healthcare agent.** Use the
 [scenario runbook](../scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md) for sample
 questions, supported connected examples and a reviewed in-chat briefing.
-Revenue Cycle is not another required Studio agent.
-
-The original [packaged Studio examples](../../solutions/FabricMCSDemos/README.md)
-retain Rafael's prompts, report skills, screenshots and import walkthrough.
-They are separate references, not required imports or evidence that the
-Healthcare Intelligence Agent has HTML/Outlook tools.
+For additional report-generation exercises, explore the
+[packaged Studio examples](../../solutions/FabricMCSDemos/README.md), which
+include their own prompts, screenshots, tools and import walkthrough.
 
 ## Prerequisites and funding
 

@@ -193,13 +193,13 @@
             <article class="stage" id="scorecard" aria-labelledby="scorecard-title">
               <p class="stage-kicker">MODULE 6 / MAKE THE EVIDENCE REVIEWABLE <span class="badge">REQUIRED / STUDIO</span></p>
               <h3 id="scorecard-title" tabindex="-1">One Healthcare agent.<br>A Revenue Cycle story.</h3>
-              <p class="stage-lead">Revenue Cycle is Rafael's use-case story with sample questions and prompts. Continue in the same Healthcare Intelligence Agent; do not create or import a second Studio agent.</p>
+              <p class="stage-lead">Use Healthcare Intelligence Agent to summarize denial patterns, investigate connected records and prepare a payer-meeting briefing from the results you reviewed.</p>
               <div class="output-label"><span aria-hidden="true">&#9776;</span><div><small>SCENARIO OUTCOME</small><strong>Reviewed in-chat payer-meeting briefing</strong></div></div>
               <div class="prompt"><div class="prompt-heading"><span>AFTER VERIFYING THE PAYER &amp; PERIOD</span><button type="button" class="copy-button" data-copy="scorecard-prompt" hidden>Copy prompt</button></div><pre id="scorecard-prompt">Prepare a concise payer-meeting briefing from the results we just verified. Include the question, source, time period, population, governed measure, numerator/denominator where available, and at most 10 connected examples. Separate findings, hypotheses and missing evidence. Examples are not the aggregate denominator. Finish with questions for human review.</pre></div>
               <div class="evidence"><span>COMPLETION EVIDENCE</span><p>The Healthcare agent's briefing reconciles with the actual Analytics and Relationship tool evidence, including payer, period, filters and record bounds.</p></div>
-              <details open><summary>A scenario, not another agent</summary><p>The only required Studio agent is Healthcare Intelligence Agent. Rafael's packaged examples, screenshots and report skills remain references, not required imports.</p></details>
-              <details><summary>No assumed file-generation capability</summary><p>A packaged example's HTML or email tools do not establish that the Healthcare agent has them. No HTML file is required here. Cowork's PowerPoint connection is separately authorized and tested.</p></details>
-              <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/06-connect-copilot-studio.md#6-follow-rafaels-revenue-cycle-story">Follow the Revenue Cycle prompts <span aria-hidden="true">&#8599;</span></a>
+              <details open><summary>Build on the verified conversation</summary><p>Keep the payer, period and filters from the Analytics results. Label connected records as examples and finish with the questions your team should discuss at the meeting.</p></details>
+              <details><summary>Prepare for the deck</summary><p>Record the verified payer and period before starting the separate Cowork conversation. Its Fabric IQ and PowerPoint tools supply the meeting deck.</p></details>
+              <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/06-connect-copilot-studio.md#6-continue-the-revenue-cycle-workflow">Follow the Revenue Cycle prompts <span aria-hidden="true">&#8599;</span></a>
             </article>
 
             <article class="stage" id="cowork" aria-labelledby="cowork-title">
@@ -233,7 +233,7 @@ Build a six-slide PowerPoint for that payer meeting, with supported trends, fina
                 <li>If any required stage failed, report partial completion and the exact blocker.</li>
               </ul></details>
               <details><summary>Close the resource loop</summary><p>Stop owned jobs, review the Healthcare agent and sharing, remove approved demo-only plugins/connections/artifacts, and account for retained storage and funding. Include packaged examples only if separately imported. Deleting a workspace does not cancel separate subscriptions or service bills. Never remove shared resources without owner approval.</p></details>
-              <details><summary>What stays optional?</summary><p>Rafael's packaged Studio examples, HTML scorecards, email sending, Microsoft 365/Teams publication, Power BI authoring and RTI are separate references/exercises. None is a prerequisite for the Healthcare agent's Revenue Cycle scenario.</p></details>
+              <details><summary>Explore more after the lab</summary><p>The reference library includes packaged Studio examples, HTML scorecards, email sending, Microsoft 365/Teams publication, Power BI authoring and streaming exercises.</p></details>
               <div class="guide-links">
                 <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md">Present the story <span aria-hidden="true">&#8599;</span></a>
                 <a class="guide-link" href="https://github.com/maithreyinarayanan/Fabric-Healthcare-Copilot-Studio-Demo/blob/main/lab-guide/08-reconcile-and-cleanup.md">Cleanup &amp; retention <span aria-hidden="true">&#8599;</span></a>

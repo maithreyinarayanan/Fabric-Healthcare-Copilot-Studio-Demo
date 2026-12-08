@@ -49,7 +49,7 @@ and the expandable source tours are optional learning material. Check each group
 - [ ] Complete the [cleanup or retention checklist](../../lab-guide/08-reconcile-and-cleanup.md).
 
 For optional packaged Studio examples, email, channels, Power BI or RTI,
-record a separate result. Rafael's originals remain in
+record a separate result. Additional walkthroughs are available in
 [Studio examples](../../solutions/FabricMCSDemos/README.md) and
 [Cowork](../../cowork/README.md).
 

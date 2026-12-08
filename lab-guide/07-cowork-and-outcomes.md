@@ -8,13 +8,13 @@
 
 ## 1. Set up Revenue Cycle Leader
 
-Follow Rafael's original walkthrough; its instructions, screenshots and
-packages are maintained in his section.
+Use the Cowork setup walkthrough to upload the Revenue Cycle Leader plugin
+and connect the tools that will create your payer-meeting deck.
 
 **Stay with Revenue Cycle.** The shared setup page illustrates other roles,
 including Quality and Pharmacy. Use it for the upload controls only, select
 **Revenue Cycle Leader**, then return here for the Revenue Cycle prompts.
-You do not need to run those other scenarios or import a packaged Studio agent.
+The three-prompt workflow below continues the payer investigation from Module 6.
 
 1. [Download Revenue Cycle Leader](../cowork/packages/Revenue_Cycle_Leader_Cowork.zip).
 2. Follow [Get started: upload and enable the plugin](../cowork/README.md#get-started).

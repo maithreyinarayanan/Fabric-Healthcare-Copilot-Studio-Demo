@@ -19,6 +19,10 @@
   You will connect these in Module 7.
 - **Runtime:** choose a Fabric runtime with Python **3.10-3.12**, matching the
   launcher package, and allow its GitHub/PyPI downloads.
+- **Ontology version:** this lab's launcher uses the old ontology experience,
+  which retires **January 31, 2027**. Before deployment, review the
+  [version guidance](04-ontology-and-relationships.md#3-handle-version-or-binding-gaps-safely)
+  with your workspace owner.
 
 **Microsoft Learn prerequisites:**
 

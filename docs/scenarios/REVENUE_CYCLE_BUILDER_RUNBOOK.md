@@ -1,7 +1,7 @@
 # Revenue Cycle: governed evidence to a payer meeting
 
 **Required builder journey: Fabric + Copilot Studio + Cowork.** Use synthetic
-data in an approved tenant. Complete Modules 0-8 and rehearse with actual
+data in an approved tenant. Complete the required modules and rehearse with actual
 results. Quality and Pharmacy remain reference personas. Email and channel
 publication are optional.
 
@@ -12,8 +12,7 @@ or [static architecture](../../README.md#architecture). Explain:
 
 > The model supplies governed measures, the ontology supplies supported
 > connected examples, and Healthcare Intelligence Agent coordinates the two
-> data agents in Studio. Revenue Cycle is the scenario we follow with questions
-> and prompts, not another Studio agent. Cowork independently queries the
+> data agents in Studio to investigate claims and denials. Cowork independently queries the
 > analytical foundation and builds a payer-meeting deck. People review the evidence.
 
 Confirm approved funding, identity and tool access for all three services.
@@ -62,14 +61,10 @@ Separate findings, hypotheses and missing evidence. Examples are not the
 aggregate denominator. Finish with questions for human review.
 ```
 
-Reconcile the in-chat briefing with actual source/tool evidence. Do not assume
-the Healthcare agent can generate HTML or send email: those are separate
-capabilities, not prerequisites for this scenario.
-
-Rafael's [original packaged examples](../../solutions/FabricMCSDemos/README.md)
-retain additional prompts, screenshots and scorecard-generation examples.
-They are references, **not a second required Studio agent or solution import**.
-Sample files and historical screenshots are not evidence of this run.
+Reconcile the in-chat briefing with actual source/tool evidence. Keep the payer,
+period, measures and connected examples consistent across the investigation.
+For later report-generation exercises, explore the
+[packaged examples](../../solutions/FabricMCSDemos/README.md).
 
 ## 5. Produce the required Cowork payer-meeting deck
 
