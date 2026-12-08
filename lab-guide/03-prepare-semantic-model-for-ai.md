@@ -1,20 +1,36 @@
-# Module 3: Inspect the semantic model and prepare it for AI
+# Module 3: Prepare the semantic model for AI
 
-**Goal:** reuse the deployed **HealthcareDemoHLS** model, understand its
-analytical scope, and configure its **AI data schema and AI instructions**
-before creating the Analytics specialist.
+- **Outcome:** a trusted model baseline and saved **AI schema and instructions**.
+- **Who:** Fabric/model owner, with the Copilot builder reviewing scope.
+- **Before:** complete the foundation checks in [Module 1](01-deploy-fabric.md); Module 2 is optional. Reuse **HealthcareDemoHLS**, not a new model.
+
+**Required here:** confirm the model source, save the AI schema and
+instructions, and choose comparison questions. The expandable model tour is
+for readers who want more detail; you do not need to rebuild the model or
+author a report.
 
 > [!IMPORTANT]
 > **You do not build a semantic model or dashboard from scratch in this path.**
 > Launcher **Cell 8** creates the Direct Lake model from the repository's TMDL,
-> patches its source binding, and attempts refresh. **Cell 8b** imports/rebinds
-> the prebuilt report. Inspect the actual results; a final notebook message
+> patches its source binding, and requires refresh success. Optional **Cell 8b**
+> imports/rebinds the prebuilt report only with `DEPLOY_REPORT=True`. Inspect the actual results; a final notebook message
 > alone does not establish success.
 
 ## 1. Inspect the deployed model
 
-Open **HealthcareDemoHLS** in the Fabric / Power BI service with its owner.
-Review its source, relationships, and business definitions without rebuilding it.
+Open **HealthcareDemoHLS** in the Fabric / Power BI service with its owner:
+
+- Confirm it uses your `lh_gold_curated` source and refreshed successfully.
+- Confirm a governed measure returns a result you can compare with source data.
+- Continue to **Section 2** to save Prep for AI.
+
+**You should see:** a working model over your Gold data. **If not:** resolve
+the source or refresh failure with the owner before preparing it for AI.
+
+<details>
+<summary>Optional: understand the model, measures and relationships</summary>
+
+Use this tour if you want to learn how the model interprets the healthcare data.
 
 | Inspect | What to establish |
 |---|---|
@@ -31,12 +47,18 @@ contains the source TMDL, descriptions, measures, relationships, and synonym
 schema. Compare it to the deployed model; repository metadata is not proof of
 current live configuration.
 
+**You should see:** the intended Gold source, usable measure results and
+understood grain/date relationships. **If not:** inspect the source/refresh
+with the owner before editing AI preparation; do not recreate the model.
+
 **Important limits for this demo:** there is no direct diagnosis-to-encounter,
 prescription-to-encounter, or claim-to-encounter model relationship. Diagnosis
 dates use an inactive relationship; adherence uses its own measurement window.
 A facility key is not a verified hospital-name mapping. The complete
 setup below includes the intended fields, measures, and relationship limits;
 you do not need a separate reference guide to configure this model.
+
+</details>
 
 ## 2. Configure the AI data schema
 
@@ -200,15 +222,21 @@ REVIEW CONTEXT
 > generation. Fix model interpretation here; configure the agent's response
 > behavior and supported role later in Module 5.
 
-Do not rerun launcher **Cell 8** to apply AI instructions: its existing-model
-path deletes/recreates the model and can discard manual preparation.
+Do not rerun launcher **Cell 8** to apply AI instructions: it refuses an existing
+model rather than deleting/recreating it and discarding manual preparation.
 Use approved model editing, not redeployment of a working foundation.
 
 ## 4. Prepare the acceptance questions
 
-Before creating an agent, agree on what correct answers mean. Use an existing
+Before creating an agent, agree on what correct answers mean. For the Revenue
+Cycle story, record **Total Patients** as a foundation baseline, then
+**Denial Rate** and **Collection Rate** for a known payer/period, including
+their denominators and filters. Use an existing
 trusted measure result or an owner-approved model query as the comparison
 baseline; **building a new report is not required**.
+
+<details>
+<summary>Optional: extend the test plan to other healthcare questions</summary>
 
 | Question type | Example to use after agent creation | Inspect now |
 |---|---|---|
@@ -220,7 +248,9 @@ baseline; **building a new report is not required**.
 | **Unsupported cohort** | What is the diagnosis-specific eligible-index 30-day readmission rate? | Missing cohort/linked-stay evidence should be reported, not invented |
 
 **These are the test plan, not completed agent tests.** Run and inspect them
-after creating the specialist in Module 5, then retain useful cases for Studio.
+after creating the data agent in Module 5, then retain useful cases for Studio.
+
+</details>
 
 ## Optional deep dives, not prerequisites
 
@@ -246,14 +276,18 @@ and [Prep data for AI guidance](https://learn.microsoft.com/power-bi/create-repo
 as the product references. No new measure or relationship is silently added by
 an assessment or by editing a prompt.
 
-## Checkpoint
+## You should see
 
-The existing model is usable; the owner has reviewed its measures,
-relationships, dates and limits; **AI schema and AI instructions are saved**;
+The existing model is usable; **AI schema and AI instructions are saved**;
 and you have a comparison baseline and test questions. A report, a readiness
 score, or a checkbox alone does not establish this.
 
-**Next inspect the ontology.** Create the two specialists only after both
+**If not:** reopen **Prep data for AI** and check saved selections/instructions
+with the owner. For missing controls or access, use
+[model troubleshooting](../docs/reference/TROUBLESHOOTING.md), not extra source
+permissions or a new model as a workaround.
+
+**Next inspect the ontology.** Create the two data agents only after both
 source-readiness checkpoints pass.
 
-[Previous: data foundation](02-explore-the-data-foundation.md) | [Next: ontology inspection](04-ontology-and-relationships.md)
+[Back: deploy and verify](01-deploy-fabric.md) | **[Continue: Module 4 - ontology](04-ontology-and-relationships.md)**

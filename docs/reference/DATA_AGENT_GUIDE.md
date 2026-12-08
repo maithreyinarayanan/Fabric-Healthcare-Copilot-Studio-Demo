@@ -1,6 +1,6 @@
 # Fabric Data Agent Setup Guide
 
-Reuse the two existing specialist agents in Fabric, or create them manually
+Reuse the two existing data agents in Fabric, or create them manually
 after a new foundation deployment if they do not exist. Then continue to
 [Copilot Studio setup](COPILOT_STUDIO_SETUP_GUIDE.md). This guide contains both
 agents' full instructions in one place, including the approved Cowork Analytics
@@ -20,7 +20,7 @@ scope expansion.
   existing backend or create duplicate agents.
 - Complete [model inspection and Prep for AI](../../lab-guide/03-prepare-semantic-model-for-ai.md)
   and [ontology inspection](../../lab-guide/04-ontology-and-relationships.md) **before
-  creating the specialists**. Agent-level instructions do not replace saved
+  creating the data agents**. Agent-level instructions do not replace saved
   model AI schema/instructions.
 - Work with synthetic data only. Do not run the inherited launcher, connect
   the working workspace to Git, or migrate the ontology.
@@ -43,7 +43,7 @@ apply and test, not an API export or proof of live configuration.
    allowlist. Add the four approved tables and fields below; compare both the
    agent selections and the model's Prep for AI schema.
 
-**If this specialist does not exist in your new workspace:** select **+ New
+**If this data agent does not exist in your new workspace:** select **+ New
 Item**, search for **Fabric data agent**, select it and name it
 **HealthcareAnalyticsAgent**. In the **OneLake catalog**, select the existing
 **HealthcareDemoHLS** semantic model and **Add**. For an existing empty agent,
@@ -164,7 +164,7 @@ RESPONSE RULES
 
 **Expected result:** the instructions describe governed semantic-model
 analytics, including supported bounded rows, and defer ontology path traversal
-to the other specialist. Update model Prep for AI as well: agent instructions
+to the other data agent. Update model Prep for AI as well: agent instructions
 alone do not tune model query generation.
 
 ### Keep model guidance separate
@@ -194,7 +194,7 @@ no proposed longer Prep for AI block is assumed saved.
 4. Keep relationship answers grounded in this ontology. Do not replace paths
    with independently constructed joins.
 
-**If this specialist does not exist in your new workspace:** use **+ New Item >
+**If this data agent does not exist in your new workspace:** use **+ New Item >
 Fabric data agent** and name it **HealthcareRelationshipAgent**. In the
 **OneLake catalog** (or **Explorer > + Data source**), select the existing
 **Healthcare_Demo_Ontology_HLS** ontology and **Add**. If the ontology isn't
@@ -270,7 +270,9 @@ RESPONSE RULES
 records, and aggregate/ranking questions deferred to Analytics. The keyword
 phrases are supplied intent cues, not a deterministic routing implementation.
 
-## Step 5 - Test each specialist, then confirm publication
+<a id="step-5---test-each-specialist-then-confirm-publication"></a>
+
+## Step 5 - Test each data agent, then confirm publication
 
 Use the Fabric agent chat only when testing is authorized:
 

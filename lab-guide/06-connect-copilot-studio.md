@@ -1,10 +1,17 @@
 # Module 6: Connect Copilot Studio
 
-**Goal:** one Studio agent routes questions to the two published Fabric specialists.
-Complete [Module 5](05-configure-the-two-data-agents.md) and verify approved
-environment funding **before** building or testing.
+- **Outcome:** tested Healthcare agent routing and a reviewed Revenue Cycle briefing.
+- **Who:** Copilot builder, with the Fabric builder reviewing tool evidence.
+- **Before:** complete [Module 5](05-configure-the-two-data-agents.md) and confirm funding for the actual environment.
 
-## 1. Open or create the orchestrator
+Configure **one Studio agent: Healthcare Intelligence Agent**, connected to
+the Analytics and Relationship Fabric data agents. **Revenue Cycle is Rafael's
+use-case story**. It is not a second agent to create or import.
+
+**In this module:** connect tools, save the instructions, test routing, then
+prepare the payer-meeting briefing.
+
+## 1. Open or create the Healthcare agent
 
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com), select the approved
    environment, then **Agents**.
@@ -16,7 +23,9 @@ environment funding **before** building or testing.
 Do not recreate a working agent to match menu labels. The default **New agent**
 button can create a different experience.
 
-## 2. Add both Fabric specialists as tools
+<a id="2-add-both-fabric-specialists-as-tools"></a>
+
+## 2. Add both Fabric data agents as tools
 
 1. Under **Build > Tools**, select **+**, search **Fabric IQ**, and choose
    **Fabric IQ Data MCP**.
@@ -37,7 +46,7 @@ If the intended tools already exist, inspect them instead of duplicating them.
 
 Open **Healthcare Intelligence Agent > Build > Instructions**.
 Compare the current text, paste the **entire block below**, and select **Save**
-before testing. This is the Studio prompt, not either Fabric specialist's
+before testing. This is the Studio prompt, not either Fabric data agent's
 instructions or the model's Prep for AI text.
 
 ```text
@@ -119,46 +128,61 @@ examples. Decline treatment advice and unsupported clinical actions.
 [sample question set](../docs/scenarios/TWO_SPECIALIST_QUESTIONS.md) for more
 questions and boundaries.
 
-## 5. Complete the curated Studio leadership experience
+## 5. Produce and review the briefing
 
-Before moving to Microsoft 365 publishing, complete these specific sections
-of Rafael's original **Revenue Cycle, Quality, and Pharmacy** walkthrough:
+In the same tested Preview conversation, ask:
 
-1. [Choose one package](../solutions/FabricMCSDemos/README.md#choose-one-package):
-   unmanaged for sandbox exploration or managed for an installed trial/test.
-   Import only one version per environment.
-2. [Check the package prerequisites](../solutions/FabricMCSDemos/README.md#before-you-start):
-   these include Outlook, uploaded skills, bundled Python execution, file
-   downloads, and environment policies in addition to the Fabric setup.
-3. [Import and connect](../solutions/FabricMCSDemos/README.md#import-and-connect):
-   map the target Fabric/Outlook connection references, bind each agent to
-   your published Analytics specialist, and inspect authentication and sharing.
-4. [Try it in Preview](../solutions/FabricMCSDemos/README.md#try-it-in-preview):
-   check analytics, briefing, report files, and a reviewed test email.
+```text
+Prepare a concise payer-meeting briefing from the results we just verified.
+Include the question, source, time period, population, governed measure,
+numerator/denominator where available, and at most 10 connected examples.
+Separate findings, hypotheses and missing evidence. Examples are not the
+aggregate denominator. Do not infer clinical causes or recommend treatment.
+Finish with questions for human review, not automated actions.
+```
 
-**Importing can publish these packaged agents automatically.** Use the approved
-sandbox and inspect connections/sharing before inviting users. Keep
-**Invoker/User** authentication and explicit email review/confirmation.
-The original instructions, screenshots, packages, and reports are unchanged;
-the links above open the exact task rather than a generic reference page.
+Use the [Revenue Cycle presentation runbook](../docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
+to rehearse. The reviewer must reconcile the briefing with actual source
+results and tool traces: units, date basis, filters, denominators, record bounds
+and relationship paths must match. A generated answer alone is not acceptance.
+If a tool failed or a measure/path is unsupported, the brief must state that
+gap rather than fill it with a plausible narrative.
 
-These are **core curated Studio experiences**, not a requirement to redesign
-the semantic model or build Power BI pages. Their agents use **Analytics only**;
-do not add them as extra tools to the two-specialist orchestrator. Follow their
-own configuration/test steps and keep each agent's identity and output clear.
+**You should see:** a reviewed in-chat payer-meeting briefing in the same
+Healthcare Intelligence Agent, with source evidence and limitations.
+**If not:** inspect the failing data-agent call or unsupported scope; do not
+add a different Studio agent to make the answer look complete.
 
-## Checkpoint and troubleshooting
+## 6. Follow Rafael's Revenue Cycle story
 
-The saved orchestrator has exactly the intended two Fabric tools, correct
+Use the [Revenue Cycle scenario runbook](../docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
+to ask the payer question, inspect connected examples and prepare the briefing
+through **Healthcare Intelligence Agent**. Use actual payers/periods from
+verified results, not sample-report numbers.
+
+- **Presentation prompts:** use the scenario runbook linked above.
+- **More examples:** Rafael's [original packaged Studio examples](../solutions/FabricMCSDemos/README.md)
+  retain his detailed walkthroughs, prompts and screenshots. Explore separately;
+  no package import or HTML output is required here.
+- **Next experience:** Cowork creates the PowerPoint through its own tools in Module 7.
+
+## You should see
+
+The saved Healthcare Intelligence Agent has exactly the intended two Fabric tools, correct
 descriptions and owner-approved authentication, and all three routes have been
-checked. The curated Studio leadership walkthrough has also been completed.
-**Only then move to channel publication**; Preview is the integration gate,
-not evidence that the Microsoft 365 channel is already available.
+checked. A human has reconciled the in-chat briefing with source/tool evidence.
+The Revenue Cycle scenario is exercised in that same Healthcare agent.
+This Studio check does not prove the required Cowork connection or
+deck generation; continue to Module 7. Email and Microsoft 365 publication
+remain separate optional checks.
+
+**If not:** inspect the first failing layer below. Do not substitute an example
+report or skip a failed data-agent route.
 
 | Symptom | First check |
 |---|---|
 | Preview requests credits | [Environment funding association](../docs/reference/ENVIRONMENT_READINESS.md#funding-readiness-and-reported-paygo-resolution), enabled funding, propagation |
-| Specialist missing | Published Fabric version, same tenant/account, and agent/source access |
+| Data agent missing | Published Fabric version, same tenant/account, and agent/source access |
 | Wrong routing | Tool descriptions and full instructions; save, then start a new chat |
 | Access error / 404 | Correct item and authorized identity with the owner; do not bypass access |
 
@@ -167,4 +191,6 @@ not evidence that the Microsoft 365 channel is already available.
 collect the product documentation. The required orchestrator prompt and route
 tests are already on this page.
 
-[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Studio leadership guide](../solutions/FabricMCSDemos/README.md) | [Then: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)
+[Back: published data agents](05-configure-the-two-data-agents.md) | **[Continue: Module 7 - Cowork and deck](07-cowork-and-outcomes.md)**
+
+[Optional later: publish to Microsoft 365](../docs/optional/PUBLISH_TO_MICROSOFT_365.md)

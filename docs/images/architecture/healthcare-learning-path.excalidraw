@@ -4,17 +4,17 @@
   "source": "https://aka.ms/excalidraw",
   "elements": [
     {
-      "id": "diagram-title",
+      "id": "revenue-cycle-1",
       "type": "text",
-      "x": 40,
-      "y": 28,
-      "width": 1250,
-      "height": 85.0,
+      "x": 60,
+      "y": 25,
+      "width": 718.1999999999999,
+      "height": 90.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -28,28 +28,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Healthcare data to leadership evidence",
-      "originalText": "Healthcare data to leadership evidence",
-      "fontSize": 34,
+      "text": "From claims to a payer conversation",
+      "originalText": "From claims to a payer conversation",
+      "fontSize": 36,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "foundation-heading",
+      "id": "revenue-cycle-2",
       "type": "text",
-      "x": 40,
-      "y": 100,
-      "width": 280,
-      "height": 50.0,
+      "x": 60,
+      "y": 78,
+      "width": 915.42,
+      "height": 55.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -63,28 +63,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "DATA FOUNDATION",
-      "originalText": "DATA FOUNDATION",
-      "fontSize": 20,
+      "text": "Gray: data | Blue: analytics | Purple: relationships | Green: experiences",
+      "originalText": "Gray: data | Blue: analytics | Purple: relationships | Green: experiences",
+      "fontSize": 22,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "sources-heading",
-      "type": "text",
-      "x": 360,
-      "y": 100,
-      "width": 290,
-      "height": 50.0,
+      "id": "revenue-cycle-3",
+      "type": "rectangle",
+      "x": 160,
+      "y": 140,
+      "width": 680,
+      "height": 90,
       "angle": 0,
-      "strokeColor": "#000000",
-      "backgroundColor": "transparent",
+      "strokeColor": "#919191",
+      "backgroundColor": "#f3f2f1",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -98,28 +98,22 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "PREPARED SOURCES",
-      "originalText": "PREPARED SOURCES",
-      "fontSize": 20,
-      "fontFamily": 2,
-      "textAlign": "left",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "roundness": {
+        "type": 3
+      }
     },
     {
-      "id": "agents-heading",
+      "id": "revenue-cycle-4",
       "type": "text",
-      "x": 690,
-      "y": 100,
-      "width": 300,
-      "height": 50.0,
+      "x": 185,
+      "y": 153,
+      "width": 606.4799999999999,
+      "height": 70.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -133,28 +127,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "FABRIC SPECIALISTS",
-      "originalText": "FABRIC SPECIALISTS",
-      "fontSize": 20,
+      "text": "Synthetic CSV > Bronze > Silver > Gold",
+      "originalText": "Synthetic CSV > Bronze > Silver > Gold",
+      "fontSize": 28,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "experiences-heading",
+      "id": "revenue-cycle-5",
       "type": "text",
-      "x": 1040,
-      "y": 100,
-      "width": 290,
-      "height": 50.0,
+      "x": 185,
+      "y": 192,
+      "width": 574.56,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -168,28 +162,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "COPILOT EXPERIENCES",
-      "originalText": "COPILOT EXPERIENCES",
-      "fontSize": 20,
+      "text": "Generator, then pipeline-managed notebooks",
+      "originalText": "Generator, then pipeline-managed notebooks",
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "synthetic",
-      "type": "rectangle",
-      "x": 40,
-      "y": 290,
-      "width": 260,
-      "height": 110,
+      "id": "revenue-cycle-6",
+      "type": "arrow",
+      "x": 500,
+      "y": 230,
+      "width": 230,
+      "height": 50,
       "angle": 0,
-      "strokeColor": "#0078D4",
-      "backgroundColor": "#CFE4FA",
+      "strokeColor": "#0078d4",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -199,35 +193,47 @@
       "version": 1,
       "versionNonce": 6,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "synthetic-text"
-        },
-        {
-          "type": "arrow",
-          "id": "generate-transform"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          -230,
+          25
+        ],
+        [
+          -230,
+          50
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
     },
     {
-      "id": "synthetic-text",
-      "type": "text",
-      "x": 52,
-      "y": 295.0,
-      "width": 236,
-      "height": 100.0,
+      "id": "revenue-cycle-7",
+      "type": "arrow",
+      "x": 500,
+      "y": 255,
+      "width": 230,
+      "height": 25,
       "angle": 0,
-      "strokeColor": "#000000",
+      "strokeColor": "#5c2d91",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -241,28 +247,39 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Synthetic healthcare\nClinical, claims, pharmacy",
-      "originalText": "Synthetic healthcare\nClinical, claims, pharmacy",
-      "fontSize": 20,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "synthetic",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          230,
+          0
+        ],
+        [
+          230,
+          25
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
     },
     {
-      "id": "gold",
+      "id": "revenue-cycle-8",
       "type": "rectangle",
-      "x": 40,
-      "y": 480,
-      "width": 260,
-      "height": 110,
+      "x": 60,
+      "y": 280,
+      "width": 420,
+      "height": 105,
       "angle": 0,
-      "strokeColor": "#0078D4",
-      "backgroundColor": "#CFE4FA",
+      "strokeColor": "#0078d4",
+      "backgroundColor": "#cfe4fa",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -272,24 +289,7 @@
       "version": 1,
       "versionNonce": 8,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "gold-text"
-        },
-        {
-          "type": "arrow",
-          "id": "generate-transform"
-        },
-        {
-          "type": "arrow",
-          "id": "prepare-model"
-        },
-        {
-          "type": "arrow",
-          "id": "bind-ontology"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
@@ -298,17 +298,17 @@
       }
     },
     {
-      "id": "gold-text",
-      "type": "text",
-      "x": 52,
-      "y": 485.0,
-      "width": 236,
-      "height": 100.0,
+      "id": "revenue-cycle-9",
+      "type": "rectangle",
+      "x": 520,
+      "y": 280,
+      "width": 420,
+      "height": 105,
       "angle": 0,
-      "strokeColor": "#000000",
-      "backgroundColor": "transparent",
+      "strokeColor": "#5c2d91",
+      "backgroundColor": "#e8daef",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -322,28 +322,22 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Bronze / Silver / Gold\nNotebooks + pipelines",
-      "originalText": "Bronze / Silver / Gold\nNotebooks + pipelines",
-      "fontSize": 20,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "gold",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "roundness": {
+        "type": 3
+      }
     },
     {
-      "id": "model",
-      "type": "rectangle",
-      "x": 360,
-      "y": 290,
-      "width": 270,
-      "height": 110,
+      "id": "revenue-cycle-10",
+      "type": "text",
+      "x": 80,
+      "y": 292,
+      "width": 223.43999999999997,
+      "height": 70.0,
       "angle": 0,
-      "strokeColor": "#107C10",
-      "backgroundColor": "#DFF6DD",
+      "strokeColor": "#000000",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -353,39 +347,32 @@
       "version": 1,
       "versionNonce": 10,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "model-text"
-        },
-        {
-          "type": "arrow",
-          "id": "prepare-model"
-        },
-        {
-          "type": "arrow",
-          "id": "model-analytics"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "text": "Semantic model",
+      "originalText": "Semantic model",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "model-text",
+      "id": "revenue-cycle-11",
       "type": "text",
-      "x": 372,
-      "y": 295.0,
-      "width": 246,
-      "height": 100.0,
+      "x": 80,
+      "y": 337,
+      "width": 383.03999999999996,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -399,28 +386,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Semantic model\nAI schema + instructions",
-      "originalText": "Semantic model\nAI schema + instructions",
-      "fontSize": 20,
+      "text": "Measures + saved Prep for AI",
+      "originalText": "Measures + saved Prep for AI",
+      "fontSize": 24,
       "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "model",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "ontology",
-      "type": "rectangle",
-      "x": 360,
-      "y": 480,
-      "width": 270,
-      "height": 110,
+      "id": "revenue-cycle-12",
+      "type": "text",
+      "x": 540,
+      "y": 292,
+      "width": 223.43999999999997,
+      "height": 70.0,
       "angle": 0,
-      "strokeColor": "#5C2D91",
-      "backgroundColor": "#E8DAEF",
+      "strokeColor": "#000000",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -430,39 +417,32 @@
       "version": 1,
       "versionNonce": 12,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "ontology-text"
-        },
-        {
-          "type": "arrow",
-          "id": "bind-ontology"
-        },
-        {
-          "type": "arrow",
-          "id": "ontology-relationship"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "text": "Bound ontology",
+      "originalText": "Bound ontology",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "ontology-text",
+      "id": "revenue-cycle-13",
       "type": "text",
-      "x": 372,
-      "y": 485.0,
-      "width": 246,
-      "height": 100.0,
+      "x": 540,
+      "y": 337,
+      "width": 355.67999999999995,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -476,28 +456,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Ontology\nVerified entities + paths",
-      "originalText": "Ontology\nVerified entities + paths",
-      "fontSize": 20,
+      "text": "Entities + supported paths",
+      "originalText": "Entities + supported paths",
+      "fontSize": 24,
       "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "ontology",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "analytics",
-      "type": "rectangle",
-      "x": 690,
-      "y": 290,
-      "width": 270,
-      "height": 110,
+      "id": "revenue-cycle-14",
+      "type": "arrow",
+      "x": 270,
+      "y": 385,
+      "width": 0,
+      "height": 45,
       "angle": 0,
-      "strokeColor": "#107C10",
-      "backgroundColor": "#DFF6DD",
+      "strokeColor": "#0078d4",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -507,43 +487,39 @@
       "version": 1,
       "versionNonce": 14,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "analytics-text"
-        },
-        {
-          "type": "arrow",
-          "id": "model-analytics"
-        },
-        {
-          "type": "arrow",
-          "id": "analytics-studio"
-        },
-        {
-          "type": "arrow",
-          "id": "separate-fabric-iq"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
     },
     {
-      "id": "analytics-text",
-      "type": "text",
-      "x": 702,
-      "y": 295.0,
-      "width": 246,
-      "height": 100.0,
+      "id": "revenue-cycle-15",
+      "type": "arrow",
+      "x": 730,
+      "y": 385,
+      "width": 0,
+      "height": 45,
       "angle": 0,
-      "strokeColor": "#000000",
+      "strokeColor": "#5c2d91",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -557,28 +533,35 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Analytics specialist\nGoverned model answers",
-      "originalText": "Analytics specialist\nGoverned model answers",
-      "fontSize": 20,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "analytics",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          45
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
     },
     {
-      "id": "relationship",
+      "id": "revenue-cycle-16",
       "type": "rectangle",
-      "x": 690,
-      "y": 480,
-      "width": 270,
-      "height": 110,
+      "x": 60,
+      "y": 430,
+      "width": 420,
+      "height": 100,
       "angle": 0,
-      "strokeColor": "#5C2D91",
-      "backgroundColor": "#E8DAEF",
+      "strokeColor": "#0078d4",
+      "backgroundColor": "#cfe4fa",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -588,20 +571,7 @@
       "version": 1,
       "versionNonce": 16,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "relationship-text"
-        },
-        {
-          "type": "arrow",
-          "id": "ontology-relationship"
-        },
-        {
-          "type": "arrow",
-          "id": "relationship-studio"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
@@ -610,17 +580,17 @@
       }
     },
     {
-      "id": "relationship-text",
-      "type": "text",
-      "x": 702,
-      "y": 485.0,
-      "width": 246,
-      "height": 100.0,
+      "id": "revenue-cycle-17",
+      "type": "rectangle",
+      "x": 520,
+      "y": 430,
+      "width": 420,
+      "height": 100,
       "angle": 0,
-      "strokeColor": "#000000",
-      "backgroundColor": "transparent",
+      "strokeColor": "#5c2d91",
+      "backgroundColor": "#e8daef",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -634,28 +604,22 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Relationship specialist\nBounded connected records",
-      "originalText": "Relationship specialist\nBounded connected records",
-      "fontSize": 20,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "relationship",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "roundness": {
+        "type": 3
+      }
     },
     {
-      "id": "cowork",
-      "type": "rectangle",
-      "x": 1040,
-      "y": 150,
-      "width": 280,
-      "height": 150,
+      "id": "revenue-cycle-18",
+      "type": "text",
+      "x": 80,
+      "y": 442,
+      "width": 319.2,
+      "height": 70.0,
       "angle": 0,
-      "strokeColor": "#0c8599",
-      "backgroundColor": "#d9f3f5",
+      "strokeColor": "#000000",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -665,35 +629,32 @@
       "version": 1,
       "versionNonce": 18,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "cowork-text"
-        },
-        {
-          "type": "arrow",
-          "id": "separate-fabric-iq"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "text": "Analytics data agent",
+      "originalText": "Analytics data agent",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "cowork-text",
+      "id": "revenue-cycle-19",
       "type": "text",
-      "x": 1052,
-      "y": 153.75,
-      "width": 256,
-      "height": 142.5,
+      "x": 80,
+      "y": 485,
+      "width": 328.32,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -707,28 +668,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Cowork + Fabric IQ\nLeadership role plugins\nReviewed Office files",
-      "originalText": "Cowork + Fabric IQ\nLeadership role plugins\nReviewed Office files",
-      "fontSize": 19,
+      "text": "Create yours: model only",
+      "originalText": "Create yours: model only",
+      "fontSize": 24,
       "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "cowork",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "studio",
-      "type": "rectangle",
-      "x": 1040,
-      "y": 370,
-      "width": 280,
-      "height": 110,
+      "id": "revenue-cycle-20",
+      "type": "text",
+      "x": 540,
+      "y": 442,
+      "width": 367.08,
+      "height": 70.0,
       "angle": 0,
-      "strokeColor": "#0c8599",
-      "backgroundColor": "#d9f3f5",
+      "strokeColor": "#000000",
+      "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -738,43 +699,32 @@
       "version": 1,
       "versionNonce": 20,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "studio-text"
-        },
-        {
-          "type": "arrow",
-          "id": "analytics-studio"
-        },
-        {
-          "type": "arrow",
-          "id": "relationship-studio"
-        },
-        {
-          "type": "arrow",
-          "id": "publish"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 3
-      }
+      "text": "Relationship data agent",
+      "originalText": "Relationship data agent",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "studio-text",
+      "id": "revenue-cycle-21",
       "type": "text",
-      "x": 1052,
-      "y": 377.5,
-      "width": 256,
-      "height": 95.0,
+      "x": 540,
+      "y": 485,
+      "width": 369.35999999999996,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -788,28 +738,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Copilot Studio\nTwo-specialist orchestrator",
-      "originalText": "Copilot Studio\nTwo-specialist orchestrator",
-      "fontSize": 19,
+      "text": "Create yours: ontology only",
+      "originalText": "Create yours: ontology only",
+      "fontSize": 24,
       "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "studio",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "m365",
+      "id": "revenue-cycle-22",
       "type": "rectangle",
-      "x": 1040,
-      "y": 550,
-      "width": 280,
-      "height": 110,
+      "x": 160,
+      "y": 620,
+      "width": 680,
+      "height": 230,
       "angle": 0,
-      "strokeColor": "#0c8599",
-      "backgroundColor": "#d9f3f5",
+      "strokeColor": "#107c10",
+      "backgroundColor": "#dff6dd",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -819,16 +769,7 @@
       "version": 1,
       "versionNonce": 22,
       "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "m365-text"
-        },
-        {
-          "type": "arrow",
-          "id": "publish"
-        }
-      ],
+      "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
@@ -837,17 +778,17 @@
       }
     },
     {
-      "id": "m365-text",
+      "id": "revenue-cycle-23",
       "type": "text",
-      "x": 1052,
-      "y": 555.0,
-      "width": 256,
-      "height": 100.0,
+      "x": 185,
+      "y": 637,
+      "width": 506.15999999999997,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -861,28 +802,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Microsoft 365 / Teams\nPublished Studio agent",
-      "originalText": "Microsoft 365 / Teams\nPublished Studio agent",
-      "fontSize": 20,
+      "text": "COPILOT STUDIO / one Healthcare agent",
+      "originalText": "COPILOT STUDIO / one Healthcare agent",
+      "fontSize": 24,
       "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "m365",
-      "lineHeight": 1.25,
-      "autoResize": false
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "generate-transform",
-      "type": "arrow",
-      "x": 170,
-      "y": 400,
-      "width": 0,
-      "height": 80,
+      "id": "revenue-cycle-24",
+      "type": "text",
+      "x": 185,
+      "y": 682,
+      "width": 495.9,
+      "height": 75.0,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -896,45 +837,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          80
-        ]
-      ],
-      "startBinding": {
-        "elementId": "synthetic",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "gold",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+      "text": "Healthcare Intelligence Agent",
+      "originalText": "Healthcare Intelligence Agent",
+      "fontSize": 30,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "prepare-model",
-      "type": "arrow",
-      "x": 300,
-      "y": 535,
-      "width": 60,
-      "height": 190,
+      "id": "revenue-cycle-25",
+      "type": "text",
+      "x": 185,
+      "y": 734,
+      "width": 670.3199999999999,
+      "height": 60.0,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -948,53 +872,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          30,
-          0
-        ],
-        [
-          30,
-          -190
-        ],
-        [
-          60,
-          -190
-        ]
-      ],
-      "startBinding": {
-        "elementId": "gold",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "model",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+      "text": "Revenue Cycle is the scenario, not another agent.",
+      "originalText": "Revenue Cycle is the scenario, not another agent.",
+      "fontSize": 24,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "bind-ontology",
-      "type": "arrow",
-      "x": 300,
-      "y": 535,
-      "width": 60,
-      "height": 0,
+      "id": "revenue-cycle-26",
+      "type": "text",
+      "x": 185,
+      "y": 786,
+      "width": 656.64,
+      "height": 60.0,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1008,45 +907,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          60,
-          0
-        ]
-      ],
-      "startBinding": {
-        "elementId": "gold",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "ontology",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+      "text": "Questions > evidence > reviewed in-chat briefing",
+      "originalText": "Questions > evidence > reviewed in-chat briefing",
+      "fontSize": 24,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "model-analytics",
+      "id": "revenue-cycle-27",
       "type": "arrow",
-      "x": 630,
-      "y": 345,
-      "width": 60,
-      "height": 0,
+      "x": 270,
+      "y": 530,
+      "width": 0,
+      "height": 90,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#0078d4",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1060,45 +942,35 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
       "points": [
         [
           0,
           0
         ],
         [
-          60,
-          0
+          0,
+          90
         ]
       ],
-      "startBinding": {
-        "elementId": "model",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "analytics",
-        "focus": 0,
-        "gap": 0
-      },
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
       "elbowed": false
     },
     {
-      "id": "ontology-relationship",
+      "id": "revenue-cycle-28",
       "type": "arrow",
-      "x": 630,
-      "y": 535,
-      "width": 60,
-      "height": 0,
+      "x": 730,
+      "y": 530,
+      "width": 0,
+      "height": 90,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#5c2d91",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1112,45 +984,35 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
       "points": [
         [
           0,
           0
         ],
         [
-          60,
-          0
+          0,
+          90
         ]
       ],
-      "startBinding": {
-        "elementId": "ontology",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "relationship",
-        "focus": 0,
-        "gap": 0
-      },
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
       "elbowed": false
     },
     {
-      "id": "analytics-studio",
+      "id": "revenue-cycle-29",
       "type": "arrow",
-      "x": 960,
-      "y": 345,
-      "width": 80,
-      "height": 55,
+      "x": 60,
+      "y": 480,
+      "width": 135,
+      "height": 575,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#107c10",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1164,53 +1026,43 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
       "points": [
         [
           0,
           0
         ],
         [
-          40,
+          -35,
           0
         ],
         [
-          40,
-          55
+          -35,
+          575
         ],
         [
-          80,
-          55
+          100,
+          575
         ]
       ],
-      "startBinding": {
-        "elementId": "analytics",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "studio",
-        "focus": 0,
-        "gap": 0
-      },
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
       "elbowed": false
     },
     {
-      "id": "relationship-studio",
-      "type": "arrow",
-      "x": 960,
-      "y": 535,
-      "width": 80,
-      "height": 85,
+      "id": "revenue-cycle-30",
+      "type": "text",
+      "x": 160,
+      "y": 932,
+      "width": 725.04,
+      "height": 60.0,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1224,53 +1076,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          40,
-          0
-        ],
-        [
-          40,
-          -85
-        ],
-        [
-          80,
-          -85
-        ]
-      ],
-      "startBinding": {
-        "elementId": "relationship",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "studio",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+      "text": "Separate authorized Fabric IQ + PowerPoint connection",
+      "originalText": "Separate authorized Fabric IQ + PowerPoint connection",
+      "fontSize": 24,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "publish",
-      "type": "arrow",
-      "x": 1180,
-      "y": 480,
-      "width": 0,
-      "height": 70,
+      "id": "revenue-cycle-31",
+      "type": "rectangle",
+      "x": 160,
+      "y": 990,
+      "width": 780,
+      "height": 140,
       "angle": 0,
-      "strokeColor": "#64748b",
-      "backgroundColor": "transparent",
+      "strokeColor": "#107c10",
+      "backgroundColor": "#dff6dd",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1285,44 +1112,21 @@
       "link": null,
       "locked": false,
       "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          70
-        ]
-      ],
-      "startBinding": {
-        "elementId": "studio",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "m365",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+        "type": 3
+      }
     },
     {
-      "id": "separate-fabric-iq",
-      "type": "arrow",
-      "x": 825,
-      "y": 290,
-      "width": 215,
-      "height": 65,
+      "id": "revenue-cycle-32",
+      "type": "text",
+      "x": 185,
+      "y": 1007,
+      "width": 462.84,
+      "height": 70.0,
       "angle": 0,
-      "strokeColor": "#64748b",
+      "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1336,49 +1140,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "roundness": {
-        "type": 2
-      },
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          -65
-        ],
-        [
-          215,
-          -65
-        ]
-      ],
-      "startBinding": {
-        "elementId": "analytics",
-        "focus": 0,
-        "gap": 0
-      },
-      "endBinding": {
-        "elementId": "cowork",
-        "focus": 0,
-        "gap": 0
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
+      "text": "COWORK / Revenue Cycle Leader",
+      "originalText": "COWORK / Revenue Cycle Leader",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "separate-connection",
+      "id": "revenue-cycle-33",
       "type": "text",
-      "x": 690,
-      "y": 180,
-      "width": 320,
-      "height": 50.0,
+      "x": 185,
+      "y": 1054,
+      "width": 548.3399999999999,
+      "height": 65.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1392,28 +1175,28 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Separate connection",
-      "originalText": "Separate connection",
-      "fontSize": 20,
+      "text": "Reviewed six-slide payer-meeting deck",
+      "originalText": "Reviewed six-slide payer-meeting deck",
+      "fontSize": 26,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
     },
     {
-      "id": "review-footer",
+      "id": "revenue-cycle-34",
       "type": "text",
-      "x": 40,
-      "y": 716,
-      "width": 1260,
-      "height": 55.0,
+      "x": 60,
+      "y": 1170,
+      "width": 834.4799999999999,
+      "height": 60.0,
       "angle": 0,
       "strokeColor": "#000000",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1.5,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -1427,15 +1210,50 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Synthetic data  |  Governed measures  |  Bounded examples  |  Human review",
-      "originalText": "Synthetic data  |  Governed measures  |  Bounded examples  |  Human review",
-      "fontSize": 22,
+      "text": "No automatic Studio-to-Cowork handoff or permission transfer.",
+      "originalText": "No automatic Studio-to-Cowork handoff or permission transfer.",
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": false
+      "lineHeight": 1.35,
+      "autoResize": true
+    },
+    {
+      "id": "revenue-cycle-35",
+      "type": "text",
+      "x": 60,
+      "y": 1214,
+      "width": 889.1999999999999,
+      "height": 60.0,
+      "angle": 0,
+      "strokeColor": "#000000",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "seed": 35,
+      "version": 1,
+      "versionNonce": 35,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Synthetic data only. Review the briefing and deck, then clean up.",
+      "originalText": "Synthetic data only. Review the briefing and deck, then clean up.",
+      "fontSize": 24,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.35,
+      "autoResize": true
     }
   ],
   "appState": {

@@ -6,12 +6,14 @@ Supporting reference for [deployment](../../lab-guide/01-deploy-fabric.md) and
 ## Reproducible starting data
 
 The default generator uses **seed `42`**, **reference date `2026-11-07`**, and
-**10,000 patients**. A clean deployment with the same code and settings
-reproduces that starting dataset rather than using today's date. Custom
+**10,000 patients**. With the same code, settings and dependency versions, the
+generator is intended to reproduce that starting dataset rather than use today's
+date. Record resolved dependencies; seeds alone do not guarantee identity across
+versions. Custom
 generator settings, filters, and later batches change expected results.
 
 The inherited HealthcareHLSAgent count check is a foundation fixture test,
-not proof that either current specialist is correctly configured.
+not proof that either current data agent is correctly configured.
 
 ## Incremental behavior
 
@@ -31,14 +33,19 @@ another one for learning.
 
 ## Deployment is not onboarding for an existing workspace
 
-The [launcher](../../Healthcare_Launcher.ipynb) and
-[deployment YAML](../../deployment.yaml) have separate source settings.
-Both default to this repository's `main`; change the branch explicitly when
-using an approved unmerged remote revision.
+The [launcher](../../Healthcare_Launcher.ipynb) defaults to this public repository's
+`main` and resolves the chosen published ref once to an immutable commit.
+Every active download uses that revision, including graph/RTI fallbacks.
+Choose an approved published candidate branch when changes are not yet on main.
+The [YAML](../../deployment.yaml) has separate settings and is advanced artifact
+configuration, not a second end-to-end deployment route.
 
-The launcher can recreate items. `DEPLOY_STREAMING=False` is not a harmless
-toggle on an existing backend: the inherited path can delete existing RTI
-items. Keep this notebook for new isolated empty-workspace deployments.
+The launcher is only for new isolated empty-workspace deployments. It refuses
+existing model/report replacement and incompatible ontology recreation; it no
+longer deletes RTI items by name/prefix when streaming is off. Inactive RTI
+definitions may remain, but those workloads are not run. These guards do not
+make rerunning a partial deployment or toggling extensions safe.
+Use [recovery and cleanup](../../lab-guide/08-reconcile-and-cleanup.md), not a non-empty override.
 
 The foundation includes inherited combined-agent/ontology assets.
 `HealthcareAnalyticsAgent`, `HealthcareRelationshipAgent`, and the custom

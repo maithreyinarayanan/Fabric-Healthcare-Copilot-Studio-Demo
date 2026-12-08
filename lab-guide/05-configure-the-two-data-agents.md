@@ -1,13 +1,23 @@
 # Module 5: Manually create, test, and publish two Fabric data agents
 
-**Goal:** publish two working specialists with separate responsibilities.
-Complete the model and ontology checks in Modules 3-4.
+- **Outcome:** two tested, published data agents with separate sources.
+- **Who:** Fabric agent builder and Copilot builder together.
+- **Before:** complete the model and ontology checks in Modules 3-4.
+
+**Build these yourself to learn the two data sources.** The launcher leaves
+this step manual. Leave `HealthcareHLSAgent` and `HealthcareOntologyAgent`
+unchanged; do not rename or repurpose them for this exercise.
+
+| Data agent you create | Source you choose | What you learn |
+|---|---|---|
+| **HealthcareAnalyticsAgent** | **HealthcareDemoHLS** semantic model | Governed measures, model AI preparation and analytical questions |
+| **HealthcareRelationshipAgent** | **Healthcare_Demo_Ontology_HLS** ontology | Connected records, supported paths and relationship questions |
 
 **Entry gate:** [AI schema and model instructions](03-prepare-semantic-model-for-ai.md)
 are saved, and [ontology bindings and a supported path](04-ontology-and-relationships.md)
 are verified. The inherited **HealthcareHLSAgent** and **HealthcareOntologyAgent**
-are not substitutes for these two specialists. For an existing working setup,
-inspect/reuse the named specialists instead of creating duplicates.
+are not substitutes for these two data agents. For an existing working setup,
+inspect/reuse the named data agents instead of creating duplicates.
 
 **Everything to paste is on this page.** Use the Analytics block only in
 HealthcareAnalyticsAgent and the Relationship block only in
@@ -16,8 +26,9 @@ you saved in Module 3.
 
 ## 1. Configure Analytics
 
-1. Open **HealthcareAnalyticsAgent** in the Fabric workspace. If absent in a new
-   foundation, select **+ New item > Fabric data agent** and use that name.
+1. In your Fabric workspace, select **+ New item > Fabric data agent** and
+   name it **HealthcareAnalyticsAgent**. If your lab already has your own
+   correctly configured agent with that name, open it rather than duplicating it.
 2. In **Explorer > + Data source**, select the existing **HealthcareDemoHLS**
    semantic model in OneLake catalog. Reuse an existing correct binding.
 3. Select the **12 tables below**. Keep **`agg_readmission_by_date` unselected**.
@@ -94,8 +105,9 @@ RESPONSE RULES
 
 ## 2. Configure Relationship
 
-1. Open **HealthcareRelationshipAgent**. If absent, create a Fabric data agent
-   with that name.
+1. Select **+ New item > Fabric data agent** again and name the second agent
+   **HealthcareRelationshipAgent**. Reuse your own correctly configured
+   existing agent if you have already completed this lab.
 2. Add the existing **Healthcare_Demo_Ontology_HLS** ontology through OneLake
    catalog, or inspect the existing binding.
 3. Confirm the entity inventory below and the actual
@@ -172,13 +184,13 @@ RESPONSE RULES
 
 These original screenshots show **agent creation and source selection**, not
 ontology creation. Names/UI reflect the source environment; use the actual
-specialist names and the source-specific instruction blocks on this page.
+data-agent names and the source-specific instruction blocks on this page.
 
 1. Find **Data agent** under **New item**.
 
    ![Find the Data agent item in Fabric](../docs/images/agent-new-item.png)
 
-2. Name the specialist; for this ontology-backed example use **HealthcareRelationshipAgent**.
+2. Name the data agent; for this ontology-backed example use **HealthcareRelationshipAgent**.
 
    ![Source example of the create-agent dialog](../docs/images/agent-create-dialog.png)
 
@@ -215,7 +227,9 @@ Inspect tool/run details and compare results with the source. Replace
 placeholders with operator-verified synthetic IDs and actual medication values;
 this guide supplies no fixed payer ranking, patient ID, or numerical answer.
 
-### Publish both specialists
+<a id="publish-both-specialists"></a>
+
+### Publish both data agents
 
 When authorized, select **Publish** in each editor and review its description.
 Use these descriptions to make the sources and boundaries clear; compare them
@@ -233,14 +247,15 @@ Confirm the **published version**, not just the saved draft, answers its test
 set under the intended permissions. If a change is needed, save, republish,
 and retest before moving on.
 
-## Checkpoint
+## You should see
 
-Both named specialists are published and have passed their respective tests in
+Both named data agents are published and have passed their respective tests in
 your environment. No fixed payer ranking, patient ID, or live row count is
 promised by this repository.
 
-If Analytics asks for SQL, inspect its source and model guidance. If Relationship
-fails, inspect bindings/path support with the owner, not improvised joins.
-If publication/access is blocked, resolve it before Studio configuration.
+**If not:** inspect Analytics source/model guidance for unexpected SQL requests,
+or Relationship bindings/path support for failed traversals. Do not improvise
+joins. Resolve publication/access blocks with the owner before Studio setup;
+use [layer-specific troubleshooting](../docs/reference/TROUBLESHOOTING.md).
 
-[Previous: ontology](04-ontology-and-relationships.md) | [Next: Copilot Studio](06-connect-copilot-studio.md)
+[Back: ontology](04-ontology-and-relationships.md) | **[Continue: Module 6 - Healthcare agent and Revenue Cycle story](06-connect-copilot-studio.md)**

@@ -2,12 +2,14 @@
 # deployment.yaml — Fabric Launcher Configuration
 # ============================================================================
 # This file is used by fabric-launcher when loading config from the repo.
-# For most users, the Healthcare_Launcher.ipynb passes parameters directly
-# to download_and_deploy(), so this file is optional / for CI/CD scenarios.
+# Advanced artifact configuration only, NOT an end-to-end deployment route.
+# Import Healthcare_Launcher.ipynb for the supported customer walkthrough.
+# It adds fail-closed preflight, notebook content, data, model and ontology steps
+# that are not implemented by loading this YAML.
 # ============================================================================
 
 github:
-  repo_owner: mnarayanan_microsoft
+  repo_owner: maithreyinarayanan
   repo_name: Fabric-Healthcare-Copilot-Studio-Demo
   branch: main
   workspace_folder: workspace
@@ -22,7 +24,7 @@ deployment:
     - ["Lakehouse"]
     - ["Notebook"]
     - ["DataPipeline"]
-    - ["SemanticModel", "DataAgent"]
+    - ["DataAgent"]                       # Model requires post-ETL binding
 
 data:
   lakehouse_name: lh_gold_curated

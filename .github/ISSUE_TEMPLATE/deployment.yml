@@ -1,0 +1,28 @@
+name: Deployment or guide problem
+description: Report a sanitized, reproducible problem. Do not include credentials or private IDs.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic data only. Do not paste tokens, Authorization headers, account/tenant/workspace IDs, billing details, production records or full notebook exports.
+        For tenant access, licensing and billing, contact your own administrator. See docs/reference/TROUBLESHOOTING.md first.
+  - type: input
+    id: revision
+    attributes:
+      label: Source commit and runtime/package versions
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: First failed cell or operation
+      description: Include destination service host, HTTP status and sanitized service error. Distinguish GitHub downloads from Fabric and Studio.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction, expected result and actual result
+      description: Include enabled flags and relevant sanitized output, not private IDs. Explain which steps already succeeded.
+    validations:
+      required: true

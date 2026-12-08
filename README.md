@@ -1,144 +1,100 @@
-# Healthcare analytics with Fabric, Copilot Studio, and Cowork
+# Healthcare analytics with Fabric and Copilot Studio
 
-A deployable Microsoft Fabric healthcare foundation, extended with Copilot
-Studio agents, Microsoft 365 Copilot, and Cowork leadership experiences.
+**From synthetic claims to a better-prepared payer meeting.**
 
-The accelerator uses synthetic clinical, claims, pharmacy, provider, payer,
-quality, and social determinants of health (SDOH) data to demonstrate how a
-shared healthcare data foundation supports reporting, natural-language
-analytics, operational alerts, and AI-assisted investigation.
+A hands-on, modular guide for Fabric and Copilot builders working together.
+Build a shared data foundation, ask governed questions, and turn verified
+revenue-cycle evidence into a reviewed briefing and payer-meeting deck.
 
-> [!IMPORTANT]
-> **New to this demo?** Follow the [learning path](#follow-the-demo) below.
-> **Already have the Fabric foundation?** [Inspect the existing data](lab-guide/02-explore-the-data-foundation.md)
-> instead. **Do not run the deployment launcher against a working workspace.**
+## What you'll build
 
-## The story you'll follow
+- **A Fabric foundation:** synthetic data, Bronze/Silver/Gold lakehouses,
+  notebooks, pipelines, a semantic model and an ontology.
+- **Two Fabric data agents you create:** Analytics for measures; Relationship for connected records.
+- **One Copilot Studio agent:** connect both data agents to **Healthcare
+  Intelligence Agent**, then follow Rafael's **Revenue Cycle scenario** using
+  sample questions and prompts to prepare a reviewed payer-meeting briefing.
+- **A Cowork experience:** use Revenue Cycle Leader with its own Fabric IQ and
+  PowerPoint connection to produce a reviewed **six-slide payer-meeting deck**.
 
-A quality leader needs to understand **where observed readmissions are
-concentrated**, inspect **related patient records**, and prepare a
-**quality-meeting brief**. The same foundation also supports the Revenue Cycle
-and Pharmacy leadership experiences.
+Both Studio and Cowork are part of the learning path. Revenue Cycle is the
+**use-case story, not an additional Studio agent**. Rafael's packaged examples,
+email delivery, channel publication and streaming are separate references/extensions.
 
-**Prepare the model for AI. Measure in Fabric. Investigate relationships. Bring the evidence into Copilot.
-Prepare a reviewed leadership output.** You will follow that progression from
-synthetic data and a shared semantic model to Studio and Cowork. Related records
-illustrate a metric; they do not establish its denominator or a clinical cause.
+## Who this is for
 
-<details>
-<summary><strong>See an example of the final Quality Agent report</strong></summary>
+- **Fabric builders** preparing data, model definitions and relationship context.
+- **Copilot builders** connecting trusted sources and reviewing generated outputs.
+- **Teams learning together** through one shared Revenue Cycle story, not two
+  disconnected demos.
 
-<img src="docs/images/copilot-studio-solutions/quality-report.png" alt="Curated Quality Agent report showing observed readmissions, reporting scope, evidence limits, and questions for review" width="640">
+## Start here
 
-This existing curated example shows the leadership output, **not** the Fabric
-deployment dashboard or proof that your own setup has completed.
+### [Open the Getting Started guide](GETTING_STARTED.md)
 
-</details>
+Check readiness, understand the handoff, then follow the required modules.
+**Module 2 is an optional data tour**; continue from Module 1 to Module 3 if
+you want to start preparing your AI sources.
+The deployment route imports **one launcher notebook** into Fabric; no local
+Python, repository clone, private-repository access or GitHub token is required.
 
-## What you get
+> **Use synthetic data in your own approved demo environment.**
+> Follow each module's checkpoint to test the setup yourself.
 
-<details>
-<summary><strong>Explore the supplied assets and experiences</strong></summary>
+<a id="architecture"></a>
 
-| Capability | What it provides |
-|---|---|
-| Medallion data foundation | Bronze, Silver, and Gold healthcare lakehouses |
-| Data engineering | Sample-data generation, transformation notebooks, and pipelines |
-| Healthcare semantic model | Prebuilt dimensions, facts, measures, and Direct Lake binding; inspect and manually prepare its AI schema/instructions |
-| Power BI dashboard | Prebuilt executive, revenue-cycle, quality, cost, member, and provider views; report authoring is optional |
-| Fabric foundation agents | Combined HLS analytics and ontology investigation |
-| Two specialist data agents | Governed model analytics and bounded relationship traversal for the Studio demo |
-| Copilot Studio and Microsoft 365 Copilot | A two-tool Healthcare Intelligence Agent, plus curated Revenue Cycle, Quality, and Pharmacy agents |
-| Cowork and Fabric IQ plugin | Curated leadership skills that turn Fabric results into reviewed Office artifacts |
-| Real-Time Intelligence — **optional** | Separate streaming, KQL, alerts, operations-agent, and dashboard extension |
+## How it works
 
-</details>
+![Data flow: Gold feeds the model and ontology; Analytics and Relationship data agents connect to one Healthcare Intelligence Agent in Studio. Revenue Cycle is the scenario. Cowork has its own authorized connection.](docs/images/architecture/healthcare-learning-path.svg)
 
-**Already supplied:** the Fabric model definition, measures, ontology definitions,
-and deployment helpers. **Required manual work:** model Prep for AI, source
-inspection, our two specialists, Studio integration, publishing, and Cowork setup.
-**Not required:** building model measures or dashboards from scratch, verified-answer
-visual authoring, or RTI.
+- **Data to evidence:** the pipeline turns generated CSV files into curated
+  Gold tables. Gold feeds the **model's governed measures** and the
+  **ontology's bound relationship context**.
+- **Evidence to Studio:** the Healthcare Intelligence Agent uses Analytics for
+  the aggregate question and Relationship for supported connected examples.
+  Follow Revenue Cycle prompts in that same Healthcare agent; no second
+  Studio agent or solution import is required.
+- **Evidence to Cowork:** Revenue Cycle Leader independently queries Fabric IQ
+  and uses PowerPoint. There is **no automatic Studio handoff**, shared
+  conversation state or transferred permission grant.
 
-## Quick Start
+**Read the colors:** gray = data foundation; blue = governed analytics;
+purple = relationship context; green = customer-facing experiences.
+The arrows show data and tool access. Studio and Cowork use separate connections.
 
-1. **Check readiness.** Confirm [capacity, access, and licensing](lab-guide/00-prerequisites.md).
-   You need an **approved empty Fabric workspace** to deploy; arrange the
-   Studio and Cowork requirements before their stages.
-2. **Download and import one notebook:** [Healthcare_Launcher.ipynb](Healthcare_Launcher.ipynb).
-   On GitHub, use **Download raw file**, then import the `.ipynb` into that
-   workspace. **Do not import or run every notebook manually.**
-3. **Review, then run.** In **CONFIGURATION — Edit these values**, confirm
-   the repository, published branch, and core-demo flags. Only then select
-   **Run all**. The [full Fabric Quick Start](lab-guide/01-deploy-fabric.md#deploy-fabric-core)
-   shows the import screen, exact settings, execution stages, and failure checks.
-4. **Verify the foundation.** Confirm populated Gold tables, the refreshed model,
-   and ontology deployment results. Ask **HealthcareHLSAgent**:
-   `How many patients are there?` The unchanged full-load baseline contains
-   **10,000 patients**; custom settings and incremental batches change that.
-5. **Prepare before creating agents.** Inspect the semantic model, configure its
-   **AI schema and AI instructions**, then inspect the ontology. Only afterward
-   manually create, test, and publish the two specialists and continue to Studio.
+<a id="follow-the-demo"></a>
 
-## Follow the demo
+## Learning path
 
-### Part 1 — Deploy, inspect, and prepare
+### Fabric foundation
 
-| Stage | Guide | Result |
-|---|---|---|
-| **0** | [Prerequisites and licensing](lab-guide/00-prerequisites.md) | Fabric, Copilot Studio, Microsoft 365 Copilot, and Cowork readiness |
-| **1** | [Fabric Quick Start](lab-guide/01-deploy-fabric.md) | New empty-workspace deployment and foundation checks |
-| **2** | [Data foundation](lab-guide/02-explore-the-data-foundation.md) | Lakehouses, notebook chain, and pipelines |
-| **3** | [Model inspection and Prep for AI](lab-guide/03-prepare-semantic-model-for-ai.md) | Inspect existing measures, schema, relationships and limits; manually save AI schema/instructions |
-| **4** | [Ontology and relationship inspection](lab-guide/04-ontology-and-relationships.md) | Verify automated deployment results, actual bindings, and a supported path before creating specialists |
+- [0. Check readiness](lab-guide/00-prerequisites.md) - access, approved capacity and costs.
+- [1. Deploy once](lab-guide/01-deploy-fabric.md) - import the launcher and verify its results.
+- [2. Optional: explore notebooks and data](lab-guide/02-explore-the-data-foundation.md) - learn how CSV reaches Gold without rerunning ETL.
 
-### Part 2 — Create, integrate, publish, and use
+<a id="ai-preparation-and-specialists"></a>
 
-| Stage | Guide | Result |
-|---|---|---|
-| **5** | [Manually create both Fabric specialists](lab-guide/05-configure-the-two-data-agents.md) | Source selection, complete instructions, varied questions, tests, and **publication of both agents** |
-| **6** | [Integrate and test Copilot Studio](lab-guide/06-connect-copilot-studio.md) | Both tools, authentication, orchestration, and Analytics/Relationship/mixed-route checks |
-| **6b** | [Curated Studio leadership experiences](solutions/FabricMCSDemos/README.md) | Original Revenue Cycle, Quality, and Pharmacy setup, packages, screenshots, and reports **before channel publication** |
-| **7** | [Publish and test in Microsoft 365 Copilot](lab-guide/07-publish-to-microsoft-365-copilot.md) | Approved channel access and intended-user validation, after Studio integration works |
-| **8** | [Cowork, Fabric IQ, and the final outcome](lab-guide/08-cowork-and-outcomes.md) | Follow the [original role/plugin walkthrough](cowork/README.md), review its output, and close the leadership story |
+### AI preparation and data agents
 
-The packaged Studio agents use Analytics only; Cowork uses its own
-authorized Fabric connection, not a Studio publishing channel.
+- [3. Prepare the model for AI](lab-guide/03-prepare-semantic-model-for-ai.md) - save the schema and instructions.
+- [4. Confirm the ontology source](lab-guide/04-ontology-and-relationships.md) - check bindings and a supported path.
+- [5. Create and publish two data agents](lab-guide/05-configure-the-two-data-agents.md) - learn each source, configure instructions and test.
 
-## Finish: what you've achieved
+### Copilot experiences and close
 
-**One prepared healthcare foundation → two published Fabric specialists →
-tested Studio integration → approved Microsoft 365 access → a reviewed
-leadership output in Cowork.**
+- [6. Connect the Healthcare agent and follow the Revenue Cycle story](lab-guide/06-connect-copilot-studio.md).
+- [7. Use Cowork and build the deck](lab-guide/07-cowork-and-outcomes.md).
+- [8. Reconcile and clean up](lab-guide/08-reconcile-and-cleanup.md).
 
-Close with the **question, governed evidence, scope, limitations, and human
-decision** supported by the final brief or artifact. The purpose is to show how
-the same analytical foundation supports different leadership experiences—not
-to rebuild dashboards or claim an automated clinical outcome.
-Use the [final outcome checklist](lab-guide/08-cowork-and-outcomes.md#3-check-the-final-output)
-to finish the demo.
+## More resources
 
-## Architecture
+- **Present:** [Revenue Cycle runbook](docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
+  and the [secondary interactive journey](https://maithreyinarayanan.github.io/Fabric-Healthcare-Copilot-Studio-Demo/).
+  The site reflects changes only after its Pages deployment; GitHub guides are primary.
+- **Go deeper:** [reference library, optional extensions and source credits](docs/README.md).
+- **Get unstuck:** [troubleshooting](docs/reference/TROUBLESHOOTING.md).
+  Use an approved **empty workspace** for deployment; never blindly rerun a
+  partial deployment or bypass the target safeguards.
+- **Prepare a walkthrough:** [presenter resources and screenshot checklist](docs/README.md#setup-screenshot-coverage).
 
-![Healthcare architecture: Gold data feeds the prepared semantic model and ontology; Analytics and Relationship specialists connect to Studio and Microsoft 365, while Cowork uses a separate Fabric IQ connection to Analytics](docs/images/architecture/healthcare-learning-path.svg)
-
-## Demonstrate and explore
-
-- [Fabric presentation runbook](docs/scenarios/EXECUTIVE_DEMO_RUNBOOK.md) and
-  [two-specialist Studio runbook](docs/scenarios/TWO_SPECIALIST_DEMO_RUNBOOK.md).
-- [Fabric question library](docs/scenarios/SAMPLE_QUESTIONS.md),
-  [provider use cases](docs/scenarios/PROVIDER_USE_CASES.md), and
-  [readmission scenario and measurement limits](docs/scenarios/POST_DISCHARGE_READMISSION_PREVENTION.md).
-- [RTI streaming](docs/optional/RTI_STREAMING_GUIDE.md) and
-  [dashboard](docs/optional/RTI_DASHBOARD_GUIDE.md) are **optional extensions**.
-- [Power BI authoring](docs/optional/POWERBI_DASHBOARD_GUIDE.md) retains the full
-  report-building/DAX exercise; [systematic AI-readiness review](lab-guide/03-prepare-semantic-model-for-ai.md#optional-deep-dives-not-prerequisites)
-  is an optional owner-led follow-up.
-- [Repository map, sources, and detailed references](docs/README.md).
-
-## Scope
-
-All data is synthetic. This repository is for demonstrations, learning, and
-proofs of concept, not clinical decisions or a production healthcare platform.
-Production use requires organization-specific integration, privacy, security,
-governance, clinical validation, human review, and operational design.
+This lab is for learning, not clinical advice or production patient data.

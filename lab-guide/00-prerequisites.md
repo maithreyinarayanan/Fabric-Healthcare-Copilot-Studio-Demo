@@ -1,59 +1,61 @@
-# Module 0: Check prerequisites
+# Module 0: Check readiness
 
-**Check this once with your administrators.** Reuse approved resources rather
-than buying capacity or creating billing plans yourself. You can start the
-Fabric part while later-stage access is being arranged.
+- **Outcome:** ready-to-use Fabric, Studio and Cowork environments.
+- **Who:** both builders, with your workspace and environment owners.
+- **Before:** read [Getting started](../GETTING_STARTED.md).
 
-## What you need
+<a id="studio-package-and-cowork-readiness"></a>
+<a id="1-confirm-the-three-services"></a>
 
-| When | Confirm | Ask if missing |
-|---|---|---|
-| **Start Fabric** | Work account in the intended tenant; Fabric/AI settings enabled; active paid capacity; **Admin/Member** access to a **new empty workspace** | Fabric/workspace owner |
-| **Prepare the model and agents** | Edit access to `HealthcareDemoHLS` and the agents; read access to the intended sources and ontology | Model/data owner |
-| **Build and test Studio** | The integration's **Microsoft 365 Copilot and builder/user licenses**; an approved Power Platform environment with maker/import rights and **Copilot Credits or approved PAYGO** associated with it | Licensing and environment administrator |
-| **Use Microsoft 365 Copilot** | Assigned Copilot entitlement, approved published app/channel, and source access for the intended user | Microsoft 365 administrator |
-| **Use Cowork** | Assigned **Microsoft 365 Copilot license**, Cowork enablement and approved usage billing, custom-plugin permission, and authorized Fabric/Office tools | Cowork/Microsoft 365 administrator |
+## 1. Confirm access
 
-**Capacity, user licenses, and usage funding are separate.** A work account,
-E3/E5, Power BI Pro/PPU, or a Copilot license does not by itself supply all three.
-Studio building and Preview can consume credits before publication.
+- **Fabric:** sign in to [Fabric](https://app.fabric.microsoft.com). Use a
+  dedicated **empty workspace** on approved capacity, with Admin/Member access
+  for deployment. Ask your administrator to enable data agents and ontology.
+- **Copilot Studio:** sign in to [Studio](https://copilotstudio.microsoft.com)
+  with the same account and tenant. Select the environment where you can
+  create agents and use **Fabric IQ Data MCP**.
+- **Cowork:** confirm access to Cowork, custom plugins, Fabric IQ and PowerPoint.
+  You will connect these in Module 7.
+- **Runtime:** choose a Fabric runtime with Python **3.10-3.12**, matching the
+  launcher package, and allow its GitHub/PyPI downloads.
 
-## Capacity and Power BI in brief
+**Microsoft Learn prerequisites:**
 
-- Fabric-to-Studio integration requires **paid F2+**, or **P1+ with Fabric
-  enabled**. This is eligibility, not a workload-sizing recommendation.
-- **F8** is a modest-scale deployment example, not a performance guarantee.
-  **F64 is not required for the lab.** Do not assume a Fabric trial qualifies.
-- The model owner needs an applicable **Power BI author license and edit
-  rights**. Below F64, report viewers need Pro/PPU or an applicable trial;
-  F64+ permits Free viewers with the required access.
+- [Fabric data agents in Studio: capacity, licenses, tenant settings and permissions](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool#prerequisites).
+- [Cowork with Fabric IQ: prerequisites](https://learn.microsoft.com/fabric/iq/connectors/cowork-overview#prerequisites).
+- [Studio usage-based billing](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview).
 
-## Before starting
+**You should see:** an empty Fabric workspace, the intended Studio environment,
+and Cowork available for your account.
 
-Use a supported browser and the intended account/tenant across services.
-The core route needs **no local Python, clone, `.env`, GitHub token, or Power BI
-Desktop**. Use **synthetic data only** and keep credentials and private IDs out
-of Git. A personal Azure subscription is unnecessary when your organization
-provides the approved resources.
+**If not:** ask the relevant service owner to resolve access using these
+references. For provisioning or funding help, use the
+[administrator setup guide](../docs/reference/ENVIRONMENT_READINESS.md).
+
+<a id="2-agree-costs-and-cleanup"></a>
+
+## 2. Agree ownership and spending
+
+- Confirm your organization approves the capacity and usage charges for this lab.
+- Name the resource owner and agree when to stop or remove the demo.
+- Read [Module 8: cleanup](08-reconcile-and-cleanup.md) before deploying.
+
+**You should see:** an owner-approved workspace and spending boundary.
+**If not:** get approval before starting billable work.
 
 <a id="3-check-microsoft-365-and-cowork-readiness"></a>
+<a id="optional-readiness"></a>
+<a id="3-keep-identity-and-data-boundaries-clear"></a>
 
-## Before the Copilot stages
+## 3. Use the demo safely
 
-Have the owner approve tool authentication and cross-service data handling.
-**User** authentication uses each consumer's source access; **Maker** uses the
-maker's access. Do not switch identities to bypass a denied connection.
-Studio funding and Cowork enablement/billing are separate checks.
+- Use **synthetic data only**; do not upload production patient data.
+- Leave **`GITHUB_TOKEN` empty**. Public downloads need no GitHub token.
+- Use approved connections and source permissions; do not bypass denied access.
+- Keep credentials, tenant/workspace IDs and billing details out of screenshots.
 
-**Missing something?** Send the owner the specific
-[environment setup](../docs/reference/ENVIRONMENT_READINESS.md#starting-with-no-fabric-or-studio-setup),
-[Studio funding](../docs/reference/ENVIRONMENT_READINESS.md#funding-readiness-and-reported-paygo-resolution),
-or [Microsoft 365/Cowork checklist](../docs/reference/ENVIRONMENT_READINESS.md#microsoft-365-and-cowork-licensing)
-instead of troubleshooting a license in the notebook.
-The administrator reference retains the detailed requirements and official links.
+**You should see:** the approved accounts and connections ready for the lab.
+**If not:** resolve access with the owner before continuing.
 
-**Ready?** Identify your workspace/capacity and the owners for later-stage
-access, then begin. Resolve each service's missing access or funding before
-using that service.
-
-[Back to overview](../README.md) | [Next: deploy Fabric](01-deploy-fabric.md)
+[Back: Getting started](../GETTING_STARTED.md) | **[Continue: Module 1 - deploy Fabric](01-deploy-fabric.md)**

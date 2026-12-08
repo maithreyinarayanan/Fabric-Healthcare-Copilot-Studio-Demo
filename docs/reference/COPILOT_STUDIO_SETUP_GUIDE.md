@@ -1,22 +1,25 @@
 # Copilot Studio Setup Guide
 
-Connect the two existing Fabric specialists to **Healthcare Intelligence Agent**,
+Connect the two existing Fabric data agents to **Healthcare Intelligence Agent**,
 paste its orchestration instructions, and test the experience before publishing
 to **Teams + Microsoft 365**.
 
 Complete
 [Fabric Data Agent setup](DATA_AGENT_GUIDE.md) before connecting the tools.
-Both specialists must be **tested and published** after model Prep for AI and
+Both data agents must be **tested and published** after model Prep for AI and
 ontology inspection. Complete Studio tool/routing tests before channel publication.
 No separate search deployment, workspace Git connection or ontology migration
 is needed for this path.
 
-**Continue with the curated leadership agents.** Follow the
-[Fabric MCS Demos walkthrough](../../solutions/FabricMCSDemos/README.md) to download
-and import three agents for briefings, reports and reviewed Outlook emails.
-They use HealthcareAnalyticsAgent only. The guide walks through environment
-credits, allowed tools and connecting your existing Fabric backend; this guide
-documents the manual two-specialist setup before that leadership experience.
+**Follow the Revenue Cycle story in this Healthcare agent.** Use the
+[scenario runbook](../scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md) for sample
+questions, supported connected examples and a reviewed in-chat briefing.
+Revenue Cycle is not another required Studio agent.
+
+The original [packaged Studio examples](../../solutions/FabricMCSDemos/README.md)
+retain Rafael's prompts, report skills, screenshots and import walkthrough.
+They are separate references, not required imports or evidence that the
+Healthcare Intelligence Agent has HTML/Outlook tools.
 
 ## Prerequisites and funding
 
@@ -28,7 +31,7 @@ For provisioning, use the administrator's
 
 ### Fabric capacity, tenant and source access
 
-Both specialists must be published and working in Fabric with approved source
+Both data agents must be published and working in Fabric with approved source
 access. The [capacity and tenant checks](ENVIRONMENT_READINESS.md#fabric-capacity-tenant-and-source-access)
 are kept in the administrator reference.
 

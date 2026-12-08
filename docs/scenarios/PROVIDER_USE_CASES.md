@@ -3,7 +3,7 @@
 > capabilities, not proof that every alert, connector, or workflow is configured
 > in your workspace. RTI requires its own setup; external actions and planned
 > workflow integrations require separate validation. For the main demo's agent
-> boundaries use [the specialist setup](../reference/DATA_AGENT_GUIDE.md).
+> boundaries use [the data-agent setup](../reference/DATA_AGENT_GUIDE.md).
 
 # Provider Use Cases — What This Demo Solves
 
