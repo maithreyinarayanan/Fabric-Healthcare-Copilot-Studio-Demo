@@ -21,10 +21,9 @@ def render():
         '<desc id="description">Required Fabric foundation: synthetic claims, '
         "Bronze/Silver/Gold, prepared semantic model and verified ontology, "
         "Analytics and Relationship data agents. Required Copilot Studio: "
-        "one Healthcare Intelligence Agent uses both data agents to follow "
-        "Rafael's Revenue Cycle scenario through questions, connected examples "
-        "and a reviewed in-chat briefing. No second Studio agent or HTML file "
-        "is required. Required Cowork: "
+        "Healthcare Intelligence Agent uses both data agents to investigate "
+        "payer denials, retrieve connected examples "
+        "and prepare a reviewed in-chat briefing. Required Cowork: "
         "Revenue Cycle Leader with its own Fabric IQ and PowerPoint connection "
         "and a reviewed six-slide payer-meeting deck. No automatic "
         "Studio-to-Cowork handoff. Gray denotes the data foundation, blue "
@@ -123,7 +122,7 @@ def render():
     box(160, 620, 680, 230, "#dff6dd", TEAL)
     text(185, 637, "COPILOT STUDIO / one Healthcare agent", 24)
     text(185, 682, "Healthcare Intelligence Agent", 30)
-    text(185, 734, "Revenue Cycle is the scenario, not another agent.", 24)
+    text(185, 734, "Investigate payer denials and connected records.", 24)
     text(185, 786, "Questions > evidence > reviewed in-chat briefing", 24)
     arrow(270, 530, [[0, 0], [0, 90]])
     arrow(730, 530, [[0, 0], [0, 90]], PURPLE, "arrow-purple")

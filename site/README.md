@@ -44,8 +44,8 @@ Keep the page consistent with the README, the SVG/Excalidraw architecture and
 the Revenue Cycle runbook. Both Copilot Studio and Cowork are required, but
 they have separate authorized connections and do not transfer conversation
 state automatically. Studio has **one Healthcare Intelligence Agent** using
-the Analytics and Relationship data agents. Revenue Cycle is Rafael's scenario,
-not another Studio agent or required solution import. The outputs are a
+the Analytics and Relationship data agents to investigate claims and denials.
+The outputs are a
 reviewed in-chat briefing and Cowork six-slide PowerPoint; HTML generation is
 not assumed for the Healthcare agent. Do not mark navigation as actual completion or
 replace missing tenant evidence with illustrative content.

@@ -18,9 +18,7 @@ This is outside the required Modules 0-8. Choose the intended route:
   neither publication route configures it.
 
 **Integration comes first:** both Fabric data agents are published, the
-Healthcare agent's three Studio routes have passed. Revenue Cycle is the
-scenario exercised in that Healthcare agent, not another required packaged
-agent. This guide changes **availability to users**,
+Healthcare agent's three Studio routes have passed. This guide changes **availability to users**,
 not model readiness or tool routing.
 
 ## 1. Enable the approved channel

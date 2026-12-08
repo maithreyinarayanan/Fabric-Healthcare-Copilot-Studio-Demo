@@ -4,9 +4,9 @@
 - **Who:** Copilot builder, with the Fabric builder reviewing tool evidence.
 - **Before:** complete [Module 5](05-configure-the-two-data-agents.md) and confirm funding for the actual environment.
 
-Configure **one Studio agent: Healthcare Intelligence Agent**, connected to
-the Analytics and Relationship Fabric data agents. **Revenue Cycle is Rafael's
-use-case story**. It is not a second agent to create or import.
+Connect your two published Fabric data agents to **Healthcare Intelligence
+Agent** in Copilot Studio. The agent combines payer-level analytics with
+connected-record questions so you can investigate denials in one conversation.
 
 **In this module:** connect tools, save the instructions, test routing, then
 prepare the payer-meeting briefing.
@@ -29,6 +29,11 @@ button can create a different experience.
 
 1. Under **Build > Tools**, select **+**, search **Fabric IQ**, and choose
    **Fabric IQ Data MCP**.
+
+   ![Studio tool picker showing Fabric IQ Data MCP beneath the separate ontology MCP option](../docs/images/walkthrough/studio-fabric-data-mcp.png)
+
+   *Choose **Fabric IQ Data MCP** to connect your published Fabric data agents.*
+
 2. Select/create the authorized Fabric connection as prompted.
 3. Select **HealthcareAnalyticsAgent** and **HealthcareRelationshipAgent**;
    repeat the add flow if the picker selects one at a time.
@@ -41,6 +46,10 @@ button can create a different experience.
 Use **Tools**, not **Connected agents**. Do not select the direct-ontology
 **Fabric IQ MCP (Preview)** card. Do not add HealthcareHLSAgent as a third tool.
 If the intended tools already exist, inspect them instead of duplicating them.
+
+![Studio Tools panel containing HealthcareRelationshipAgent and HealthcareAnalyticsAgent](../docs/images/walkthrough/studio-fabric-data-agent-tools.png)
+
+*Both named data agents should appear under **Tools** before you test the conversation.*
 
 ## 3. Apply the orchestration instructions
 
@@ -116,13 +125,18 @@ Start a new chat in **Preview** and inspect the tool details.
 
 | Route | Prompt | Expected behavior |
 |---|---|---|
-| Analytics | `Which providers have the highest denial rates?` | Analytics tool; governed percentages plus denied/total volumes |
+| Analytics | `Which payer has the highest denial rate?` | Analytics tool; governed percentages plus denied/total volumes and the period |
 | Relationship | `For synthetic patient <known patient ID>, show encounters and treating providers.` | Known ID from Module 4; actual supported path and bounded records |
 | Mixed | `Which payer has the most denied claims, and show up to 10 connected claim/provider examples for that payer.` | Analytics selects payer first; Relationship uses that exact payer and applicable filters |
 
 A count is not a rate. If the winner is ambiguous or tied, clarify rather than
 inventing one. If the second tool fails, report a partial answer, not fabricated
 examples. Decline treatment advice and unsupported clinical actions.
+
+Continue the [four-question claims investigation from Module 5](05-configure-the-two-data-agents.md#try-analytics-four-questions)
+in Studio and compare the answers with your Fabric results. For relationship
+follow-ups, reuse an actual returned claim or patient ID instead of an ID from
+a screenshot.
 
 **Optional additional checks:** use **Evaluate**, where available, and the
 [sample question set](../docs/scenarios/TWO_SPECIALIST_QUESTIONS.md) for more
@@ -150,10 +164,12 @@ gap rather than fill it with a plausible narrative.
 
 **You should see:** a reviewed in-chat payer-meeting briefing in the same
 Healthcare Intelligence Agent, with source evidence and limitations.
-**If not:** inspect the failing data-agent call or unsupported scope; do not
-add a different Studio agent to make the answer look complete.
+**If not:** inspect the failing data-agent call, source access or unsupported
+scope before sharing the briefing.
 
-## 6. Follow Rafael's Revenue Cycle story
+<a id="6-follow-rafaels-revenue-cycle-story"></a>
+
+## 6. Continue the Revenue Cycle workflow
 
 Use the [Revenue Cycle scenario runbook](../docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
 to ask the payer question, inspect connected examples and prepare the briefing
@@ -161,9 +177,8 @@ through **Healthcare Intelligence Agent**. Use actual payers/periods from
 verified results, not sample-report numbers.
 
 - **Presentation prompts:** use the scenario runbook linked above.
-- **More examples:** Rafael's [original packaged Studio examples](../solutions/FabricMCSDemos/README.md)
-  retain his detailed walkthroughs, prompts and screenshots. Explore separately;
-  no package import or HTML output is required here.
+- **Explore later:** [packaged Studio examples](../solutions/FabricMCSDemos/README.md)
+  provide additional walkthroughs, prompts and report-generation exercises.
 - **Next experience:** Cowork creates the PowerPoint through its own tools in Module 7.
 
 ## You should see

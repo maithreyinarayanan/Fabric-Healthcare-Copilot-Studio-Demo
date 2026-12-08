@@ -152,13 +152,13 @@ API/raw/archive and Fabric endpoints. Record actual runtime/dependency versions
 in the private validation log; never bypass metadata with `--ignore-requires-python`.
 
 The required Studio setup is **Healthcare Intelligence Agent** with the
-Analytics and Relationship data agents. Revenue Cycle is the use-case story,
-not another agent or solution-import requirement. Fabric IQ Data MCP must be
+Analytics and Relationship data agents. Use it to investigate the Revenue
+Cycle questions in the scenario runbook. Fabric IQ Data MCP must be
 allowed by the actual connector/DLP policy.
 Keep User/Invoker authentication unless an owner separately approves the
 maker-based data audience. Never use authentication changes to bypass access.
 
-If separately exploring Rafael's original packaged Studio examples, follow
+If separately exploring the packaged Studio examples, follow
 their own Dataverse import, harness, Python/file tools, Fabric/Outlook connection
 and sharing requirements. Import can publish packaged agents automatically;
 those actions, costs and HTML outputs are not prerequisites for the required path.

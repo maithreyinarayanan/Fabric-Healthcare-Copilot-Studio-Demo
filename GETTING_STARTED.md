@@ -1,15 +1,16 @@
 # Getting started
 
-**One shared journey: Fabric evidence, a Healthcare agent briefing and a Cowork deck.**
+This guide walks you through deploying synthetic healthcare data in
+**Microsoft Fabric**, preparing it for AI and building data agents that you
+connect to **Copilot Studio**. You will finish with a reviewed briefing and a
+six-slide payer-meeting deck created in **Cowork**.
 
 Follow a revenue-cycle leader's question: **where are claim denials
 concentrated, what connected examples can we investigate, and what should
 we bring to the payer meeting?**
 
-You will use the **Healthcare Intelligence Agent** in Studio to prepare a
-reviewed Revenue Cycle briefing, then Cowork to build a **six-slide PowerPoint**.
-Revenue Cycle is Rafael's scenario with sample questions/prompts, **not an
-additional Studio agent**.
+Start with simple claims questions, compare payer results and use the findings
+to guide a connected-record investigation.
 
 ## Before you begin
 
@@ -92,11 +93,10 @@ you start the separate Cowork conversation.
   explain more; they are not additional setup requirements.
 
 Full copy-and-paste schemas and instructions stay beside their required setup
-steps. The [Cowork walkthrough](cowork/README.md) remains at the exact handoff.
-Rafael's [packaged Studio examples](solutions/FabricMCSDemos/README.md), including
-scorecard-generation examples, remain references; importing them is **not
-required** for the Healthcare agent scenario. Optional
-[publication](docs/optional/PUBLISH_TO_MICROSOFT_365.md), email,
-Quality/Pharmacy personas and RTI are outside the required path.
+steps. Module 7 links to the [Cowork walkthrough](cowork/README.md) when you
+are ready to build the deck. For later exploration, the
+[reference library](docs/README.md) includes packaged Studio examples,
+scorecard generation, email, Quality/Pharmacy scenarios, streaming and
+[Microsoft 365 publication](docs/optional/PUBLISH_TO_MICROSOFT_365.md).
 
 [Back: overview](README.md) | **[Continue: Module 0 - readiness](lab-guide/00-prerequisites.md)**

@@ -2,9 +2,13 @@
 
 **From synthetic claims to a better-prepared payer meeting.**
 
-A hands-on, modular guide for Fabric and Copilot builders working together.
-Build a shared data foundation, ask governed questions, and turn verified
-revenue-cycle evidence into a reviewed briefing and payer-meeting deck.
+This step-by-step lab helps you build a healthcare analytics assistant with
+**Microsoft Fabric, Copilot Studio and Cowork**. Using synthetic claims data,
+you will investigate claim denials, explore connected records and prepare a
+payer-meeting briefing and deck.
+
+Each module explains what to build, which questions to try and how to check
+the results. Follow the setup in your own approved demo environment.
 
 ## What you'll build
 
@@ -12,21 +16,19 @@ revenue-cycle evidence into a reviewed briefing and payer-meeting deck.
   notebooks, pipelines, a semantic model and an ontology.
 - **Two Fabric data agents you create:** Analytics for measures; Relationship for connected records.
 - **One Copilot Studio agent:** connect both data agents to **Healthcare
-  Intelligence Agent**, then follow Rafael's **Revenue Cycle scenario** using
-  sample questions and prompts to prepare a reviewed payer-meeting briefing.
+  Intelligence Agent** to investigate denial patterns and prepare a reviewed
+  payer-meeting briefing.
 - **A Cowork experience:** use Revenue Cycle Leader with its own Fabric IQ and
   PowerPoint connection to produce a reviewed **six-slide payer-meeting deck**.
 
-Both Studio and Cowork are part of the learning path. Revenue Cycle is the
-**use-case story, not an additional Studio agent**. Rafael's packaged examples,
-email delivery, channel publication and streaming are separate references/extensions.
+The Revenue Cycle workflow connects the modules: understand denied claims,
+compare payers, investigate reasons and bring the evidence to a meeting.
 
 ## Who this is for
 
 - **Fabric builders** preparing data, model definitions and relationship context.
 - **Copilot builders** connecting trusted sources and reviewing generated outputs.
-- **Teams learning together** through one shared Revenue Cycle story, not two
-  disconnected demos.
+- **Teams learning together** through a shared Revenue Cycle workflow.
 
 ## Start here
 
@@ -52,8 +54,7 @@ Python, repository clone, private-repository access or GitHub token is required.
   **ontology's bound relationship context**.
 - **Evidence to Studio:** the Healthcare Intelligence Agent uses Analytics for
   the aggregate question and Relationship for supported connected examples.
-  Follow Revenue Cycle prompts in that same Healthcare agent; no second
-  Studio agent or solution import is required.
+  Use the returned payer and period to investigate supported connected examples.
 - **Evidence to Cowork:** Revenue Cycle Leader independently queries Fabric IQ
   and uses PowerPoint. There is **no automatic Studio handoff**, shared
   conversation state or transferred permission grant.

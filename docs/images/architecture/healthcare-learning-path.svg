@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1280" viewBox="0 0 1000 1280" style="background:#ffffff" role="img" aria-labelledby="title description">
 <title id="title">Healthcare evidence: data and tool access</title>
-<desc id="description">Required Fabric foundation: synthetic claims, Bronze/Silver/Gold, prepared semantic model and verified ontology, Analytics and Relationship data agents. Required Copilot Studio: one Healthcare Intelligence Agent uses both data agents to follow Rafael's Revenue Cycle scenario through questions, connected examples and a reviewed in-chat briefing. No second Studio agent or HTML file is required. Required Cowork: Revenue Cycle Leader with its own Fabric IQ and PowerPoint connection and a reviewed six-slide payer-meeting deck. No automatic Studio-to-Cowork handoff. Gray denotes the data foundation, blue analytics, purple relationship context, and green experiences.</desc>
+<desc id="description">Required Fabric foundation: synthetic claims, Bronze/Silver/Gold, prepared semantic model and verified ontology, Analytics and Relationship data agents. Required Copilot Studio: Healthcare Intelligence Agent uses both data agents to investigate payer denials, retrieve connected examples and prepare a reviewed in-chat briefing. Required Cowork: Revenue Cycle Leader with its own Fabric IQ and PowerPoint connection and a reviewed six-slide payer-meeting deck. No automatic Studio-to-Cowork handoff. Gray denotes the data foundation, blue analytics, purple relationship context, and green experiences.</desc>
 <defs>
 <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10Z" fill="#0078d4"/></marker>
 <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10Z" fill="#107c10"/></marker>
@@ -59,7 +59,7 @@
 <tspan x="185" dy="0">Healthcare Intelligence Agent</tspan>
 </text>
 <text x="185" y="758" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#000000">
-<tspan x="185" dy="0">Revenue Cycle is the scenario, not another agent.</tspan>
+<tspan x="185" dy="0">Investigate payer denials and connected records.</tspan>
 </text>
 <text x="185" y="810" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#000000">
 <tspan x="185" dy="0">Questions &gt; evidence &gt; reviewed in-chat briefing</tspan>

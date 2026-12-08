@@ -26,16 +26,24 @@ you saved in Module 3.
 
 ## 1. Configure Analytics
 
+Create an agent that answers counts, rates and rankings from the prepared
+semantic model.
+
 1. In your Fabric workspace, select **+ New item > Fabric data agent** and
    name it **HealthcareAnalyticsAgent**. If your lab already has your own
    correctly configured agent with that name, open it rather than duplicating it.
-2. In **Explorer > + Data source**, select the existing **HealthcareDemoHLS**
+
+   ![Data agent item under New item in Fabric](../docs/images/agent-new-item.png)
+
+2. Select **Add sources** (or **Explorer > + Data source** in the older UI),
+   then select the existing **HealthcareDemoHLS**
    semantic model in OneLake catalog. Reuse an existing correct binding.
 3. Select the **12 tables below**. Keep **`agg_readmission_by_date` unselected**.
 4. Expand the selected tables and confirm the saved
    [Module 3 fields, measures, and exclusions](03-prepare-semantic-model-for-ai.md#2-configure-the-ai-data-schema).
    Selecting a table alone is not a column/measure allowlist.
-5. Open **Data agent instructions**, compare the current text, and apply the
+5. Open **Agent instructions** (called **Data agent instructions** in some UI
+   versions), compare the current text, and apply the
    **complete Analytics block below**.
    Save/apply if shown and read back the text.
 
@@ -60,7 +68,12 @@ model rows are different from ontology journeys.
 
 ### Analytics agent instructions
 
-**Destination: HealthcareAnalyticsAgent > Data agent instructions.**
+![Analytics agent instruction editor with the semantic-model role and scope](../docs/images/walkthrough/analytics-instructions.png)
+
+*Use this editor for the full block below. The screenshot shows an excerpt;
+the complete text includes the source boundaries and response rules.*
+
+**Destination: HealthcareAnalyticsAgent > Agent instructions.**
 Copy the entire block, then save/apply and read it back.
 
 ```text
@@ -105,16 +118,38 @@ RESPONSE RULES
 
 ## 2. Configure Relationship
 
+Create an agent that explains how individual records connect through the
+ontology, complementing the aggregate results from Analytics.
+
 1. Select **+ New item > Fabric data agent** again and name the second agent
    **HealthcareRelationshipAgent**. Reuse your own correctly configured
    existing agent if you have already completed this lab.
-2. Add the existing **Healthcare_Demo_Ontology_HLS** ontology through OneLake
-   catalog, or inspect the existing binding.
+2. Select **Add sources** and add the existing **Healthcare_Demo_Ontology_HLS**
+   ontology through OneLake catalog. Choose the **ontology** item, not the
+   separate graph-model item.
+
+   <details>
+   <summary>Source-picker example: choose the ontology item</summary>
+
+   ![OneLake source picker highlighting the healthcare ontology item](../docs/images/agent-select-ontology.png)
+
+   *Select the ontology in your own workspace. The example uses a different
+   workspace name.*
+
+   </details>
+
 3. Confirm the entity inventory below and the actual
    [journey verified in Module 4](04-ontology-and-relationships.md#2-identify-one-supported-journey).
    Do not assume grey checked UI controls are editable scope restrictions.
-4. Open **Data agent instructions** and apply the **complete Relationship block below**,
+4. Open **Agent instructions** and apply the **complete Relationship block below**,
    then read back the saved text.
+
+![Relationship agent showing the ontology source, entity types and instruction editor](../docs/images/walkthrough/relationship-source-and-instructions.png)
+
+*The source and instructions describe connected records. If your editor shows
+the ontology-version notice in this capture, follow the
+[version guidance in Module 4](04-ontology-and-relationships.md#3-handle-version-or-binding-gaps-safely)
+with the workspace owner before continuing.*
 
 | Expected ontology entity types |
 |---|
@@ -140,7 +175,7 @@ default. It is not authoritative for KPI totals, rates, trends, or rankings.
 
 ### Relationship agent instructions
 
-**Destination: HealthcareRelationshipAgent > Data agent instructions.**
+**Destination: HealthcareRelationshipAgent > Agent instructions.**
 Copy the entire block, then save/apply and read it back.
 
 ```text
@@ -180,34 +215,49 @@ RESPONSE RULES
 - If the ontology does not contain the required relationship, state that clearly instead of inventing a connection.
 ```
 
-### Source screenshots: create an agent and bind its ontology
-
-These original screenshots show **agent creation and source selection**, not
-ontology creation. Names/UI reflect the source environment; use the actual
-data-agent names and the source-specific instruction blocks on this page.
-
-1. Find **Data agent** under **New item**.
-
-   ![Find the Data agent item in Fabric](../docs/images/agent-new-item.png)
-
-2. Name the data agent; for this ontology-backed example use **HealthcareRelationshipAgent**.
-
-   ![Source example of the create-agent dialog](../docs/images/agent-create-dialog.png)
-
-3. Open the data-source selector.
-
-   ![Add a data source to the agent](../docs/images/agent-add-data-source.png)
-
-4. Select **`Healthcare_Demo_Ontology_HLS`**, the **ontology**, not the separate graph-model item.
-
-   ![Choose the existing healthcare ontology as the agent source](../docs/images/agent-select-ontology.png)
-
-5. Use the instruction editor for the **complete Relationship block**, not the
-   source screenshot's example text. Analytics uses its separate model-only block.
-
-   ![Source example of the data-agent instruction editor](../docs/images/agent-instructions.png)
-
 ## 3. Test in Fabric, then publish
+
+### Try Analytics: four questions
+
+Select **Test data agent** in **HealthcareAnalyticsAgent**. Ask these questions
+as separate turns in the same conversation:
+
+| Ask | What to check |
+|---|---|
+| `How many claims were denied?` | Denied claims, total claims, denial rate and the available period |
+| `Which payers have the most denied claims?` | Ranking by denied-claim **count**, with supporting claim volumes |
+| `Which payer has the highest denial rate?` | Ranking by the governed **rate**, with denied/total claims; resolve ties using unrounded values |
+| `What are the most common denial reasons for that payer?` | Reasons for the payer identified in the **previous turn**, with the same period and denied-claim scope |
+
+Keep the period and filters consistent. The payer with the most denials may
+not have the highest denial rate. If several payers tie, choose one explicitly
+before asking the final follow-up.
+
+![Example denied-claims response with its semantic-model DAX execution details](../docs/images/walkthrough/analytics-test-and-dax.png)
+
+*Expand the completed step and **Execution and output** to inspect the generated
+DAX and compare it with the model's governed measures. Numbers in this capture
+belong to an example run; use your own results, not the screenshot's counts.*
+
+### Try Relationship: investigate one claim
+
+Open **Test data agent** in **HealthcareRelationshipAgent** and ask:
+
+```text
+Show me one denied claim for <payer> and the provider who submitted it.
+```
+
+Replace `<payer>` with the actual payer selected in Analytics. Include the
+same period and status scope in your request. Check the returned claim ID,
+submitting provider and relationship path against the ontology. If a filter
+or path is unsupported, keep that limitation explicit.
+
+Then test a known synthetic patient and a bounded supported path from Module 4.
+For each agent, also try a question outside its source scope and check that
+it explains the limitation rather than inventing an answer.
+
+<details>
+<summary>Optional: extend the healthcare test set</summary>
 
 | Agent | Ask | Check |
 |---|---|---|
@@ -227,6 +277,8 @@ Inspect tool/run details and compare results with the source. Replace
 placeholders with operator-verified synthetic IDs and actual medication values;
 this guide supplies no fixed payer ranking, patient ID, or numerical answer.
 
+</details>
+
 <a id="publish-both-specialists"></a>
 
 ### Publish both data agents
@@ -239,6 +291,14 @@ with the actual verified configuration before applying:
 |---|---|
 | **HealthcareAnalyticsAgent** | Governed healthcare KPIs, rates, totals, trends, rankings, and supported bounded model rows from HealthcareDemoHLS. Uses the semantic model only; ontology journeys belong to HealthcareRelationshipAgent. Synthetic-data analysis, not clinical advice. |
 | **HealthcareRelationshipAgent** | Connected healthcare records and verified entity paths from Healthcare_Demo_Ontology_HLS. Returns at most 10 records by default. Aggregate KPIs, rates, totals, and rankings belong to HealthcareAnalyticsAgent. Synthetic-data analysis, not clinical advice. |
+
+![Publish changes dialog with the data-agent name, description and direct Microsoft Copilot option](../docs/images/walkthrough/publish-data-agent.png)
+
+*Review the name and description, then publish the Fabric data agent. The
+capture shows **Also publish to Microsoft Copilot** switched on; for this
+Studio lab, leave that separate option **off** unless you have approved the
+[optional direct-publication exercise](../docs/optional/PUBLISH_TO_MICROSOFT_365.md).
+Publish both agents before adding their tools in Studio.*
 
 Studio uses tool descriptions for routing. Draft changes are not proof that
 the published version changed.
