@@ -1,11 +1,14 @@
 # Module 8: Cowork, Fabric IQ, and the final outcome
 
-**Optional extension. Goal:** take the same prepared analytical foundation into a leadership
-workflow, produce a reviewed artifact, and explain what the full demo achieved.
+**Required. Goal:** complete the Revenue Cycle journey with a reviewed
+**six-slide payer-meeting PowerPoint**, using Cowork's own Fabric IQ and
+PowerPoint tools after the required Studio scorecard.
 
-**Before this stage:** the prepared model and published Analytics specialist
-work. This route uses its own Fabric IQ connection; a Studio package,
-Relationship specialist or published Studio channel is not a prerequisite.
+**Before this stage in the learning path:** complete the two-specialist Studio
+checks and reviewed Revenue Cycle HTML scorecard in Module 6. Technically,
+Cowork uses its own Fabric IQ connection to the prepared analytical foundation;
+it does not invoke Studio or require a published Studio channel. Completing
+Studio does not configure or validate Cowork.
 Confirm
 [Cowork licensing, access, funding, and tools](00-prerequisites.md#3-check-microsoft-365-and-cowork-readiness)
 separately.
@@ -14,24 +17,26 @@ separately.
 
 Use the original walkthrough's specific setup sections:
 
-1. [Pick a role and download its ZIP](../cowork/README.md#pick-a-role).
-2. [Upload and enable the role plugin](../cowork/README.md#get-started).
+1. [Download Revenue Cycle Leader](../cowork/packages/Revenue_Cycle_Leader_Cowork.zip).
+2. [Upload and enable the Revenue Cycle role plugin](../cowork/README.md#get-started).
    That section includes the **Plugins > Cowork > Add > Upload** screenshots,
    the enabled-skills check, and the separate Fabric IQ/Office access checks.
-3. Run the three prompts in order from the role-specific **Try it** section
-   below. Start with the question, investigate the result, then request the
-   leadership artifact.
+3. Run the Revenue Cycle prompts below in order: question, investigation,
+   then six-slide payer-meeting deck. Replace the example payer and quarter
+   with the actual payer and supported period verified in Studio. Independently
+   check Cowork's returned evidence and reconcile the scopes; do not assume
+   conversation state or results transfer between hosts.
 
 This continues Rafael's original workflow; it does not create another Studio
 publishing channel.
 
-The original role guides remain unchanged:
+The original role guides remain available:
 
 | Leadership role | Original instructions |
 |---|---|
-| **Revenue Cycle** | [Three payer-meeting prompts](../cowork/plugins/revenue-cycle-leader/README.md#try-it) |
-| **Quality** | [Three quality-meeting prompts](../cowork/plugins/quality-leader/README.md#try-it) |
-| **Pharmacy** | [Three pharmacy-review prompts](../cowork/plugins/pharmacy-leader/README.md#try-it) |
+| **Revenue Cycle: required** | [Three payer-meeting prompts](../cowork/plugins/revenue-cycle-leader/README.md#try-it) |
+| **Quality: reference** | [Three quality-meeting prompts](../cowork/plugins/quality-leader/README.md#try-it) |
+| **Pharmacy: reference** | [Three pharmacy-review prompts](../cowork/plugins/pharmacy-leader/README.md#try-it) |
 
 Use the role and output described by the worked example you select. The role
 ZIP adds instructions/skills; it does not grant data permissions, licenses,
@@ -45,8 +50,9 @@ Cowork role plugins are not Studio tools.
 
 ## 2. Close with the leadership story
 
-Return to the opening Quality example, or use the corresponding Revenue Cycle
-or Pharmacy scenario. Explain the progression:
+Return to the opening Revenue Cycle question: where are denials concentrated,
+what supported examples help investigate them, and what should the payer
+meeting cover? Explain the progression:
 
 Show only stages you separately tested. Studio, Relationship and channel
 publication in this architecture story are not implied by a Cowork-only run.
@@ -56,13 +62,16 @@ publication in this architecture story are not implied by a Cowork-only run.
 | **Fabric foundation** | Synthetic domains become curated tables and a reusable analytical model |
 | **AI preparation** | Model schema, instructions, measures, dates, and limitations define the supported analytical surface |
 | **Two Fabric specialists** | One answers governed analytical questions; the other follows verified connected-record paths |
-| **Studio and Microsoft 365** | Tested tools and routing become an approved conversational experience for the intended user |
-| **Cowork and role plugins** | The same analytical evidence supports a reviewed leadership artifact through a separate authorized connection |
+| **Copilot Studio: required** | Two-specialist routing checked; Revenue Cycle Briefing Agent produces a reviewed HTML scorecard |
+| **Cowork: required** | Revenue Cycle Leader produces a reviewed six-slide payer-meeting deck through separate authorized Fabric IQ/PowerPoint tools |
+| **Microsoft 365/Teams publication: optional** | Separately approved and tested consumer access, if selected |
 
-For the Quality story, the close is **an evidence-backed quality-meeting
-brief**, not a claim that the system prevented readmissions. For another role,
-use that guide's actual reviewed output. Do not promise a slide deck, workbook,
-email, or report unless the selected workflow really produced it.
+The required close is **a reviewed Revenue Cycle HTML scorecard and six-slide
+payer-meeting deck**, not a promise of recovered revenue. Denied billed amounts
+are not realized losses. Download/open the actual deck and verify that it has
+six slides, the correct payer and period, supported trends and clearly labeled
+examples. A failed PowerPoint tool call or a text outline is not a completed
+deck. State the gap and resolve it before claiming completion.
 
 ## 3. Check the final output
 
@@ -82,9 +91,11 @@ correct and retest the relevant layer before presenting it as complete.
 
 ## What you've achieved
 
-**The prepared analytical foundation has supported a reviewed role-specific
-output through Cowork's own authorized connection.** Claim only the Studio,
-Relationship and channel stages you separately tested.
+**Required completion:** both Studio experiences passed, the Revenue Cycle HTML
+scorecard was reviewed, and Cowork's separate authorized connection produced
+the reviewed six-slide payer-meeting deck. Record evidence for each stage;
+a successful Cowork-only run is partial, not end-to-end completion. Channel
+publication and email delivery are claims only if separately tested.
 
 The purpose is to show **how governed data becomes explainable, reusable
 leadership evidence across different experiences**. It is not to spend the lab

@@ -7,9 +7,12 @@ This is a demo/learning candidate, not a production or PHI environment.
 
 ## Required versus optional
 
-The required route ends with a **human-reviewed briefing in Studio Preview**.
-You need Fabric and Studio readiness for it. You do not need solution imports,
-Outlook, channel publication, Cowork, report authoring or RTI.
+The required Revenue Cycle route includes **Copilot Studio and Cowork**. Finish
+with a reviewed **Studio HTML scorecard** and **Cowork six-slide payer-meeting
+deck**, after the two-specialist Studio checks. Solution import, supported file
+skills and Cowork Fabric IQ/PowerPoint tools are required. The package also
+requires approved Outlook connection/policy setup; actually sending email is
+optional. Channel publication, Power BI report authoring and RTI are optional.
 
 | Gate | Required check | Customer owner if missing |
 |---|---|---|
@@ -23,6 +26,8 @@ Outlook, channel publication, Cowork, report authoring or RTI.
 | Studio | Required builder/manager licenses, Microsoft 365 Copilot entitlement listed by the tool integration, an eligible approved environment and maker/agent-edit rights | Licensing/Power Platform administrator |
 | Tools/policies | Fabric IQ Data MCP allowed by applicable advanced connector policies and DLP; approved User/Invoker connection | Power Platform policy administrator |
 | Studio funding | Credits or approved usage billing covering the **actual environment** before building/testing | Environment/billing administrator |
+| Revenue Cycle package | Dataverse solution-import rights, compatible harness, bundled Python/file skills and downloads, mapped Fabric/Outlook connections; inspect automatic publication and sharing | Power Platform/environment administrator |
+| Cowork and PowerPoint | Microsoft 365 Copilot entitlement, enabled Cowork/custom plugins, authorized Fabric IQ and PowerPoint tools, approved usage funding and spending policy | Microsoft 365/licensing/billing administrator |
 
 These are role/feature gates, not a request for tenant-wide administrator access.
 Check actual item/API permission requirements and scope grants to the demo.
@@ -61,7 +66,8 @@ in a private worksheet using current regional/contract rates:
 | Storage | OneLake and any applicable additional storage, retained files/copies and soft-delete/retention behavior |
 | User subscriptions | Required Power BI, Studio and Copilot entitlements; avoid double-counting existing licenses |
 | Studio usage | Approved credits/billing method, environment association, usage limits and observed token/tool consumption |
-| Selected extensions | Additional Cowork, Outlook/Office, RTI or other applicable meters; do not assume the required route funds them |
+| Cowork/Office usage | Required Cowork, Fabric IQ and PowerPoint usage, licensing and spending policy; package Outlook connection requirements |
+| Selected extensions | Additional email, channel, RTI or other applicable meters; do not assume the required route funds them |
 
 Do not double-count Fabric workloads already covered by capacity. Use current
 [Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/)
@@ -87,19 +93,28 @@ a separate explicit audience review; never switch modes to bypass a denial.
 Approve cross-service/geographic data processing even though records are
 synthetic. Prompt instructions and AI-schema exclusions are not access controls.
 
-## Optional readiness
+## Studio package and Cowork readiness
 
 <a id="3-check-microsoft-365-and-cowork-readiness"></a>
+<a id="optional-readiness"></a>
+
+The selected Revenue Cycle Studio package and Cowork workflow are required.
+Their independent connections and funding must be checked before either run.
+
+| Required experience | Additional gate |
+|---|---|
+| Revenue Cycle Studio | Dataverse solution-import rights, harness compatibility, approved bundled Python/file tools and target Fabric/Outlook connection mapping |
+| Revenue Cycle Cowork | Microsoft 365 Copilot license, Cowork availability/enablement and usage billing/spending policy, custom-plugin permission, authorized Fabric IQ and PowerPoint tools |
+
+### Optional extensions
 
 | Extension | Additional gate |
 |---|---|
-| Packaged leadership agents/reports | Dataverse solution-import rights, harness compatibility, approved bundled Python/file tools and target connection mapping |
 | Email | Own approved Outlook connection/action, synthetic self-test, recipient/body/attachment review and explicit send confirmation |
 | Microsoft 365/Teams | Consumer entitlement, published version, app/channel approval and intended-user source rights |
-| Cowork | Microsoft 365 Copilot license, Cowork availability/enablement and usage billing/spending policy, custom-plugin permission, authorized Fabric IQ/Office tools |
 | RTI | Supported Eventhouse/KQL/streaming features, capacity headroom, approved usage and extension-specific stop/cleanup procedure |
 
-You may skip every extension. A personal Azure subscription is unnecessary
+You may skip these optional extensions, not Studio or Cowork. A personal Azure subscription is unnecessary
 when your organization supplies approved capacity and environment funding.
 See the [administrator readiness reference](../docs/reference/ENVIRONMENT_READINESS.md)
 for provisioning/funding detail; its reported procedures are not live validation.

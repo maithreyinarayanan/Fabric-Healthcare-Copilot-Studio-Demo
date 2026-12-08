@@ -1,7 +1,7 @@
 # Module 6: Connect Copilot Studio
 
-**Required. Goal:** one Studio agent routes questions to the two published Fabric
-specialists and produces a human-reviewed briefing in Preview.
+**Required. Goal:** test the two-specialist Studio orchestrator, then configure
+the packaged Revenue Cycle Briefing Agent and review its HTML scorecard.
 Complete [Module 5](05-configure-the-two-data-agents.md) and verify approved
 environment funding **before** building or testing.
 
@@ -125,7 +125,7 @@ questions and boundaries.
 In the same tested Preview conversation, ask:
 
 ```text
-Prepare a concise quality-meeting briefing from the results we just verified.
+Prepare a concise payer-meeting briefing from the results we just verified.
 Include the question, source, time period, population, governed measure,
 numerator/denominator where available, and at most 10 connected examples.
 Separate findings, hypotheses and missing evidence. Examples are not the
@@ -133,21 +133,21 @@ aggregate denominator. Do not infer clinical causes or recommend treatment.
 Finish with questions for human review, not automated actions.
 ```
 
-Use the [Quality presentation runbook](../docs/scenarios/QUALITY_BUILDER_RUNBOOK.md)
+Use the [Revenue Cycle presentation runbook](../docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
 to rehearse. The reviewer must reconcile the briefing with actual source
 results and tool traces: units, date basis, filters, denominators, record bounds
 and relationship paths must match. A generated answer alone is not acceptance.
 If a tool failed or a measure/path is unsupported, the brief must state that
 gap rather than fill it with a plausible narrative.
 
-**This is the required endpoint.** No solution ZIP, HTML file, Outlook action,
-channel publishing or Cowork configuration is necessary. When finished, follow
-[cleanup or deliberate retention](09-cleanup.md).
+**This is an intermediate checkpoint, not the endpoint.** Continue with the
+required Revenue Cycle package below, then [Cowork](08-cowork-and-outcomes.md).
+Channel publishing and actually sending an email remain optional.
 
-## Optional: packaged leadership agents and reports
+## 6. Required: Revenue Cycle Briefing Agent and HTML scorecard
 
-For a separate Revenue Cycle, Quality or Pharmacy agent with downloadable
-reports, follow the original solution walkthrough:
+For the required Revenue Cycle agent and downloadable scorecard, follow the
+original solution walkthrough:
 
 1. [Choose one package](../solutions/FabricMCSDemos/README.md#choose-one-package):
    unmanaged for sandbox exploration or managed for an installed trial/test.
@@ -158,27 +158,39 @@ reports, follow the original solution walkthrough:
 3. [Import and connect](../solutions/FabricMCSDemos/README.md#import-and-connect):
    map the target Fabric/Outlook connection references, bind each agent to
    your published Analytics specialist, and inspect authentication and sharing.
-4. [Try it in Preview](../solutions/FabricMCSDemos/README.md#try-it-in-preview):
-   check analytics, briefing, report files, and a reviewed test email.
+4. Open **Revenue Cycle Briefing Agent** and
+   [try it in Preview](../solutions/FabricMCSDemos/README.md#try-it-in-preview):
+   check analytics, a payer-meeting briefing and `revenue-cycle-scorecard.html`.
+   Use the actual payer/period from verified results. Download and open the
+   HTML; reconcile every amount, rate, denominator and filter with Fabric.
+   Email testing is optional and requires separate review and explicit consent.
 
 **Importing can publish these packaged agents automatically.** Use the approved
 sandbox and inspect connections/sharing before inviting users. Keep
 **Invoker/User** authentication and explicit email review/confirmation.
-The original instructions, screenshots, packages, and reports are unchanged;
+The original skills, screenshots, packages, and sample reports are retained;
 the links above open the exact task rather than a generic reference page.
 
-These are **optional curated Studio experiences**, not a requirement to redesign
-the semantic model or build Power BI pages. Their agents use **Analytics only**;
-do not add them as extra tools to the two-specialist orchestrator. Follow their
-own configuration/test steps and keep each agent's identity and output clear.
+**The Revenue Cycle experience is required.** The bundle also imports Quality
+and Pharmacy; retain them as references, but their execution is not required.
+Inspect all imported agents' connections/sharing because import can publish
+them automatically. These packaged agents use **Analytics only**; do not add
+them as extra tools to the two-specialist orchestrator. No semantic-model
+redesign or Power BI report authoring is required.
+
+If report generation fails, the in-chat briefing is useful diagnostic evidence,
+but it does not complete this stage. Resolve the file/tool failure and retest;
+do not substitute an example report or invented data.
 
 ## Checkpoint and troubleshooting
 
 The saved orchestrator has exactly the intended two Fabric tools, correct
 descriptions and owner-approved authentication, and all three routes have been
 checked. A human has reconciled the in-chat briefing with source/tool evidence.
-Preview completes this required route; it is **not** evidence that any optional
-package, email action, Microsoft 365 channel or Cowork connection works.
+The Revenue Cycle Briefing Agent also produces a downloaded, human-reviewed
+HTML scorecard. Neither Studio run proves the required Cowork connection or
+deck generation; continue to Module 8. Email and Microsoft 365 publication
+remain separate optional checks.
 
 | Symptom | First check |
 |---|---|
@@ -192,4 +204,4 @@ package, email action, Microsoft 365 channel or Cowork connection works.
 collect the product documentation. The required orchestrator prompt and route
 tests are already on this page.
 
-[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Finish: cleanup](09-cleanup.md) | [Optional: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)
+[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Next required: Cowork](08-cowork-and-outcomes.md) | [Optional: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)

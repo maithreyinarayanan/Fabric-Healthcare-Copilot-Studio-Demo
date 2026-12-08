@@ -1,6 +1,9 @@
-# Quality briefing: the required builder demo
+# Quality briefing: reference scenario
 
-**Use after Modules 0-6 pass in your tenant.** Synthetic data only. Rehearse
+**Reference, not the required Revenue Cycle journey.** See the
+[Revenue Cycle builder runbook](REVENUE_CYCLE_BUILDER_RUNBOOK.md) for the
+required Studio and Cowork artifacts. Use this example after Modules 0-6 pass
+in your tenant. Synthetic data only. Rehearse
 with actual results and an operator-verified patient ID; do not reset a working
 backend to match a historic story. No email, channel or packaged report is needed.
 
