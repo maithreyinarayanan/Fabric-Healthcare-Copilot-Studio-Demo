@@ -4,22 +4,23 @@
 This page is for extra examples, administrator procedures, technical assets,
 and credits. You do not need to read every reference to complete the demo.
 
-## Optional packaged Copilot experiences
+## Required Revenue Cycle experiences and reference personas
 
 | Experience | Guide |
 |---|---|
-| Revenue Cycle, Quality, and Pharmacy Studio agents | [Solution onboarding, screenshots, and packages](../solutions/FabricMCSDemos/README.md) |
-| Cowork role skills and the Fabric IQ connection | [Leadership role plugins and walkthroughs](../cowork/README.md) |
+| Required Revenue Cycle Studio agent; Quality and Pharmacy references | [Solution onboarding, screenshots, and packages](../solutions/FabricMCSDemos/README.md) |
+| Required Revenue Cycle Cowork plugin and separate Fabric IQ/PowerPoint connection | [Leadership role plugins and walkthroughs](../cowork/README.md) |
 
-These are optional extensions, not prerequisites for the required Studio Preview
-briefing. Their guides, packages, skills and screenshots are retained. Required
-setup lives in Modules 0-6; detailed references live in `docs/reference`.
+**Studio and Cowork are both required.** Complete Modules 0-6 and 8, including
+the Revenue Cycle HTML scorecard and six-slide payer-meeting deck. The bundle
+includes Quality and Pharmacy; those personas remain references, not required
+runs. Module 7 channel publication and actual email sending remain optional.
 
 For the required route, start with the [builder learning path](../README.md#follow-the-demo).
 See [validation/release status](reference/VALIDATION.md),
 [layer-specific troubleshooting](reference/TROUBLESHOOTING.md),
 [cleanup](../lab-guide/09-cleanup.md) and the
-[Quality presentation runbook](scenarios/QUALITY_BUILDER_RUNBOOK.md).
+[Revenue Cycle presentation runbook](scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md).
 
 ## Detailed Fabric and setup references
 
@@ -42,6 +43,8 @@ See [validation/release status](reference/VALIDATION.md),
 |---|---|
 | Present a Fabric patient investigation | [Fabric executive runbook](scenarios/EXECUTIVE_DEMO_RUNBOOK.md) |
 | Present the two-specialist Studio experience | [Studio runbook](scenarios/TWO_SPECIALIST_DEMO_RUNBOOK.md) |
+| Present the required Revenue Cycle journey | [Scorecard and payer-meeting deck runbook](scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md) |
+| Explore a Quality reference scenario | [Quality briefing runbook](scenarios/QUALITY_BUILDER_RUNBOOK.md) |
 | Explore the source HLS and graph agents | [Fabric question library](scenarios/SAMPLE_QUESTIONS.md) |
 | Test specialist routing and unsupported-question boundaries | [Specialist questions](scenarios/TWO_SPECIALIST_QUESTIONS.md) |
 | Explain business value and scenario limits | [Provider use cases](scenarios/PROVIDER_USE_CASES.md), [readmission workflow](scenarios/POST_DISCHARGE_READMISSION_PREVENTION.md) |
@@ -67,7 +70,11 @@ implementation folders to follow the lab. Older architecture illustrations
 are retained under `images/architecture/reference`; they may include components
 outside the current demo.
 
-The current diagram is available as an
+The [interactive Revenue Cycle journey](https://maithreyinarayanan.github.io/Fabric-Healthcare-Copilot-Studio-Demo/)
+is published by GitHub Pages after merge to `main`. For local use, download the
+repository and open `site/index.html` with its neighboring files. Publication
+setup is documented in [site/README.md](../site/README.md).
+The matching static diagram is available as an
 [SVG image](images/architecture/healthcare-learning-path.svg) and an
 [editable Excalidraw source](images/architecture/healthcare-learning-path.excalidraw).
 

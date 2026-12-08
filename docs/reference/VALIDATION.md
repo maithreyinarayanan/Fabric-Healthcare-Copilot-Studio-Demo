@@ -13,7 +13,7 @@ until the required operator-run gates below pass.
 | Anonymous baseline access | Public API ZIP was a valid archive; 86 assets matched checkout hashes, including all 58 ontology exported parts. Original-owner ZIP/helper requests returned 404. These checks ran outside Fabric and predate the candidate changes |
 | Offline regression checks | `python -m unittest discover -s tests -v`: source resolution, asset failures, complete inventory/target guard, operation states, credential separation, required graph/path behavior and launcher failure propagation. No live credentials or tenant resources |
 | Product documentation | Current official references are linked in readiness/billing guides; tenant entitlements and current UI/API compatibility still need administrator confirmation |
-| Live candidate evidence | **Not supplied.** No successful candidate workspace deployment, ontology traversal, model refresh, Studio briefing or cleanup is asserted |
+| Live candidate evidence | **Not supplied.** No successful candidate workspace deployment, ontology traversal, model refresh, Studio scorecard, Cowork deck or cleanup is asserted |
 
 Fixed seeds/reference dates are useful fixtures, not proof of byte-for-byte data
 identity across unpinned library versions. Record the runtime and resolved
@@ -37,12 +37,17 @@ or unrecorded setup as a self-service pass.
 | Specialists | Published Analytics model-only and Relationship ontology-only; bounded, unsupported and denied-access tests under intended permissions | Not tested |
 | Studio Preview | Correct tools/identity; Analytics, Relationship and sequential mixed calls preserve exact entity/period/status; partial failures disclosed | Not tested |
 | Briefing | Human reconciles measures, units, grain, periods, filters, denominators and examples with evidence; no invented causes/actions | Not tested |
+| Revenue Cycle Studio package | Approved import, mapped Fabric/Outlook connections, compatible file skills, authentication and sharing reviewed for all imported agents; only Revenue Cycle execution required | Not tested |
+| Revenue Cycle HTML scorecard | Actual downloaded `revenue-cycle-scorecard.html` opens; payer, period, rates, denominators and amounts reconciled with governed Analytics results | Not tested |
+| Revenue Cycle Cowork | Revenue Cycle Leader enabled; separately authorized Fabric IQ and PowerPoint tools work under approved identity and funding | Not tested |
+| Payer-meeting deck | Actual PowerPoint opens with six slides; payer/period, trends, examples and review questions checked against evidence; discrepancies with Studio resolved | Not tested |
 | Recovery/negative cases | Missing/HTML source, denied access, failed/timeout child operation, partial graph and existing-workspace cases cannot produce a success claim; only approved disposable test targets | Not tested live |
 | Cleanup/retention | Owned resources reconciled; jobs/sharing stopped; retained storage, subscriptions and funding exposure reviewed; shared resources unaffected | Not tested |
 | Independent completion | Another builder completes the required path without private access, hard-coded source IDs or author repair | Not tested |
 
-Optional packages, email, Microsoft 365/Teams, Cowork, report authoring,
-incremental work and RTI each need a separate record. Passing Analytics-only
+Quality/Pharmacy reference runs, email, Microsoft 365/Teams, Power BI report
+authoring, incremental work and RTI each need a separate record if selected.
+Revenue Cycle Studio and Cowork are required gates above. Passing Analytics-only
 or a single smoke query cannot substitute for a failed required ontology path.
 
 ## Private run record

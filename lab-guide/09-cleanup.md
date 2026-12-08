@@ -17,13 +17,16 @@ extensions. Identify the owner of each and mark **demo-only**, **shared** or
 **unknown**. Resolve unknown ownership before removal.
 
 Include generated files, downloaded reports, embedded CSV/evidence JSON,
-Office documents, test emails, optional plugins/solutions and publications.
+Office documents, required Revenue Cycle plugins/solutions, and any optional
+test emails or channel publications.
 Keep only synthetic records and approved redacted validation evidence.
 
 For the required path, expect four lakehouses and their associated items,
 notebook/pipeline definitions, the model, ontology/graphs, inherited agents,
-your two manually created specialists and the Studio orchestrator. Actual
-inventory is authoritative; do not delete by a name prefix or a historic list.
+your two manually created specialists, the Studio orchestrator, all agents
+imported with the required solution, and the Cowork plugin/connections and
+generated artifacts. Actual inventory is authoritative; do not delete by a
+name prefix or a historic list.
 
 ## 2. Stop active work and narrow access
 
@@ -88,4 +91,4 @@ and starting a separately approved fresh disposable target, or scoped manual
 recovery after reviewing dependencies and changes. Neither requires bypassing
 guards or deleting unrelated resources. Reverify affected stages after recovery.
 
-[Back to required Studio endpoint](06-connect-copilot-studio.md) | [Overview](../README.md)
+[Back to required Cowork endpoint](08-cowork-and-outcomes.md) | [Overview](../README.md)
