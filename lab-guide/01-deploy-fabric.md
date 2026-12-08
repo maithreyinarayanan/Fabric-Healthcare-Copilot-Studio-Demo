@@ -1,207 +1,164 @@
-# Module 1: Fabric Quick Start
+# Module 1: Deploy and verify the Fabric foundation
 
-**Goal:** deploy and verify the Fabric foundation by importing **one launcher
-notebook**. You will inspect the generated ETL notebooks in Module 2, not set
-them up individually.
+**Required. Goal:** import one launcher into a dedicated empty workspace, deploy
+synthetic data and verify the actual results. This is a **deployment candidate,
+not yet end-to-end Fabric-verified**; use the [acceptance checklist](../docs/reference/VALIDATION.md).
 
 > [!WARNING]
-> **Use a new empty workspace, not a working demo or shared backend.**
-> If the foundation already exists, [skip to Module 2](02-explore-the-data-foundation.md).
-> Leave the launcher's **`allow_non_empty_workspace=False`** protection in place.
+> Do not run deployment against a working backend, disable the empty-workspace
+> safeguard, or rerun the whole notebook after a partial failure.
+> Existing-backend users [start with read-only exploration](02-explore-the-data-foundation.md).
 
-## Prerequisites
+## Before starting
 
-- A Microsoft Fabric workspace on an **active, approved Fabric F capacity**.
-  The source uses **F8 for a modest-scale deployment**; larger capacities provide more headroom for
-  faster deployment, concurrent users, and simultaneous Spark, Power BI, and
-  RTI workloads.
-- Workspace **Admin** or **Member** access.
-- A **new empty workspace**; after import, the launcher should be its only item.
-- Access from Fabric to this public GitHub repository.
+Complete [Module 0](00-prerequisites.md). Confirm your own tenant, active approved
+capacity, workspace Admin/Member deployment access, spending owner and permitted
+outbound GitHub/PyPI access. Only the imported launcher may be present.
 
-Check the [full prerequisites and licensing](00-prerequisites.md) before starting.
-**No local Python installation, repository clone, `.env` file, or GitHub token**
-is required for the default public-repository deployment.
+The pinned launcher package declares **Python 3.10-3.12**. Select a Fabric
+runtime in that range with your tenant administrator. The notebook refuses an
+unsupported Python version instead of forcing installation; a compatible Python
+version alone does not establish Fabric workload compatibility.
 
-## Deploy Fabric Core
+No local Python, clone, `.env`, private-repository access or GitHub token is
+required. No tenant resource is created from the GitHub settings page.
 
-### 1. Download and import the launcher
+<a id="deploy-fabric-core"></a>
 
-1. Open [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb) on GitHub and
-   select **Download raw file**. Save the **`.ipynb`**, not an HTML copy of the page.
-2. In [Microsoft Fabric](https://app.fabric.microsoft.com), open the **approved
-   empty workspace**. Confirm its name and assigned capacity with the owner.
-3. In the workspace toolbar, select **Import > Notebook > From this computer**
-   and choose the downloaded file. Labels can vary as Fabric rolls out updates.
-4. Open the imported **Healthcare_Launcher** notebook. **Do not select Run all yet.**
+## 1. Import the raw notebook
 
-![Microsoft Learn screenshot showing Import > Notebook > From this computer in the Fabric workspace toolbar](../docs/images/fabric-notebook-import.png)
+1. Open [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb) on the
+   **reviewed published branch or release**. Select **Download raw file**.
+2. In [Fabric](https://app.fabric.microsoft.com), open the approved disposable
+   workspace and confirm its tenant and capacity.
+3. Select **Import > Notebook > From this computer**, then the `.ipynb`.
+   Do not import a GitHub HTML page or the entire `workspace` directory.
+4. Open **Healthcare_Launcher**. Do not run it yet.
 
-*Reference screenshot: [Microsoft Learn, Import existing notebooks](https://learn.microsoft.com/fabric/data-engineering/how-to-use-notebook#import-existing-notebooks).
-This shows the import control, not this demo's workspace or a completed deployment.*
+![Microsoft Learn reference screenshot of the notebook import control](../docs/images/fabric-notebook-import.png)
 
-### 2. Review the configuration before running
+*Product reference, not this project's execution evidence:
+[Microsoft Learn notebook import](https://learn.microsoft.com/fabric/data-engineering/how-to-use-notebook#import-existing-notebooks).
+Actual controls can vary by tenant.*
 
-Find the code cell headed **CONFIGURATION — Edit these values**, after
-**CELL 1 — Install fabric-launcher**. Review it **before executing the notebook**;
-the first code cell installs a package, not the demo configuration.
+## 2. Review configuration and authorize the target
 
-For the core public-repository route, confirm these values:
+Find **CONFIGURATION - Edit these values** (the notebook may show a long dash),
+after the package-install cell. Copy the workspace ID from your intended
+workspace URL/settings into the configuration; keep that ID in your private
+run record, not a public issue or commit.
 
 ```python
-GITHUB_OWNER = "mnarayanan_microsoft"
+GITHUB_OWNER = "maithreyinarayanan"
 GITHUB_REPO = "Fabric-Healthcare-Copilot-Studio-Demo"
-GITHUB_BRANCH = "main"
-GITHUB_TOKEN = ""
+GITHUB_BRANCH = "main"          # Or the reviewed published branch/full commit
+GITHUB_TOKEN = ""              # Public sources: no GitHub token
+
+EXPECTED_WORKSPACE_ID = ""     # Fill in the approved target's workspace ID
+CONFIRM_NEW_WORKSPACE = False  # Set True AFTER target, costs and scope review
 
 GENERATE_DATA = True
 RUN_PIPELINE = True
-UPLOAD_KNOWLEDGE_DOCS = True
+UPLOAD_KNOWLEDGE_DOCS = False
+DEPLOY_REPORT = False
 DEPLOY_STREAMING = False
 ```
 
-Use **`main` only after the reviewed changes are published there**. Otherwise
-use the owner's reviewed, published branch. **Local worktree edits are not
-downloadable by Fabric.** The configuration output should identify the intended
-repository and branch.
+Use `main` only after your reviewed candidate is published there. When testing
+an unmerged candidate, download its notebook **and** use its published branch
+or commit here. Local changes are not downloadable from Fabric.
 
-The core path leaves **`DEPLOY_STREAMING = False`**. The
-[RTI walkthrough](../docs/optional/RTI_STREAMING_GUIDE.md) is a separate extension;
-do not change this flag on an existing backend to retrofit streaming.
+Before setting `CONFIRM_NEW_WORKSPACE=True`, confirm that this is the intended
+empty workspace and approve synthetic-only scope and billable work. The
+preflight matches the current notebook **by ID**, reads every inventory page,
+and stops if access/context is missing or any other item is present.
 
-### 3. Run from the top and follow the stages
+The package installs first; Cell 2 is a read-only source/target preflight before
+Fabric item deployment. It resolves your ref to one full commit; all later
+source downloads use that commit. Keep the logged revision for troubleshooting.
+Public deployment deliberately rejects a non-empty `GITHUB_TOKEN`.
 
-After confirming the **workspace**, **configuration**, and **cost approval**,
-select **Run all**. Run the launcher from the top so installation,
-configuration, and initialization occur before deployment. **Do not separately
-import or run all notebooks from the `workspace` folder.**
+## 3. Run from the top
 
-Use the **comment labels inside the cells** below, not the editor's visual cell
-position; the notebook also has an unnumbered configuration cell and Cell 8b.
+After review, use **Run all**. Follow the comment labels, not visual positions:
+there is an unnumbered configuration cell and Cell 8b.
 
-| Launcher cell labels | What happens |
-|---|---|
-| **Cell 1, CONFIGURATION, Cell 2** | Install the launcher, apply your settings, and initialize with the non-empty-workspace safeguard |
-| **Cells 3-5** | Download repository assets, deploy Fabric items, push notebook content, and upload reference documents |
-| **Cells 6-7** | Generate synthetic data and execute the full-load pipeline |
-| **Cells 8 and 8b** | Create/refresh the Direct Lake model and deploy its Power BI report |
-| **Cells 9-11** | Configure ontology/graph assets and inherited Fabric agents, including their source IDs |
-| **Cells 12-13** | Run the separate RTI setup only when streaming is enabled |
-| **Cell 14** | Organize the deployed workspace items into folders |
-
-The source reports approximately **45-75 minutes** for the complete initial
-deployment without streaming, with a clean run observed at about 60 minutes.
-These are **source observations, not a guarantee for this fork**; capacity
-availability, Spark session startup, and Fabric provisioning affect the total.
-
-The launcher downloads the repository, deploys the workspace artifacts,
-generates the synthetic data, runs the data pipeline, refreshes the semantic
-model, and configures the inherited Fabric AI experiences.
-
-> [!NOTE]
-> **The launcher deploys the Fabric foundation, not the complete Copilot journey.**
-> Configure the **two specialists and Studio orchestrator manually** in Modules
-> 5-6, then publish and continue through the curated leadership experiences.
-> Uploaded reference documents do **not** automatically become Studio knowledge.
-
-### Automatic deployment versus manual preparation
-
-| Item | Launcher behavior | What you do next |
+| Labels | Action | Evidence to inspect |
 |---|---|---|
-| **Semantic model** | **Cell 8** creates it from existing TMDL, patches bindings and attempts refresh | **Required:** inspect the model and manually configure AI schema/instructions in Module 3 |
-| **Prebuilt report** | **Cell 8b** attempts PBIX import and rebind | Inspect it if available; **building/customizing dashboards is optional** |
-| **Ontology, graph, inherited ontology agent** | **Cell 9** invokes the deployment helpers; **Cell 11** checks inherited agent status | **Required:** inspect actual bindings and a supported relationship path in Module 4 |
-| **Our Analytics and Relationship specialists** | Not created by this launcher | **Required manual work:** create/reuse, instruct, test, and publish both in Module 5 |
-| **Studio, Microsoft 365, Cowork** | Not configured by this launcher | Complete the integration, publishing, and curated role stages in order |
+| Cell 1 | Install pinned launcher on supported Python | Installed version/runtime; retain dependency output |
+| Configuration, Cell 2 | Resolve public source, check target, initialize | Correct immutable source and inventory containing only this notebook |
+| Cells 3-4 | Deploy item definitions and push notebook code | Successful operations and notebook source read-back |
+| Cell 5 | Upload reference files only if enabled | Optional; files do not automatically configure agent knowledge retrieval |
+| Cells 6-7 | Generate synthetic files, trigger the full-load pipeline | Actual generator run and the exact pipeline job/activity results |
+| Cell 8 | Bind/create the Direct Lake model and refresh | Correct Gold source and successful refresh |
+| Cell 8b | Import/rebind PBIX only if enabled | Optional report outcome, not proof of model correctness |
+| Cell 9 | Deploy definition-backed ontology, verify child graph/path, run graph notebook | Supported generation, actual bindings, successful data load/query and no omitted configured nodes |
+| Cells 10-11 | Bind inherited HLS sources and check ontology agent | Correct IDs and present inherited agents; query testing remains required |
+| Cells 12-13 | RTI only when enabled | Separate optional extension; leave off for the required route |
+| Cell 14 | Organize items and show inventory | Inventory is not end-to-end acceptance |
 
-## Confirm Success
+The staged library can include inactive RTI notebook/pipeline definitions even
+when streaming is off. The launcher no longer deletes items by name/prefix to
+hide them. It does not run those workloads or provision streaming capacity
+features with the flag off.
 
-### 4. Verify the results, not just the final message
+The launcher does **not** configure model Prep for AI, your two specialists,
+Studio, channels or Cowork. It never replaces an incompatible ontology or
+deletes an existing model/report to recover. A model that already exists is a
+reason to inspect the partial deployment, not permission to recreate it.
 
-| Check | Expected evidence |
+## 4. Verify the foundation
+
+Record evidence in an approved private run log. Do not accept a final printed
+message, HTTP 202, visible item or reference screenshot as proof of completion.
+
+| Required check | Expected result |
 |---|---|
-| **Pipeline** | The actual full-load run started by **Cell 7** succeeded; inspect its activity results |
-| **Gold tables** | `lh_gold_curated` contains populated tables such as `dim_patient`, `fact_encounter`, and `fact_claim` |
-| **Model — required** | `HealthcareDemoHLS` exists with the intended source binding and successful refresh; inspect its analytical definitions next |
-| **Report — optional check** | If using the prebuilt **Healthcare Analytics Dashboard**, confirm visuals contain data; report authoring is not a core lab task |
-| **Foundation agent** | Open **HealthcareHLSAgent** and ask `How many patients are there?` |
+| Generator | Actual child run succeeded; no ignored result-parsing exception |
+| Pipeline | The Cell 7-triggered `PL_Healthcare_Master` job and all required child activities succeeded |
+| Data | Four lakehouses; populated Gold `dim_patient`, `fact_encounter`, `fact_claim` and remaining required tables; check keys/grain |
+| Model | `HealthcareDemoHLS` points to your Gold source, refreshed successfully and produces trusted measure results |
+| Ontology | Stored definition/bindings are correct for your workspace; supported child graph has populated Patient nodes and a real Patient/Encounter/Provider path |
+| Graph notebook | All configured nodes passed; successful data readiness and count/path queries |
+| Foundation agent | Ask `HealthcareHLSAgent`: `How many patients are there?`; compare with source/model evidence |
 
-With the **unchanged default generator**, a successful **full load**, and **no
-incremental batches or custom filters**, the agent should return **10,000
-patients**. Different data settings change that count; do not rebuild a working
-workspace merely to match the example.
+The unchanged initial generator uses **10,000 patients**, seed **42** and
+reference date **2026-11-07**. The window ends at that reference date, not today.
+Record dependency versions too: fixed seeds alone do not ensure identical data
+across library versions. Custom settings, SCD versions, filters and incremental
+runs change comparisons; count the declared patient grain, not arbitrary rows.
 
-This smoke test uses the **inherited combined HLS agent**, not the
-semantic-model-only specialist configured in Module 5. For source example prompts, use
-[`SAMPLE_QUESTIONS.md`](../docs/scenarios/SAMPLE_QUESTIONS.md).
+Inherited **HealthcareHLSAgent** and **HealthcareOntologyAgent** are not the
+Analytics and Relationship specialists created in Module 5. Their presence does
+not prove those later agents work.
 
-### If a run fails
+## If anything fails
 
-**Stop at the first failed cell or activity and retain its error output.**
-A partial deployment may already have created items. Do not blindly rerun the
-whole launcher or disable the empty-workspace protection to get past a failure.
+Stop at the **first failed cell/activity**. Preserve its sanitized error,
+operation/job ID privately, HTTP status, destination service and source revision.
+Do not paste bearer tokens, Authorization headers or a full unredacted notebook.
 
-| Symptom | First check |
+| Symptom | Safe next check |
 |---|---|
-| **File will not import as a notebook** | Download the raw **`.ipynb`**, not the GitHub HTML page |
-| **Non-empty-workspace warning** | Confirm you chose the authorized empty workspace; existing-backend users skip deployment |
-| **Package installation or permission error** | Read **Cell 1** output and verify runtime/network or workspace access with the owner; do not paste unreviewed install workarounds |
-| **Pipeline or model failure** | Inspect **Cell 7** and the first failed pipeline activity, then **Cell 8** and model source/refresh |
-| **Report-only problem** | Inspect **Cell 8b** and report binding; do not rebuild dashboards to satisfy the core AI path. Have the owner verify that all required deployment stages completed |
+| GitHub 404 / download denied | Public owner, published ref/path and network; no PAT needed |
+| GitHub 403/429 or HTML instead of code | Rate-limit/response headers, proxy/outbound policy and content type |
+| Fabric token or access failure | Intended Microsoft tenant/account, workspace/item roles and service settings |
+| Preflight cannot inspect inventory | Fix read access/context; never proceed with an unknown target |
+| Generator/pipeline failure | Inspect actual child run and first failed activity/lakehouse binding |
+| Model refresh failure | Inspect Cell 8 source/refresh job; do not delete the model |
+| Ontology generation/path failure | Tenant feature/API compatibility, bindings and actual queries; do not migrate/recreate to force success |
+| Report-only issue | Skip the optional exercise only after required model checks pass |
 
-Recovery of a partially deployed workspace should be agreed with its owner,
-not handled by deleting shared items or bypassing safeguards.
+Use the [layer-specific troubleshooting guide](../docs/reference/TROUBLESHOOTING.md)
+and [safe recovery/cleanup](09-cleanup.md). Your own workspace/tenant
+administrator handles access and recovery; original-author assistance is not a
+setup prerequisite.
 
-## Common Configuration
+The [YAML](../deployment.yaml) is advanced artifact configuration, **not an
+equivalent end-to-end route**. It does not implement these preflight, ETL,
+binding, ontology and verification steps by itself.
 
-Keep the core defaults unless the owner has selected a different route. The
-table explains the settings shown above.
+**Checkpoint:** all required foundation evidence is present. If blocked, record
+the gap and do not claim a full deployment.
 
-| Setting | Default | Use it to |
-|---|---|---|
-| `GITHUB_OWNER` | `mnarayanan_microsoft` | Deploy from a fork or another owner |
-| `GITHUB_REPO` | `Fabric-Healthcare-Copilot-Studio-Demo` | Select a different repository |
-| `GITHUB_BRANCH` | `main` | Test a feature or release branch |
-| `GENERATE_DATA` | `True` | Generate a fresh synthetic dataset |
-| `RUN_PIPELINE` | `True` | Run the full Bronze-to-Gold pipeline |
-| `UPLOAD_KNOWLEDGE_DOCS` | `True` | Upload healthcare knowledge documents |
-| `DEPLOY_STREAMING` | `False` | Add the optional RTI experience |
-
-The optional [deployment YAML](../deployment.yaml) has separate source settings;
-check those too if using that entry point. Keep `GITHUB_TOKEN` empty for the
-public repository and never commit credentials.
-
-If GitHub is blocked by your network, fork or mirror the repository to an
-approved location and update the repository settings in the launcher.
-
-> [!WARNING]
-> **Do not rerun deployment on an existing backend to change streaming.**
-> The inherited non-streaming path can delete existing RTI items. Do not enable
-> a non-empty-workspace override to reuse a working backend.
-
-## Repeatable Demo Data
-
-The default data contract uses seed `42` and reference date `2026-11-07`.
-Every clean deployment from the same repository version therefore starts with
-the same patients, dates, measures, and documented demo stories.
-
-Incremental pipeline runs create deterministic numbered daily batches. Two
-deployments that run the same number of batches receive the same sequence of
-changes. Pending files remain under `Files/incremental/` and are reused after a
-retry if Silver or Gold fails. Only after the full Bronze-to-Gold chain succeeds
-are completed batches moved to `Files/processed/`. IDs continue across batches,
-and a later full rebuild replays the retained incremental history.
-
-
-## Continue the walkthrough
-
-**Already have the foundation?** Skip deployment. Confirm the curated data,
-`HealthcareDemoHLS`, and `Healthcare_Demo_Ontology_HLS` with their owners, then
-continue without regenerating data, connecting Git, or migrating an ontology.
-
-**Checkpoint:** populated Gold tables, a deployed/refreshed model, ontology/graph
-deployment results to inspect, and a verified foundation-agent result.
-The dashboard-authoring and RTI extensions are not required. For failures, inspect the first failed activity in
-`PL_Healthcare_Master`; resolve source/model access before proceeding.
-
-[Previous: prerequisites](00-prerequisites.md) | [Next: data foundation](02-explore-the-data-foundation.md)
+[Previous: readiness](00-prerequisites.md) | [Next: explore notebooks and data](02-explore-the-data-foundation.md) | [Cleanup](09-cleanup.md)

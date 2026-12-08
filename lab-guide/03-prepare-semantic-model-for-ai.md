@@ -7,8 +7,8 @@ before creating the Analytics specialist.
 > [!IMPORTANT]
 > **You do not build a semantic model or dashboard from scratch in this path.**
 > Launcher **Cell 8** creates the Direct Lake model from the repository's TMDL,
-> patches its source binding, and attempts refresh. **Cell 8b** imports/rebinds
-> the prebuilt report. Inspect the actual results; a final notebook message
+> patches its source binding, and requires refresh success. Optional **Cell 8b**
+> imports/rebinds the prebuilt report only with `DEPLOY_REPORT=True`. Inspect the actual results; a final notebook message
 > alone does not establish success.
 
 ## 1. Inspect the deployed model
@@ -200,8 +200,8 @@ REVIEW CONTEXT
 > generation. Fix model interpretation here; configure the agent's response
 > behavior and supported role later in Module 5.
 
-Do not rerun launcher **Cell 8** to apply AI instructions: its existing-model
-path deletes/recreates the model and can discard manual preparation.
+Do not rerun launcher **Cell 8** to apply AI instructions: it refuses an existing
+model rather than deleting/recreating it and discarding manual preparation.
 Use approved model editing, not redeployment of a working foundation.
 
 ## 4. Prepare the acceptance questions

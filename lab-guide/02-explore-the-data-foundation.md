@@ -4,6 +4,22 @@
 You need a deployed or existing foundation from [Module 1](01-deploy-fabric.md).
 This is an inspection exercise; do not rerun ETL to read it.
 
+```mermaid
+flowchart LR
+    G[Synthetic generator] --> C[CSV files]
+    C --> B[Bronze raw]
+    B --> S[Silver Stage: clean]
+    S --> O[Silver ODS: enrich]
+    O --> D[Gold: dimensions and facts]
+    D --> M[Semantic model: measures]
+    D --> R[Ontology: supported relationships]
+```
+
+*Data-lineage illustration, not run evidence.* Follow the same synthetic
+patient/encounter identifiers across the inspected layers, checking fact grain
+and current versus historical dimension versions. Relationship paths do not
+calculate the semantic model's governed metric denominators.
+
 ## 1. Locate the four lakehouses
 
 In the Fabric workspace, open each lakehouse's **Tables** area.

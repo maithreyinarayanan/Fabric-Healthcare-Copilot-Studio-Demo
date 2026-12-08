@@ -1,5 +1,11 @@
 # Fabric MCS Demos: solution onboarding
 
+**Optional extension.** The required builder route ends with a
+[reviewed in-chat Studio briefing](../../lab-guide/06-connect-copilot-studio.md).
+These packages add import, file-tool and optional email dependencies; they are
+not needed for that endpoint. Apply their separate validation and
+[cleanup](../../lab-guide/09-cleanup.md) checks.
+
 The idea here is to let the Fabric data agent do the heavy lifting: query the
 semantic model and return governed analytics. Copilot Studio then uses those
 results to do something useful, like prepare a leadership briefing, create a

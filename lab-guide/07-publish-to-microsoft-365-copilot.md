@@ -1,12 +1,12 @@
 # Module 7: Publish to Microsoft 365 Copilot
 
-**Goal:** use the approved Studio agent as an intended consumer, not only in
+**Optional extension. Goal:** use the approved Studio agent as an intended consumer, not only in
 maker Preview. Complete the three routing checks in [Module 6](06-connect-copilot-studio.md).
 Confirm [consumer licensing, app policies, and access](00-prerequisites.md#3-check-microsoft-365-and-cowork-readiness).
 
 **Integration comes first:** both Fabric specialists are published, the
-orchestrator's three Studio routes have passed, and the curated Studio
-leadership setup has been tested. This module changes **availability to users**,
+orchestrator's three Studio routes have passed. A packaged leadership agent
+is a separate optional route. This module changes **availability to users**,
 not model readiness or tool routing.
 
 ## 1. Enable the approved channel
@@ -62,4 +62,4 @@ instructions to fix an installation or licensing problem.
 See [Microsoft's tool-based publishing instructions](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool#step-10-publish-your-agent)
 and the [Studio troubleshooting reference](../docs/reference/COPILOT_STUDIO_SETUP_GUIDE.md#troubleshooting).
 
-[Previous: tested Studio integration](06-connect-copilot-studio.md) | [Next: Cowork, Fabric IQ, and the final outcome](08-cowork-and-outcomes.md)
+[Required path completed in Studio](06-connect-copilot-studio.md) | [Optional: Cowork](08-cowork-and-outcomes.md) | [Cleanup](09-cleanup.md)

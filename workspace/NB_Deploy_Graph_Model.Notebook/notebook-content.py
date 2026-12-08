@@ -15,7 +15,7 @@
 # - You need to diagnose why specific entity types fail in the graph
 # 
 # **Prerequisites:**
-# - Ontology has been deployed (Cell 10a / `05_deploy_ontology.py`)
+# - Ontology has been deployed by launcher Cell 9
 # - Gold lakehouse tables exist in `lh_gold_curated`
 # - Default lakehouse is set to `lh_gold_curated`
 # 
@@ -24,7 +24,7 @@
 # 2. Validates bindings against actual Delta table schemas
 # 3. Builds a 5-part graph definition
 # 4. Per-node validation: tests each node individually to find failures
-# 5. Deploys the graph (excluding any bad nodes)
+# 5. Deploys the graph only if every configured node passed validation
 # 6. Waits for data load and runs a smoke test
 
 # METADATA **{"language":"python"}**
@@ -44,9 +44,22 @@ print("=" * 60)
 # -- Config -----------------------------------------------------------
 ONTOLOGY_NAME = "Healthcare_Demo_Ontology_HLS"
 GRAPH_MODEL_NAME = "Healthcare_Demo_Graph"
-GITHUB_OWNER = "rasgiza"
-GITHUB_REPO = "Fabric-Payer-Provider-HealthCare-Demo"
+GITHUB_OWNER = "maithreyinarayanan"
+GITHUB_REPO = "Fabric-Healthcare-Copilot-Studio-Demo"
 GITHUB_BRANCH = "main"
+
+if not re.fullmatch(r"[0-9a-f]{40}", GITHUB_BRANCH):
+    from urllib.parse import quote
+
+    source_response = requests.get(
+        f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/commits/{quote(GITHUB_BRANCH, safe='')}",
+        timeout=60,
+    )
+    source_response.raise_for_status()
+    GITHUB_BRANCH = source_response.json()["sha"]
+    if not re.fullmatch(r"[0-9a-f]{40}", GITHUB_BRANCH):
+        raise RuntimeError("GitHub did not return an immutable source revision")
+print(f"  Source: {GITHUB_OWNER}/{GITHUB_REPO}@{GITHUB_BRANCH}")
 
 # -- Auth & Discovery -------------------------------------------------
 from notebookutils import mssparkutils
@@ -93,7 +106,7 @@ if not ont_dir:
     import tempfile
     print(f"  Ontology not found locally -- downloading from GitHub...")
     raw_base = f"https://raw.githubusercontent.com/{GITHUB_OWNER}/{GITHUB_REPO}/{GITHUB_BRANCH}/ontology/{ONTOLOGY_NAME}"
-    r_manifest = requests.get(f"{raw_base}/manifest.json")
+    r_manifest = requests.get(f"{raw_base}/manifest.json", timeout=120)
     r_manifest.raise_for_status()
     manifest = r_manifest.json()
     ont_dir = tempfile.mkdtemp(prefix="ontology_")
@@ -101,7 +114,7 @@ if not ont_dir:
         json.dump(manifest, mf, indent=2)
     for part_info in manifest.get("exportedParts", []):
         part_path = part_info["path"]
-        r_part = requests.get(f"{raw_base}/{part_path}")
+        r_part = requests.get(f"{raw_base}/{part_path}", timeout=120)
         r_part.raise_for_status()
         dest = os.path.join(ont_dir, part_path.replace("/", os.sep))
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -248,13 +261,14 @@ def _get_table_cols(tbl_name):
 _sample_tbl = next((e["table"] for e in entities.values() if e.get("table")), None)
 _can_validate = _get_table_cols(_sample_tbl) is not None if _sample_tbl else False
 if not _can_validate:
-    print("  [INFO] Table schemas not accessible (no default lakehouse context)")
-    print("         Skipping column validation -- property consistency still checked")
+    raise RuntimeError("Cannot read Gold table schemas; bindings cannot be verified")
 
 for eid, e in entities.items():
     if not e["table"]:
         continue
-    actual = _get_table_cols(e["table"]) if _can_validate else None
+    actual = _get_table_cols(e["table"])
+    if actual is None:
+        val_errors.append(f"{e['name']}: table {e['table']} is not accessible")
 
     # Check every bound column exists (only if table is accessible)
     if actual is not None:
@@ -295,8 +309,7 @@ if val_errors:
     for ve in val_errors:
         print(f"    {ve}")
     print()
-    print("  NOTE: The graph will be deployed excluding problematic nodes.")
-    print("  Fix the ontology bindings and re-run to get a full graph.")
+    raise RuntimeError("Graph bindings failed validation; no graph definition was pushed")
 else:
     print("  [OK] All bindings verified against table schemas")
 
@@ -487,6 +500,7 @@ if _err:
     print("  *** CROSS-REFERENCE ERRORS ***")
     for e in _err:
         print(f"    {e}")
+    raise RuntimeError("Graph definition cross-references are invalid")
 else:
     print("  [OK] All cross-references valid")
 
@@ -527,21 +541,21 @@ print("=" * 60)
 def _wait_lro(response, label, timeout=120):
     loc = response.headers.get("Location")
     if not loc:
-        time.sleep(10)
-        return True
+        raise RuntimeError(f"{label}: asynchronous response has no Location")
     start = time.time()
     retry = int(response.headers.get("Retry-After", 5))
     while time.time() - start < timeout:
         time.sleep(retry)
         t = mssparkutils.credentials.getToken("pbi")
         h = {"Authorization": f"Bearer {t}", "Content-Type": "application/json"}
-        r = requests.get(loc, headers=h)
+        r = requests.get(loc, headers=h, timeout=120)
+        r.raise_for_status()
         if r.status_code == 200:
             body = r.json()
             status = body.get("status", "")
-            if status == "Succeeded":
+            if status in ("Succeeded", "Completed"):
                 return True
-            if status in ("Failed", "Cancelled"):
+            if status in ("Failed", "Cancelled", "Canceled"):
                 err = body.get("error", {})
                 print(f"    [{label}] {status}: "
                       f"{err.get('errorCode', err.get('code', ''))} "
@@ -601,7 +615,8 @@ if not gm_id:
     if cr.status_code in (200, 201):
         gm_id = cr.json().get("id")
     elif cr.status_code == 202:
-        _wait_lro(cr, "create")
+        if not _wait_lro(cr, "create"):
+            raise RuntimeError("Graph creation did not complete successfully")
         time.sleep(3)
         r2 = requests.get(GM_API, headers=headers)
         for g in r2.json().get("value", []):
@@ -748,13 +763,14 @@ if bad_nodes:
         print(f"    {fn}:")
         for fr in frs:
             print(f"      - {fr}")
+    raise RuntimeError("Configured graph nodes failed validation; refusing a silently reduced graph")
 
 # METADATA **{"language":"python"}**
 
 # CELL **{"language":"python"}**
 
 # ============================================================================
-# CELL 5 -- Deploy Full Graph (auto-exclude bad nodes)
+# CELL 5 -- Deploy Full Graph
 # ============================================================================
 
 print("=" * 60)
@@ -764,40 +780,8 @@ print("=" * 60)
 token = mssparkutils.credentials.getToken("pbi")
 headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
-# Rebuild definition excluding bad nodes
-if bad_nodes:
-    bad_aliases = {f"{n}_nodeType" for n in bad_nodes}
-    filt_nt = [nt for nt in node_types if nt["alias"] not in bad_aliases]
-    filt_ntbl = [ntbl for ntbl in node_tables if ntbl["nodeTypeAlias"] not in bad_aliases]
-    filt_et = [et for et in edge_types
-               if et["sourceNodeType"]["alias"] not in bad_aliases
-               and et["destinationNodeType"]["alias"] not in bad_aliases]
-    filt_etbl = [etbl for etbl in edge_tables
-                 if etbl["edgeTypeAlias"] in {et["alias"] for et in filt_et}]
-    used_ds = ({ntbl["dataSourceName"] for ntbl in filt_ntbl}
-               | {etbl["dataSourceName"] for etbl in filt_etbl})
-    filt_ds = {"dataSources": [ds for ds in data_sources["dataSources"]
-                               if ds["name"] in used_ds]}
-    filt_pos = {a: positions[a] for a in positions if a not in bad_aliases}
-    filt_styles = {a: styles[a] for a in styles
-                   if a in ({nt["alias"] for nt in filt_nt} | {et["alias"] for et in filt_et})}
-    filt_styling = {"schemaVersion": "1.0.0", "modelLayout": {
-        "positions": filt_pos, "styles": filt_styles,
-        "pan": {"x": 0, "y": 0}, "zoomLevel": 1}}
-    filt_gt = {"schemaVersion": "1.0.0", "nodeTypes": filt_nt, "edgeTypes": filt_et}
-    filt_gd = {"schemaVersion": "1.0.0", "nodeTables": filt_ntbl, "edgeTables": filt_etbl}
-    deploy_parts = [
-        encode_part("graphType.json", filt_gt),
-        encode_part("graphDefinition.json", filt_gd),
-        encode_part("dataSources.json", filt_ds),
-        encode_part("stylingConfiguration.json", filt_styling),
-        encode_part(".platform", platform),
-    ]
-    print(f"  Rebuilt excluding {bad_nodes}: "
-          f"{len(filt_nt)} nodes, {len(filt_et)} edges")
-else:
-    deploy_parts = gm_parts
-    print(f"  Full graph: {len(node_types)} nodes, {len(edge_types)} edges")
+deploy_parts = gm_parts
+print(f"  Full graph: {len(node_types)} nodes, {len(edge_types)} edges")
 
 body = {"definition": {"format": "json", "parts": deploy_parts}}
 gm_success = False
@@ -860,20 +844,22 @@ if gm_id and gm_success:
     for poll in range(60):
         token = mssparkutils.credentials.getToken("pbi")
         headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-        r = requests.get(f"{GM_API}/{gm_id}", headers=headers)
+        r = requests.get(f"{GM_API}/{gm_id}", headers=headers, timeout=120)
+        r.raise_for_status()
         if r.status_code == 200:
             props = r.json().get("properties", {})
             readiness = props.get("queryReadiness", "")
             status = (props.get("lastDataLoadingStatus") or {}).get("status", "")
+            if status == "Failed":
+                raise RuntimeError("Graph data load failed; inspect the job in Fabric")
             if readiness == "Full" or status == "Completed":
                 print(f"  [OK] Data loaded (queryReadiness={readiness})")
-                break
-            if status == "Failed":
-                print("  [WARN] Data load failed -- check Fabric UI")
                 break
             if poll % 6 == 0:
                 print(f"    readiness={readiness}, status={status}...")
         time.sleep(5)
+    else:
+        raise TimeoutError("Graph data did not become ready")
 
     # Smoke test: GQL query
     print()
@@ -886,41 +872,34 @@ if gm_id and gm_success:
         ("Patient count", "MATCH (p:Patient) RETURN COUNT(p) AS cnt;"),
         ("Provider count", "MATCH (p:Provider) RETURN COUNT(p) AS cnt;"),
         ("Edge count", "MATCH ()-[r]->() RETURN COUNT(r) AS cnt;"),
+        ("Required path count", "MATCH (p:Patient)<-[:involves]-(e:Encounter)-[:treatedBy]->(v:Provider) RETURN COUNT(e) AS cnt;"),
     ]
     for label, gql in queries:
-        r = requests.post(query_url, headers=headers, json={"query": gql})
+        r = requests.post(query_url, headers=headers, json={"query": gql}, timeout=120)
+        r.raise_for_status()
         if r.status_code == 200:
             result = r.json()
             if result.get("status", {}).get("code") == "00000":
                 data = result.get("result", {}).get("data", [])
                 cnt = data[0].get("cnt", "?") if data else "?"
+                if not isinstance(cnt, (int, float)) or cnt <= 0:
+                    raise RuntimeError(f"{label} returned no populated evidence")
                 print(f"    {label:20s}: {cnt}")
             else:
                 desc = result.get("status", {}).get("description", "")
-                print(f"    {label:20s}: query error -- {desc[:100]}")
+                raise RuntimeError(f"{label}: query error -- {desc[:100]}")
         else:
-            print(f"    {label:20s}: HTTP {r.status_code}")
+            raise RuntimeError(f"{label}: unexpected HTTP {r.status_code}")
 
 # -- Summary --
 print()
 print("=" * 60)
 graph_status = "[OK]" if gm_success else "[FAIL]"
 total_nodes = len(good_nodes)
-total_edges = len(edge_types) if not bad_nodes else len([
-    et for et in edge_types
-    if et["sourceNodeType"]["alias"].replace("_nodeType", "") not in bad_nodes
-    and et["destinationNodeType"]["alias"].replace("_nodeType", "") not in bad_nodes
-])
+total_edges = len(edge_types)
 print(f"  GRAPH:  {GRAPH_MODEL_NAME:<40} {graph_status}")
 print(f"  NODES:  {total_nodes}/{len(node_types)} passed validation")
 print(f"  EDGES:  {total_edges} deployed")
-if bad_nodes:
-    print(f"  EXCLUDED: {bad_nodes}")
-    print()
-    print("  To fix excluded nodes:")
-    print("    1. Check the ontology bindings match actual table columns")
-    print("    2. Re-deploy ontology (Cell 10a in Healthcare_Launcher)")
-    print("    3. Re-run this notebook")
 print("=" * 60)
 
 if not gm_success:

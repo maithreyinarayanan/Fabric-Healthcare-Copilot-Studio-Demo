@@ -1,11 +1,12 @@
 # Module 8: Cowork, Fabric IQ, and the final outcome
 
-**Goal:** take the same prepared analytical foundation into a leadership
+**Optional extension. Goal:** take the same prepared analytical foundation into a leadership
 workflow, produce a reviewed artifact, and explain what the full demo achieved.
 
-**Before this stage:** model/ontology readiness, both published specialists,
-tested Studio integration and leadership agents, and the intended-user
-Microsoft 365 check are complete. Confirm
+**Before this stage:** the prepared model and published Analytics specialist
+work. This route uses its own Fabric IQ connection; a Studio package,
+Relationship specialist or published Studio channel is not a prerequisite.
+Confirm
 [Cowork licensing, access, funding, and tools](00-prerequisites.md#3-check-microsoft-365-and-cowork-readiness)
 separately.
 
@@ -47,6 +48,9 @@ Cowork role plugins are not Studio tools.
 Return to the opening Quality example, or use the corresponding Revenue Cycle
 or Pharmacy scenario. Explain the progression:
 
+Show only stages you separately tested. Studio, Relationship and channel
+publication in this architecture story are not implied by a Cowork-only run.
+
 | Stage | What the audience should see |
 |---|---|
 | **Fabric foundation** | Synthetic domains become curated tables and a reusable analytical model |
@@ -78,9 +82,9 @@ correct and retest the relevant layer before presenting it as complete.
 
 ## What you've achieved
 
-**One prepared healthcare data foundation, two clearly scoped Fabric
-specialists, tested Copilot Studio integration, approved Microsoft 365 access,
-and a reviewed role-specific output in Cowork.**
+**The prepared analytical foundation has supported a reviewed role-specific
+output through Cowork's own authorized connection.** Claim only the Studio,
+Relationship and channel stages you separately tested.
 
 The purpose is to show **how governed data becomes explainable, reusable
 leadership evidence across different experiences**. It is not to spend the lab
@@ -93,4 +97,4 @@ suggest that every interface shares one runtime or permission grant.
 Production integration, governance, and clinical validation remain separate
 organization-owned work.
 
-[Previous: Microsoft 365 publishing](07-publish-to-microsoft-365-copilot.md) | [Original Cowork guide](../cowork/README.md) | [Back to overview](../README.md)
+[Original Cowork guide](../cowork/README.md) | [Cleanup](09-cleanup.md) | [Back to overview](../README.md)

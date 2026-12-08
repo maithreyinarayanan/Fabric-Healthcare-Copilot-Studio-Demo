@@ -4,16 +4,22 @@
 This page is for extra examples, administrator procedures, technical assets,
 and credits. You do not need to read every reference to complete the demo.
 
-## Core Copilot experiences
+## Optional packaged Copilot experiences
 
 | Experience | Guide |
 |---|---|
 | Revenue Cycle, Quality, and Pharmacy Studio agents | [Solution onboarding, screenshots, and packages](../solutions/FabricMCSDemos/README.md) |
 | Cowork role skills and the Fabric IQ connection | [Leadership role plugins and walkthroughs](../cowork/README.md) |
 
-These are core stages of the demo. Their guides, packages, skills, and
-screenshots are retained. Full configuration references live in `docs/reference`;
-required setup is included directly in the lab.
+These are optional extensions, not prerequisites for the required Studio Preview
+briefing. Their guides, packages, skills and screenshots are retained. Required
+setup lives in Modules 0-6; detailed references live in `docs/reference`.
+
+For the required route, start with the [builder learning path](../README.md#follow-the-demo).
+See [validation/release status](reference/VALIDATION.md),
+[layer-specific troubleshooting](reference/TROUBLESHOOTING.md),
+[cleanup](../lab-guide/09-cleanup.md) and the
+[Quality presentation runbook](scenarios/QUALITY_BUILDER_RUNBOOK.md).
 
 ## Detailed Fabric and setup references
 
@@ -46,7 +52,7 @@ required setup is included directly in the lab.
 
 | Location | Purpose |
 |---|---|
-| [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb), [`deployment.yaml`](../deployment.yaml) | Empty-workspace deployment entry points |
+| [`Healthcare_Launcher.ipynb`](../Healthcare_Launcher.ipynb), [`deployment.yaml`](../deployment.yaml) | Customer launcher; YAML is advanced artifact configuration, not equivalent end-to-end deployment |
 | [`workspace`](../workspace) | Fabric notebooks, pipelines, lakehouses, semantic model, reports, and inherited agents |
 | [`ontology`](../ontology), [`data_agents`](../data_agents) | Foundation ontology/agent definitions consumed by deployment helpers |
 | [`scripts`](../scripts), [`maintenance`](../scripts/maintenance) | Deployment helpers and less frequently used diagnostic/export tools |
@@ -67,9 +73,9 @@ The current diagram is available as an
 
 ## Setup screenshot coverage
 
-The [Fabric Quick Start](../lab-guide/01-deploy-fabric.md#1-download-and-import-the-launcher)
+The [Fabric Quick Start](../lab-guide/01-deploy-fabric.md#1-import-the-raw-notebook)
 includes an attributed **Microsoft Learn import screenshot**. The README also
-previews the existing **Quality Agent report**. Module 3 adds an attributed
+links the existing **Quality Agent report examples**. Module 3 adds an attributed
 **Prep data for AI** reference screenshot. Original agent-source selection,
 Studio, and Cowork screenshots remain with their corresponding setup steps.
 
@@ -84,6 +90,7 @@ do not substitute mock UI or use a generated image as deployment evidence.
 | **Saved HealthcareDemoHLS AI schema/instructions** | Model readiness walkthrough | The actual approved healthcare selections and saved model guidance, not the generic reference screenshot |
 | **Successful full-load run and activity details** | Quick Start, verification | The real Cell 7 pipeline succeeded, not just a final printed message |
 | **Populated Gold tables and deployed items** | Data foundation walkthrough | Where the four lakehouses, model, report, and agents appear after setup |
+| **Graph traversal and Studio tool calls** | Modules 4-6 and Quality runbook | Required path, exact entity/filter handoff and a human-reviewed briefing |
 
 Crop to the relevant controls. **Redact tenant/account details, workspace IDs,
 subscription/billing identifiers, and any credentials**; use only synthetic

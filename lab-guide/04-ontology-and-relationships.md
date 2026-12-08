@@ -14,7 +14,7 @@ Use the foundation inspected in Modules 2-3 and work with the ontology owner.
 | Item | Actual setup path in this checkout |
 |---|---|
 | **`Healthcare_Demo_Ontology_HLS`** | Launcher **Cell 9** calls `scripts/deploy_ontology_agent.py` to create/configure the definition-backed ontology |
-| **`Healthcare_Demo_Graph`** | Cell 9 invokes **`NB_Deploy_Graph_Model`** to configure bindings, deploy/populate the graph, and attempt smoke tests |
+| **Ontology child graph / standalone `Healthcare_Demo_Graph` fallback** | Cell 9 invokes **`NB_Deploy_Graph_Model`**; inspect the actual selected graph name/ID, bindings, data load and queries rather than assume a separate named item exists |
 | **`HealthcareOntologyAgent`** | Created by Cell 9 when **`DEPLOY_ONTOLOGY_AGENT=True`**; Cell 11 checks status |
 | **Our two specialists** | **Manual in Module 5:** `HealthcareAnalyticsAgent` and `HealthcareRelationshipAgent` are not those inherited agents |
 | **Model Prep for AI** | **Manual in Module 3:** a model's existence does not establish its saved AI schema/instructions |
@@ -103,6 +103,11 @@ Examples do not establish the denominator of an aggregate. Linked records do
 not establish causation or support a clinical recommendation.
 
 ## 3. Handle version or binding gaps safely
+
+This candidate's helper refuses to replace an incompatible existing ontology,
+requires tracked refresh completion and queries a Patient/Encounter/Provider
+path. Those checks must still pass in your tenant; product generations and
+APIs are not guaranteed compatible by the repository.
 
 If the ontology is missing, unsupported in the picker, or reports a newer
 version, stop and confirm access/version with its owner. Do not migrate it,

@@ -1,7 +1,7 @@
 """Deploy the healthcare ontology and its Fabric data agent.
 
-An Ontology item's ``generation`` is fixed when the item is created and cannot be
-changed afterwards:
+This deployer targets the inherited generation-1 definition format. Its
+compatibility with the customer's current tenant must be verified:
 
 * Creating the item **with** the legacy entity-type JSON definition yields
   ``generation = 1``, and the parts are stored.
@@ -9,9 +9,9 @@ changed afterwards:
   experience"), after which legacy parts sent to ``updateDefinition`` are
   accepted, reported as successful, and silently discarded.
 
-Only a generation-1 ontology exposes the child graph model that a Fabric data
-agent queries, so this module always creates the item with its definition and
-asserts the resulting generation.
+The implementation expects that format to expose a child graph model. It
+asserts the resulting generation rather than migrating an existing item or
+assuming every ontology experience has the same behavior.
 
 The deployment sequence is:
 
@@ -29,6 +29,8 @@ import json
 import time
 
 import requests
+
+from deployment_safety import PublicRepository, workspace_items
 
 API = "https://api.fabric.microsoft.com/v1"
 ONTOLOGY_NAME = "Healthcare_Demo_Ontology_HLS"
@@ -50,7 +52,7 @@ SCHEMA_PLATFORM = ("https://developer.microsoft.com/json-schemas/fabric/"
 
 CURATED_AGENT_DIR = "data_agents/Healthcare Ontology Agent.DataAgent/Files/Config"
 
-# Used only if the curated configuration cannot be fetched from the repo.
+# Used for explicitly constructed configurations, not failed public downloads.
 FALLBACK_INSTRUCTIONS = """\
 You are a healthcare analytics assistant for a payer/provider organization. \
 Use the healthcare ontology for questions about patients, providers, payers, \
@@ -68,30 +70,21 @@ def fetch_curated_config(owner: str, repo: str, branch: str) -> dict:
     The curated datasource.json carries placeholder IDs and targets the graph
     model; only its prose and per-element descriptions are reused here.
     """
-    base = (f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/"
-            f"{CURATED_AGENT_DIR}")
-    config: dict = {"instructions": FALLBACK_INSTRUCTIONS, "descriptions": {},
-                    "datasource_instructions": "", "user_description": "", "fewshots": None}
-    try:
-        stage = requests.get(f"{base}/draft/stage_config.json", timeout=120)
-        if stage.ok:
-            config["instructions"] = json.loads(
-                stage.content.decode("utf-8-sig")).get("aiInstructions") or FALLBACK_INSTRUCTIONS
-
-        ds = requests.get(f"{base}/draft/graph-Healthcare_Demo_Graph/datasource.json", timeout=120)
-        if ds.ok:
-            doc = json.loads(ds.content.decode("utf-8-sig"))
-            config["datasource_instructions"] = doc.get("dataSourceInstructions", "")
-            config["user_description"] = doc.get("userDescription", "")
-            config["descriptions"] = {e["display_name"]: e.get("description")
-                                      for e in doc.get("elements", [])}
-
-        few = requests.get(f"{base}/draft/graph-Healthcare_Demo_Graph/fewshots.json", timeout=120)
-        if few.ok:
-            config["fewshots"] = few.content.decode("utf-8-sig")
-    except Exception as exc:  # the demo must still deploy without the curated prose
-        print(f"  [WARN] curated agent config unavailable ({exc}); using fallback instructions")
-    return config
+    source = PublicRepository.resolve(owner, repo, branch)
+    base = f"{CURATED_AGENT_DIR}/draft"
+    stage = source.json(f"{base}/stage_config.json")
+    doc = source.json(f"{base}/graph-Healthcare_Demo_Graph/datasource.json")
+    fewshots = source.text(f"{base}/graph-Healthcare_Demo_Graph/fewshots.json")
+    json.loads(fewshots)
+    if not stage.get("aiInstructions") or not doc.get("dataSourceInstructions"):
+        raise RuntimeError("Required curated agent instructions are missing")
+    return {
+        "instructions": stage["aiInstructions"],
+        "datasource_instructions": doc["dataSourceInstructions"],
+        "user_description": doc.get("userDescription", ""),
+        "descriptions": {e["display_name"]: e.get("description") for e in doc.get("elements", [])},
+        "fewshots": fewshots,
+    }
 
 
 def _b64(text: str) -> str:
@@ -101,28 +94,36 @@ def _b64(text: str) -> str:
 class FabricClient:
     """Minimal Fabric REST client with retry and honest long-running-operation handling."""
 
-    def __init__(self, token: str, workspace_id: str):
+    def __init__(self, token: str, workspace_id: str, token_provider=None):
         self.workspace_id = workspace_id
         self.headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+        self.token_provider = token_provider
 
     def request(self, method: str, url: str, **kwargs):
+        from urllib.parse import urlparse
+
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != "api.fabric.microsoft.com":
+            raise ValueError("Refusing to send Fabric credentials outside the Fabric API")
         kwargs.setdefault("timeout", 120)
         last = None
         for attempt in range(5):  # this endpoint intermittently resets TLS connections
             try:
+                if self.token_provider:
+                    self.headers["Authorization"] = f"Bearer {self.token_provider()}"
                 return requests.request(method, url, headers=self.headers, **kwargs)
             except requests.exceptions.RequestException as exc:
                 last = exc
                 time.sleep(4 * (attempt + 1))
         raise last
 
-    def lro(self, response, label: str):
+    def lro(self, response, label: str, *, fetch_result: bool = False):
         """Resolve a long-running operation.
 
         A missing Location header or a non-2xx status is a failure. It is never
         reported as success, so a rejected request cannot pass silently.
         """
-        if response.status_code in (200, 201):
+        if response.status_code in (200, 201, 204):
             return response
         if response.status_code != 202:
             print(f"  [FAIL] {label}: HTTP {response.status_code} {response.text[:600]}")
@@ -134,22 +135,23 @@ class FabricClient:
         for _ in range(120):
             time.sleep(int(response.headers.get("Retry-After", 5)))
             poll = self.request("GET", location)
-            if poll.status_code != 200:
-                continue
+            poll.raise_for_status()
             status = poll.json().get("status")
             if status in ("Succeeded", "Completed"):
-                return self.request("GET", location.rstrip("/") + "/result")
-            if status in ("Failed", "Cancelled"):
+                if fetch_result:
+                    result = self.request("GET", location.rstrip("/") + "/result")
+                    result.raise_for_status()
+                    return result
+                return poll
+            if status in ("Failed", "Cancelled", "Canceled"):
                 print(f"  [FAIL] {label}: {json.dumps(poll.json())[:600]}")
                 return None
         print(f"  [FAIL] {label}: timed out")
         return None
 
     def items(self, item_type: str | None = None) -> list[dict]:
-        url = f"{API}/workspaces/{self.workspace_id}/items"
-        if item_type:
-            url += f"?type={item_type}"
-        return self.request("GET", url).json().get("value", [])
+        items = workspace_items(self.workspace_id, lambda url: self.request("GET", url))
+        return [i for i in items if not item_type or i["type"] == item_type]
 
     def find(self, item_type: str, display_name: str) -> dict | None:
         return next((i for i in self.items()
@@ -179,9 +181,9 @@ def fetch_definition_parts(client: FabricClient, owner: str, repo: str, branch: 
                 repoint(item)
         return node
 
-    base = (f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}"
-            f"/ontology/{ONTOLOGY_NAME}")
-    manifest = requests.get(f"{base}/manifest.json", timeout=120).json()
+    source = PublicRepository.resolve(owner, repo, branch)
+    base = f"ontology/{ONTOLOGY_NAME}"
+    manifest = source.json(f"{base}/manifest.json")
 
     platform = json.dumps({
         "$schema": SCHEMA_PLATFORM,
@@ -195,9 +197,7 @@ def fetch_definition_parts(client: FabricClient, owner: str, repo: str, branch: 
         path = part["path"]
         if path == ".platform":
             continue
-        resp = requests.get(f"{base}/{path}", timeout=120)
-        resp.raise_for_status()
-        text = resp.content.decode("utf-8-sig")  # the export is BOM-prefixed
+        text = source.text(f"{base}/{path}")
         if path.endswith(".json"):
             text = json.dumps(repoint(json.loads(text)), indent=2)
         by_path[path] = text
@@ -222,11 +222,10 @@ def deploy_ontology(client: FabricClient, parts: list[dict], display_name: str) 
             if updated is None:
                 raise RuntimeError("updateDefinition failed")
             return existing["id"]
-        # Generation is immutable, so a generation-2 item has to be replaced.
-        print(f"  existing ontology is generation {generation}; deleting to recreate")
-        client.request("DELETE", f"{API}/workspaces/{client.workspace_id}"
-                                 f"/ontologies/{existing['id']}")
-        time.sleep(15)
+        raise RuntimeError(
+            f"Existing ontology generation {generation} is incompatible with this deployer. "
+            "No replacement was attempted; review compatibility with your tenant administrator."
+        )
 
     body = {"displayName": display_name,
             "description": "Healthcare payer/provider ontology",
@@ -239,12 +238,12 @@ def deploy_ontology(client: FabricClient, parts: list[dict], display_name: str) 
         if response.status_code == 409 and "NotAvailableYet" in (response.text or ""):
             time.sleep(30)
             continue
-        created = client.lro(response, "create ontology")
+        created = client.lro(response, "create ontology", fetch_result=True)
         break
     if created is None:
         raise RuntimeError("could not create the ontology")
 
-    ontology_id = created.json().get("id") or next(
+    ontology_id = (created.json().get("id") if created.content else None) or next(
         (o["id"] for o in client.request(
             "GET", f"{API}/workspaces/{client.workspace_id}/ontologies").json().get("value", [])
          if o["displayName"] == display_name), None)
@@ -268,7 +267,7 @@ def ontology_types(client: FabricClient, ontology_id: str) -> tuple[list, list]:
     """Return (entity_types, relationship_types) as (id, name) pairs."""
     stored = client.lro(client.request(
         "POST", f"{API}/workspaces/{client.workspace_id}"
-                f"/ontologies/{ontology_id}/getDefinition", json={}), "getDefinition")
+                f"/ontologies/{ontology_id}/getDefinition", json={}), "getDefinition", fetch_result=True)
     if stored is None:
         raise RuntimeError("could not read back the ontology definition")
 
@@ -303,19 +302,19 @@ def refresh_graph(client: FabricClient, ontology_id: str) -> str:
                            f"{response.text[:400]}")
 
     location = response.headers.get("Location")
-    if location:
-        for _ in range(120):
-            time.sleep(10)
-            poll = client.request("GET", location)
-            if poll.status_code != 200:
-                continue
-            status = poll.json().get("status")
-            if status in ("Completed", "Succeeded"):
-                break
-            if status in ("Failed", "Cancelled"):
-                raise RuntimeError(f"refreshGraph failed: {json.dumps(poll.json())[:600]}")
-        else:
-            print("  [WARN] refreshGraph still running; verifying anyway")
+    if not location:
+        raise RuntimeError("refreshGraph returned no job Location; completion cannot be verified")
+    for _ in range(120):
+        time.sleep(10)
+        poll = client.request("GET", location)
+        poll.raise_for_status()
+        status = poll.json().get("status")
+        if status in ("Completed", "Succeeded"):
+            break
+        if status in ("Failed", "Cancelled", "Canceled"):
+            raise RuntimeError(f"refreshGraph failed: {json.dumps(poll.json())[:600]}")
+    else:
+        raise TimeoutError("refreshGraph did not reach a successful terminal state")
     print("  graph refreshed")
     return graph["id"]
 
@@ -326,13 +325,27 @@ def verify_graph(client: FabricClient, graph_id: str) -> int:
         "POST", f"{API}/workspaces/{client.workspace_id}"
                 f"/graphModels/{graph_id}/executeQuery?beta=true",
         json={"query": "MATCH (p:Patient) RETURN count(p) AS n"})
+    response.raise_for_status()
     body = response.json()
     if body.get("status", {}).get("code") != "00000":
         cause = (body.get("status", {}).get("cause", {}).get("description")
                  or body.get("status", {}).get("description"))
         raise RuntimeError(f"graph query failed: {cause}")
     count = body["result"]["data"][0]["n"]
+    if int(count) <= 0:
+        raise RuntimeError("Graph contains no Patient nodes")
     print(f"  verified: {count} Patient nodes")
+    path = client.request(
+        "POST", f"{API}/workspaces/{client.workspace_id}"
+                f"/graphModels/{graph_id}/executeQuery?beta=true",
+        json={"query": "MATCH (p:Patient)<-[:involves]-(e:Encounter)-[:treatedBy]->(v:Provider) "
+                       "RETURN p.patient_id AS patient_id, e.encounter_id AS encounter_id, "
+                       "v.provider_id AS provider_id LIMIT 1"})
+    path.raise_for_status()
+    result = path.json()
+    if result.get("status", {}).get("code") != "00000" or not result.get("result", {}).get("data"):
+        raise RuntimeError("Required Patient <- involves - Encounter - treatedBy -> Provider path failed")
+    print("  verified: required Patient / Encounter / Provider path returned a row")
     return int(count)
 
 
@@ -423,13 +436,15 @@ def deploy_data_agent(client: FabricClient, ontology_id: str, ontology_name: str
     created = client.lro(client.request(
         "POST", f"{API}/workspaces/{client.workspace_id}/items",
         json={"displayName": agent_name, "type": "DataAgent",
-              "definition": {"parts": parts}}), "create data agent")
+              "definition": {"parts": parts}}), "create data agent", fetch_result=True)
     if created is None:
         raise RuntimeError("could not create the data agent")
 
-    agent_id = created.json().get("id") or next(
+    agent_id = (created.json().get("id") if created.content else None) or next(
         (i["id"] for i in client.items()
          if i["type"] == "DataAgent" and i["displayName"] == agent_name), None)
+    if not agent_id:
+        raise RuntimeError("Data agent creation completed but its ID could not be resolved")
     print(f"  created data agent {agent_id}")
     return agent_id
 
@@ -440,9 +455,14 @@ def deploy(notebookutils, owner: str, repo: str, branch: str = "main",
            create_agent: bool = True) -> bool:
     """Deploy the ontology, build its graph, and wire it into a data agent."""
     workspace_id = notebookutils.runtime.context["currentWorkspaceId"]
-    client = FabricClient(notebookutils.credentials.getToken("pbi"), workspace_id)
+    token_provider = lambda: notebookutils.credentials.getToken("pbi")
+    client = FabricClient(token_provider(), workspace_id, token_provider)
+    source = PublicRepository.resolve(owner, repo, branch)
+    branch = source.revision
 
     try:
+        # Fetch required guidance before creating anything.
+        curated = fetch_curated_config(owner, repo, branch) if create_agent else None
         print("Step 1: Deploy Ontology")
         parts = fetch_definition_parts(client, owner, repo, branch, ontology_name)
         print(f"  definition parts: {len(parts)}")
@@ -459,7 +479,6 @@ def deploy(notebookutils, owner: str, repo: str, branch: str = "main",
 
         if create_agent:
             print("\nStep 3: Deploy Data Agent")
-            curated = fetch_curated_config(owner, repo, branch)
             print(f"  instructions: {len(curated['instructions'])} chars"
                   f"{'  (fallback)' if curated['instructions'] is FALLBACK_INSTRUCTIONS else ''}")
             print(f"  few-shot examples: {'yes' if curated.get('fewshots') else 'no'}")
@@ -470,4 +489,4 @@ def deploy(notebookutils, owner: str, repo: str, branch: str = "main",
         return True
     except Exception as exc:  # surfaced to the notebook so a failure is never silent
         print(f"\n[FAIL] {exc}")
-        return False
+        raise

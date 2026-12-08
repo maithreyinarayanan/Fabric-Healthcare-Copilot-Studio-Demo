@@ -1,5 +1,11 @@
 # Healthcare leaders in Cowork
 
+**Optional extension.** Cowork has its own licensing, funding and authorized
+Fabric IQ/Office connections. Publishing a Studio agent does not configure it,
+and a published Studio channel is not a prerequisite. See
+[readiness](../lab-guide/00-prerequisites.md#optional-readiness) and
+[cleanup](../lab-guide/09-cleanup.md).
+
 The idea here is the same as the
 [Copilot Studio demos](../solutions/FabricMCSDemos/README.md): Fabric does the
 data analysis, and Cowork helps turn it into something the team can use.

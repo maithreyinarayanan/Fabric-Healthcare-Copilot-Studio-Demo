@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760" style="max-width:100%;height:auto" role="img" aria-labelledby="title description">
 <title id="title">Healthcare data to leadership evidence</title>
-<desc id="description">Synthetic data flows through Bronze, Silver and Gold to a prepared semantic model and ontology. The Analytics and Relationship specialists feed a Copilot Studio orchestrator, published to Microsoft 365 Copilot and Teams. Analytics also feeds Cowork through a separate Fabric IQ connection with leadership role plugins and reviewed Office outputs.</desc>
+<desc id="description">Required: synthetic data flows through Bronze, Silver and Gold to a prepared semantic model and verified ontology. Analytics and Relationship specialists feed Studio Preview and a human-reviewed in-chat briefing. Dashed branches are optional Microsoft 365 and Teams publication, and Cowork with its own Fabric IQ connection. This is an architecture illustration, not deployment evidence.</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 9 5 L 0 10 Z" fill="#64748b"/></marker></defs>
 <rect width="1360" height="760" rx="24" fill="#ffffff"/>
 <text x="40" y="62" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="600" fill="#000000">Healthcare data to leadership evidence</text>
@@ -26,15 +26,15 @@
 <rect x="690" y="480" width="270" height="110" rx="16" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
 <text x="825.0" y="527.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#000000">Relationship specialist</text>
 <text x="825.0" y="556.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#000000">Bounded connected records</text>
-<rect x="1040" y="150" width="280" height="150" rx="16" fill="#d9f3f5" stroke="#0c8599" stroke-width="2"/>
-<text x="1180.0" y="204.1" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#000000">Cowork + Fabric IQ</text>
-<text x="1180.0" y="231.7" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#000000">Leadership role plugins</text>
+<rect x="1040" y="150" width="280" height="150" rx="16" fill="#d9f3f5" stroke="#0c8599" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1180.0" y="204.1" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#000000">Optional: Cowork</text>
+<text x="1180.0" y="231.7" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#000000">Own Fabric IQ connection</text>
 <text x="1180.0" y="259.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#000000">Reviewed Office files</text>
 <rect x="1040" y="370" width="280" height="110" rx="16" fill="#d9f3f5" stroke="#0c8599" stroke-width="2"/>
-<text x="1180.0" y="417.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#000000">Copilot Studio</text>
-<text x="1180.0" y="445.4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#000000">Two-specialist orchestrator</text>
-<rect x="1040" y="550" width="280" height="110" rx="16" fill="#d9f3f5" stroke="#0c8599" stroke-width="2"/>
-<text x="1180.0" y="597.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#000000">Microsoft 365 / Teams</text>
+<text x="1180.0" y="417.9" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#000000">Copilot Studio Preview</text>
+<text x="1180.0" y="445.4" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#000000">Reviewed in-chat briefing</text>
+<rect x="1040" y="550" width="280" height="110" rx="16" fill="#d9f3f5" stroke="#0c8599" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1180.0" y="597.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#000000">Optional: M365 / Teams</text>
 <text x="1180.0" y="626.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#000000">Published Studio agent</text>
 <path d="M 170 400 L 170 480" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M 300 535 L 330 535 L 330 345 L 360 345" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -43,8 +43,8 @@
 <path d="M 630 535 L 690 535" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M 960 345 L 1000 345 L 1000 400 L 1040 400" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M 960 535 L 1000 535 L 1000 450 L 1040 450" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M 1180 480 L 1180 550" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M 825 290 L 825 225 L 1040 225" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 1180 480 L 1180 550" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 825 290 L 825 225 L 1040 225" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="690" y="200" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#000000">Separate connection</text>
 <path d="M 40 700 H 1320" stroke="#dbe3eb" stroke-width="1"/>
 <text x="40" y="738" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#000000">Synthetic data  |  Governed measures  |  Bounded examples  |  Human review</text>

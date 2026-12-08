@@ -1,6 +1,7 @@
 # Module 6: Connect Copilot Studio
 
-**Goal:** one Studio agent routes questions to the two published Fabric specialists.
+**Required. Goal:** one Studio agent routes questions to the two published Fabric
+specialists and produces a human-reviewed briefing in Preview.
 Complete [Module 5](05-configure-the-two-data-agents.md) and verify approved
 environment funding **before** building or testing.
 
@@ -119,10 +120,34 @@ examples. Decline treatment advice and unsupported clinical actions.
 [sample question set](../docs/scenarios/TWO_SPECIALIST_QUESTIONS.md) for more
 questions and boundaries.
 
-## 5. Complete the curated Studio leadership experience
+## 5. Produce and review the briefing
 
-Before moving to Microsoft 365 publishing, complete these specific sections
-of Rafael's original **Revenue Cycle, Quality, and Pharmacy** walkthrough:
+In the same tested Preview conversation, ask:
+
+```text
+Prepare a concise quality-meeting briefing from the results we just verified.
+Include the question, source, time period, population, governed measure,
+numerator/denominator where available, and at most 10 connected examples.
+Separate findings, hypotheses and missing evidence. Examples are not the
+aggregate denominator. Do not infer clinical causes or recommend treatment.
+Finish with questions for human review, not automated actions.
+```
+
+Use the [Quality presentation runbook](../docs/scenarios/QUALITY_BUILDER_RUNBOOK.md)
+to rehearse. The reviewer must reconcile the briefing with actual source
+results and tool traces: units, date basis, filters, denominators, record bounds
+and relationship paths must match. A generated answer alone is not acceptance.
+If a tool failed or a measure/path is unsupported, the brief must state that
+gap rather than fill it with a plausible narrative.
+
+**This is the required endpoint.** No solution ZIP, HTML file, Outlook action,
+channel publishing or Cowork configuration is necessary. When finished, follow
+[cleanup or deliberate retention](09-cleanup.md).
+
+## Optional: packaged leadership agents and reports
+
+For a separate Revenue Cycle, Quality or Pharmacy agent with downloadable
+reports, follow the original solution walkthrough:
 
 1. [Choose one package](../solutions/FabricMCSDemos/README.md#choose-one-package):
    unmanaged for sandbox exploration or managed for an installed trial/test.
@@ -142,7 +167,7 @@ sandbox and inspect connections/sharing before inviting users. Keep
 The original instructions, screenshots, packages, and reports are unchanged;
 the links above open the exact task rather than a generic reference page.
 
-These are **core curated Studio experiences**, not a requirement to redesign
+These are **optional curated Studio experiences**, not a requirement to redesign
 the semantic model or build Power BI pages. Their agents use **Analytics only**;
 do not add them as extra tools to the two-specialist orchestrator. Follow their
 own configuration/test steps and keep each agent's identity and output clear.
@@ -151,9 +176,9 @@ own configuration/test steps and keep each agent's identity and output clear.
 
 The saved orchestrator has exactly the intended two Fabric tools, correct
 descriptions and owner-approved authentication, and all three routes have been
-checked. The curated Studio leadership walkthrough has also been completed.
-**Only then move to channel publication**; Preview is the integration gate,
-not evidence that the Microsoft 365 channel is already available.
+checked. A human has reconciled the in-chat briefing with source/tool evidence.
+Preview completes this required route; it is **not** evidence that any optional
+package, email action, Microsoft 365 channel or Cowork connection works.
 
 | Symptom | First check |
 |---|---|
@@ -167,4 +192,4 @@ not evidence that the Microsoft 365 channel is already available.
 collect the product documentation. The required orchestrator prompt and route
 tests are already on this page.
 
-[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Studio leadership guide](../solutions/FabricMCSDemos/README.md) | [Then: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)
+[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Finish: cleanup](09-cleanup.md) | [Optional: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)
