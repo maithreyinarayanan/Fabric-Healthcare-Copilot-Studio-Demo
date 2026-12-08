@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -10,12 +11,41 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from render_learning_path import render
 
+MODULES = [
+    "00-prerequisites.md",
+    "01-deploy-fabric.md",
+    "02-explore-the-data-foundation.md",
+    "03-prepare-semantic-model-for-ai.md",
+    "04-ontology-and-relationships.md",
+    "05-configure-the-two-data-agents.md",
+    "06-connect-copilot-studio.md",
+    "07-cowork-and-outcomes.md",
+    "08-reconcile-and-cleanup.md",
+]
+
+
+def markdown_anchors(text):
+    text = re.sub(r"^```.*?^```[^\n]*", "", text, flags=re.MULTILINE | re.DOTALL)
+    anchors = set(re.findall(r'<a\s+id="([^"]+)"', text))
+    duplicates = {}
+    for heading in re.findall(r"^#{1,6}\s+(.+)", text, re.MULTILINE):
+        heading = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", heading)
+        slug = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+        count = duplicates.get(slug, 0)
+        duplicates[slug] = count + 1
+        anchors.add(slug if count == 0 else f"{slug}-{count}")
+    return anchors
+
 
 class JourneyMarkup(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids = []
         self.targets = []
+        self.text = []
+
+    def handle_data(self, data):
+        self.text.append(data)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -29,6 +59,74 @@ class JourneyMarkup(HTMLParser):
 
 
 class JourneyTests(unittest.TestCase):
+    def test_primary_path_is_contiguous_and_has_one_continue_link(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        start = (ROOT / "GETTING_STARTED.md").read_text(encoding="utf-8")
+        self.assertIn("](GETTING_STARTED.md)", readme)
+        for index, name in enumerate(MODULES):
+            with self.subTest(module=name):
+                self.assertIn(f"](lab-guide/{name})", readme)
+                self.assertIn(f"](lab-guide/{name})", start)
+                text = (ROOT / "lab-guide" / name).read_text(encoding="utf-8")
+                self.assertTrue(text.startswith(f"# Module {index}:"))
+                for label in ("Outcome", "Who", "Before"):
+                    self.assertIn(f"**{label}:", text)
+                if index + 1 < len(MODULES):
+                    continuations = re.findall(r"\[Continue:[^]]+\]\(([^)]+)\)", text)
+                    self.assertEqual(continuations, [MODULES[index + 1]])
+                self.assertIn("You should see", text)
+                self.assertIn("If not", text)
+
+    def test_primary_guide_links_fragments_assets_and_exact_path_case(self):
+        pages = [ROOT / "README.md", ROOT / "GETTING_STARTED.md", ROOT / "docs/README.md"]
+        pages += [ROOT / "lab-guide" / name for name in MODULES]
+        pages += [ROOT / "docs/optional/PUBLISH_TO_MICROSOFT_365.md"]
+        for page in pages:
+            text = re.sub(
+                r"^```.*?^```[^\n]*", "", page.read_text(encoding="utf-8"),
+                flags=re.MULTILINE | re.DOTALL,
+            )
+            for target in re.findall(r"!?\[[^]\n]*\]\(([^)\n]+)\)", text):
+                url = urlsplit(target)
+                if url.scheme:
+                    continue
+                with self.subTest(page=page.relative_to(ROOT), target=target):
+                    destination = (page.parent / unquote(url.path)).resolve() if url.path else page
+                    self.assertTrue(destination.exists(), f"Missing {destination}")
+                    if not destination.exists():
+                        continue
+                    relative = destination.relative_to(ROOT)
+                    cursor = ROOT
+                    for part in relative.parts:
+                        self.assertIn(part, [child.name for child in cursor.iterdir()])
+                        cursor /= part
+                    if url.fragment and destination.suffix == ".md":
+                        self.assertIn(
+                            unquote(url.fragment),
+                            markdown_anchors(destination.read_text(encoding="utf-8")),
+                        )
+
+    def test_optional_publication_and_old_entry_links_are_separate(self):
+        optional = ROOT / "docs/optional/PUBLISH_TO_MICROSOFT_365.md"
+        self.assertTrue(optional.read_text(encoding="utf-8").startswith("# Optional:"))
+        for old, new in (
+            ("07-publish-to-microsoft-365-copilot.md", "../docs/optional/PUBLISH_TO_MICROSOFT_365.md"),
+            ("08-cowork-and-outcomes.md", MODULES[7]),
+            ("09-cleanup.md", MODULES[8]),
+        ):
+            self.assertIn(f"]({new})", (ROOT / "lab-guide" / old).read_text(encoding="utf-8"))
+        notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text(encoding="utf-8"))
+        introduction = "".join(notebook["cells"][0]["source"])
+        self.assertIn("Studio and Cowork are required", introduction)
+        self.assertNotIn("Cowork are optional", introduction)
+        for path, anchor in (
+            ("README.md", "architecture"),
+            ("README.md", "follow-the-demo"),
+            ("lab-guide/00-prerequisites.md", "studio-package-and-cowork-readiness"),
+            ("lab-guide/00-prerequisites.md", "3-check-microsoft-365-and-cowork-readiness"),
+        ):
+            self.assertIn(anchor, markdown_anchors((ROOT / path).read_text(encoding="utf-8")))
+
     def test_navigation_copy_targets_assets_and_source_guides_resolve(self):
         page = JourneyMarkup()
         page.feed((ROOT / "site/index.html").read_text(encoding="utf-8"))
@@ -46,7 +144,68 @@ class JourneyTests(unittest.TestCase):
                     kind, ref, *parts = url.path[len(prefix):].split("/")
                     self.assertIn(kind, ("blob", "tree"))
                     self.assertEqual(ref, "main")
-                    self.assertTrue((ROOT / unquote("/".join(parts))).exists())
+                    destination = ROOT / unquote("/".join(parts))
+                    self.assertTrue(destination.exists())
+                    if url.fragment and destination.suffix == ".md":
+                        self.assertIn(
+                            unquote(url.fragment),
+                            markdown_anchors(destination.read_text(encoding="utf-8")),
+                        )
+
+    def test_revenue_cycle_is_a_scenario_in_the_healthcare_agent(self):
+        studio = (ROOT / "lab-guide" / MODULES[6]).read_text(encoding="utf-8")
+        self.assertIn("one Studio agent: Healthcare Intelligence Agent", studio)
+        self.assertIn("HealthcareAnalyticsAgent", studio)
+        self.assertIn("HealthcareRelationshipAgent", studio)
+        self.assertIn("It is not a second agent to create or import.", studio)
+        self.assertIn("reviewed in-chat payer-meeting briefing", studio)
+        self.assertNotRegex(studio, r"(?i)Revenue Cycle Briefing Agent|import one|generate .+\.html")
+        site = JourneyMarkup()
+        site.feed((ROOT / "site/index.html").read_text(encoding="utf-8"))
+        visible = " ".join(site.text)
+        self.assertIn("same Healthcare Intelligence Agent", visible)
+        self.assertNotIn("revenue-cycle-scorecard.html", visible)
+        self.assertNotIn("separate packaged Revenue Cycle Briefing Agent", visible)
+        _, source = render()
+        labels = [
+            node["text"] for node in json.loads(source)["elements"]
+            if node["type"] == "text"
+        ]
+        self.assertEqual(labels.count("Healthcare Intelligence Agent"), 1)
+        self.assertFalse(any("Briefing Agent" in label or "HTML scorecard" in label for label in labels))
+
+    def test_customer_prose_calls_fabric_agents_data_agents(self):
+        pages = [ROOT / "README.md", ROOT / "GETTING_STARTED.md"]
+        pages += [ROOT / "lab-guide" / name for name in MODULES]
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT)):
+                text = page.read_text(encoding="utf-8")
+                text = re.sub(r"<[^>]+>", "", text)
+                text = re.sub(r"(!?\[[^]]*\])\([^)]+\)", r"\1", text)
+                self.assertNotRegex(text, r"(?i)\bspecialists?\b")
+        notebook = json.loads((ROOT / "Healthcare_Launcher.ipynb").read_text(encoding="utf-8"))
+        introduction = "".join(notebook["cells"][0]["source"])
+        self.assertIn("one Healthcare Intelligence Agent", introduction)
+        self.assertNotRegex(introduction, r"(?i)\bspecialists?\b|Revenue Cycle Briefing Agent")
+        site = JourneyMarkup()
+        site.feed((ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertNotRegex(" ".join(site.text), r"(?i)\bspecialists?\b")
+
+    def test_customer_path_keeps_licensing_in_readiness_and_uses_checkpoints(self):
+        readiness = (ROOT / "lab-guide" / MODULES[0]).read_text(encoding="utf-8")
+        for source in (
+            "data-agent-microsoft-copilot-studio-tool#prerequisites",
+            "cowork-overview#prerequisites",
+            "billing-credit-overview",
+        ):
+            self.assertIn("https://learn.microsoft.com/", readiness)
+            self.assertIn(source, readiness)
+        pages = [ROOT / "README.md", ROOT / "GETTING_STARTED.md"]
+        pages += [ROOT / "lab-guide" / name for name in MODULES]
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT)):
+                text = page.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?i)deployment candidate|not yet.*verified|not a tested teardown")
 
     def test_diagram_and_editable_source_match_shared_layout(self):
         svg, source = render()

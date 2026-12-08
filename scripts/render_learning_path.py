@@ -6,24 +6,29 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "docs/images/architecture"
-WIDTH, HEIGHT = 1440, 900
-INK, MUTED, TEAL, BLUE = "#132d35", "#50656b", "#006a62", "#2052b7"
+WIDTH, HEIGHT = 1000, 1280
+INK, TEAL, BLUE = "#000000", "#107c10", "#0078d4"
+PURPLE, GRAY = "#5c2d91", "#919191"
 
 
 def render():
     elements = []
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title description">',
-        "<title id=\"title\">Revenue Cycle: claims to a payer conversation</title>",
+        f'viewBox="0 0 {WIDTH} {HEIGHT}" style="background:#ffffff" '
+        'role="img" aria-labelledby="title description">',
+        "<title id=\"title\">Healthcare evidence: data and tool access</title>",
         '<desc id="description">Required Fabric foundation: synthetic claims, '
         "Bronze/Silver/Gold, prepared semantic model and verified ontology, "
-        "Analytics and Relationship specialists. Required Copilot Studio: "
-        "two-specialist orchestration plus a separate Analytics-only Revenue "
-        "Cycle Briefing Agent and reviewed HTML scorecard. Required Cowork: "
+        "Analytics and Relationship data agents. Required Copilot Studio: "
+        "one Healthcare Intelligence Agent uses both data agents to follow "
+        "Rafael's Revenue Cycle scenario through questions, connected examples "
+        "and a reviewed in-chat briefing. No second Studio agent or HTML file "
+        "is required. Required Cowork: "
         "Revenue Cycle Leader with its own Fabric IQ and PowerPoint connection "
         "and a reviewed six-slide payer-meeting deck. No automatic "
-        "Studio-to-Cowork handoff. Illustration, not deployment evidence.</desc>",
+        "Studio-to-Cowork handoff. Gray denotes the data foundation, blue "
+        "analytics, purple relationship context, and green experiences.</desc>",
         "<defs>",
         '<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" '
         'refY="5" orient="auto" markerUnits="userSpaceOnUse">'
@@ -31,6 +36,9 @@ def render():
         '<marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" '
         'refY="5" orient="auto" markerUnits="userSpaceOnUse">'
         f'<path d="M0 0 L9 5 L0 10Z" fill="{TEAL}"/></marker>',
+        '<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" '
+        'refY="5" orient="auto" markerUnits="userSpaceOnUse">'
+        f'<path d="M0 0 L9 5 L0 10Z" fill="{PURPLE}"/></marker>',
         "</defs>",
     ]
 
@@ -56,10 +64,10 @@ def render():
             f'fill="{background}" stroke="{border}" stroke-width="1.5"/>'
         )
 
-    def text(x, y, content, size=20, color=INK):
+    def text(x, y, content, size=24):
         lines = content.split("\n")
         item = base("text", x, y, max(len(line) for line in lines) * size * .57,
-                    len(lines) * size * 1.35, color)
+                    len(lines) * size * 2.5, INK)
         item.update({
             "text": content, "originalText": content, "fontSize": size,
             "fontFamily": 2, "textAlign": "left", "verticalAlign": "top",
@@ -67,79 +75,73 @@ def render():
         })
         svg.append(
             f'<text x="{x}" y="{y + size}" font-family="Segoe UI,Arial,sans-serif" '
-            f'font-size="{size}" fill="{color}">'
+            f'font-size="{size}" fill="{INK}">'
         )
         for i, line in enumerate(lines):
             svg.append(f'<tspan x="{x}" dy="{0 if i == 0 else size * 1.35}">{escape(line)}</tspan>')
         svg.append("</text>")
 
-    def arrow(x, y, width, color, marker):
-        item = base("arrow", x, y, width, 0, color)
+    def arrow(x, y, points, color=BLUE, marker="arrow-blue"):
+        width = max(p[0] for p in points) - min(p[0] for p in points)
+        height = max(p[1] for p in points) - min(p[1] for p in points)
+        item = base("arrow", x, y, width, height, color)
         item.update({
-            "points": [[0, 0], [width, 0]], "lastCommittedPoint": None,
+            "points": points, "lastCommittedPoint": None,
             "startBinding": None, "endBinding": None, "startArrowhead": None,
             "endArrowhead": "arrow", "elbowed": False,
         })
+        path = f"M{x} {y}" + "".join(f" L{x + dx} {y + dy}" for dx, dy in points[1:])
         svg.append(
-            f'<path d="M{x} {y} h{width}" fill="none" stroke="{color}" '
+            f'<path d="{path}" fill="none" stroke="{color}" '
             f'stroke-width="2" marker-end="url(#{marker})"/>'
         )
 
-    box(1, 1, WIDTH - 2, HEIGHT - 2, "#f5f8f6", "#d7e3e3")
-    text(40, 30, "REVENUE CYCLE / REQUIRED BUILDER JOURNEY", 16, TEAL)
-    text(40, 70, "From claims to a payer conversation.", 40)
-    text(40, 133, "Fabric + Copilot Studio + Cowork. Both leadership experiences are required.", 22, MUTED)
+    text(60, 25, "From claims to a payer conversation", 36)
+    text(60, 78, "Gray: data | Blue: analytics | Purple: relationships | Green: experiences", 22)
 
-    box(40, 210, 560, 490, "#ffffff", "#c5d8d1")
-    text(64, 230, "01 / FABRIC EVIDENCE FOUNDATION", 19, TEAL)
-    box(64, 280, 512, 76, "#eaf2ee", "#d0e1d8")
-    text(84, 292, "Synthetic claims > Bronze / Silver / Gold", 21)
-    text(84, 323, "Notebooks + pipelines + verified source results", 17, MUTED)
-    box(64, 380, 246, 112, "#edf3ff", "#c9d8f6")
-    box(330, 380, 246, 112, "#f2edf8", "#dbd0ea")
-    text(82, 394, "Semantic model", 22)
-    text(82, 431, "AI schema + instructions\nMeasures + denominators", 16, MUTED)
-    text(348, 394, "Verified ontology", 22)
-    text(348, 431, "Bound source entities\nSupported record paths", 16, MUTED)
-    box(64, 518, 246, 100, "#edf3ff", "#c9d8f6")
-    box(330, 518, 246, 100, "#f2edf8", "#dbd0ea")
-    text(82, 534, "Analytics specialist", 21)
-    text(82, 573, "Model only", 17, BLUE)
-    text(348, 534, "Relationship specialist", 19)
-    text(348, 573, "Ontology only", 17, "#643697")
-    text(64, 648, "Publish + test under the intended user's permissions.", 17, MUTED)
+    box(160, 140, 680, 90, "#f3f2f1", GRAY)
+    text(185, 153, "Synthetic CSV > Bronze > Silver > Gold", 28)
+    text(185, 192, "Generator, then pipeline-managed notebooks", 24)
+    arrow(500, 230, [[0, 0], [0, 25], [-230, 25], [-230, 50]])
+    arrow(500, 255, [[0, 0], [230, 0], [230, 25]], PURPLE, "arrow-purple")
 
-    box(800, 210, 600, 282, "#edf3ff", "#b8ccef")
-    text(824, 230, "02 / COPILOT STUDIO / REQUIRED", 19, BLUE)
-    box(824, 280, 264, 184, "#ffffff", "#c9d8f6")
-    box(1108, 280, 268, 184, "#ffffff", "#c9d8f6")
-    text(844, 296, "Investigate", 26)
-    text(844, 343, "Two-specialist orchestrator\nAnalytics > Relationship\nPreserve payer + filters", 17, MUTED)
-    text(844, 424, "Reviewed tool evidence", 17, BLUE)
-    text(1128, 296, "Create the scorecard", 22)
-    text(1128, 343, "Revenue Cycle Briefing Agent\nAnalytics only\nSeparate conversation", 16, MUTED)
-    text(1128, 424, "Reviewed HTML scorecard", 17, BLUE)
-    arrow(600, 365, 190, BLUE, "arrow-blue")
-    text(617, 304, "Published tools\nScoped access", 16, BLUE)
+    box(60, 280, 420, 105, "#cfe4fa", BLUE)
+    box(520, 280, 420, 105, "#e8daef", PURPLE)
+    text(80, 292, "Semantic model", 28)
+    text(80, 337, "Measures + saved Prep for AI", 24)
+    text(540, 292, "Bound ontology", 28)
+    text(540, 337, "Entities + supported paths", 24)
+    arrow(270, 385, [[0, 0], [0, 45]])
+    arrow(730, 385, [[0, 0], [0, 45]], PURPLE, "arrow-purple")
 
-    box(800, 530, 600, 170, "#e5f3ed", "#b1d5c3")
-    text(824, 550, "03 / COWORK / REQUIRED", 19, TEAL)
-    text(824, 590, "Revenue Cycle Leader", 27)
-    text(824, 634, "Own Fabric IQ + PowerPoint tools\nReviewed six-slide payer-meeting deck", 19, TEAL)
-    arrow(600, 615, 190, TEAL, "arrow-teal")
-    text(617, 551, "Separate authorized\nFabric IQ connection", 15, TEAL)
+    box(60, 430, 420, 100, "#cfe4fa", BLUE)
+    box(520, 430, 420, 100, "#e8daef", PURPLE)
+    text(80, 442, "Analytics data agent", 28)
+    text(80, 485, "Model only", 24)
+    text(540, 442, "Relationship data agent", 28)
+    text(540, 485, "Ontology only", 24)
+    box(160, 620, 680, 230, "#dff6dd", TEAL)
+    text(185, 637, "COPILOT STUDIO / one Healthcare agent", 24)
+    text(185, 682, "Healthcare Intelligence Agent", 30)
+    text(185, 734, "Revenue Cycle is the scenario, not another agent.", 24)
+    text(185, 786, "Questions > evidence > reviewed in-chat briefing", 24)
+    arrow(270, 530, [[0, 0], [0, 90]])
+    arrow(730, 530, [[0, 0], [0, 90]], PURPLE, "arrow-purple")
 
-    box(40, 736, 1360, 118, "#112e36", "#112e36")
-    text(64, 752, "REVIEW BOTH ARTIFACTS. THEN CLEAN UP OR DELIBERATELY RETAIN.", 18, "#b8efd5")
-    text(64, 790, "No automatic Studio-to-Cowork handoff. Examples are not the aggregate denominator.", 20, "#ffffff")
-    text(64, 823, "Optional: email sending and Teams/Microsoft 365 publication. Quality and Pharmacy remain references.", 17, "#c1d5d9")
-    text(40, 869, "Synthetic data only. Architecture illustration, not deployment evidence or a claim of recovered revenue.", 16, MUTED)
+    # Cowork reads through its own authorized connection, not through Studio.
+    arrow(60, 480, [[0, 0], [-35, 0], [-35, 575], [100, 575]], TEAL, "arrow-teal")
+    text(160, 932, "Separate authorized Fabric IQ + PowerPoint connection", 24)
+    box(160, 990, 780, 140, "#dff6dd", TEAL)
+    text(185, 1007, "COWORK / Revenue Cycle Leader", 28)
+    text(185, 1054, "Reviewed six-slide payer-meeting deck", 26)
+    text(60, 1170, "No automatic Studio-to-Cowork handoff or permission transfer.", 24)
+    text(60, 1214, "Synthetic data only. Review the briefing and deck, then clean up.", 24)
 
     svg.append("</svg>")
     drawing = {
-        "type": "excalidraw", "version": 2, "source": "https://excalidraw.com",
+        "type": "excalidraw", "version": 2, "source": "https://aka.ms/excalidraw",
         "elements": elements,
-        "appState": {"viewBackgroundColor": "#f5f8f6", "gridSize": None},
+        "appState": {"viewBackgroundColor": "#ffffff", "gridSize": None},
         "files": {},
     }
     return "\n".join(svg) + "\n", json.dumps(drawing, indent=2) + "\n"

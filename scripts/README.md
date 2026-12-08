@@ -19,7 +19,7 @@ necessarily read-only. Do not run them to bypass launcher guards.
 For source defects use a sanitized issue; for identity, permissions, policy or
 billing use your own administrators. Follow
 [troubleshooting](../docs/reference/TROUBLESHOOTING.md) and
-[approved recovery/cleanup](../lab-guide/09-cleanup.md).
+[approved recovery/cleanup](../lab-guide/08-reconcile-and-cleanup.md).
 
 ## Offline development checks
 

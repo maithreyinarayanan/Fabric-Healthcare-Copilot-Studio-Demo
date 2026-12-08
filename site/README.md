@@ -2,6 +2,9 @@
 
 Static instructional content, not a tenant integration or live progress tracker.
 The page uses no external scripts, fonts, analytics or build dependencies.
+**[Getting started](../GETTING_STARTED.md) is the primary walkthrough.** The
+site groups the same Modules 0-8 into overview cards; its card position is not
+a second module numbering scheme or evidence of completion.
 
 ## Open locally
 
@@ -40,6 +43,9 @@ The source-guide links target `main` and become current after merge.
 Keep the page consistent with the README, the SVG/Excalidraw architecture and
 the Revenue Cycle runbook. Both Copilot Studio and Cowork are required, but
 they have separate authorized connections and do not transfer conversation
-state automatically. The two artifacts are the Studio HTML scorecard and
-Cowork six-slide PowerPoint. Do not mark navigation as actual completion or
+state automatically. Studio has **one Healthcare Intelligence Agent** using
+the Analytics and Relationship data agents. Revenue Cycle is Rafael's scenario,
+not another Studio agent or required solution import. The outputs are a
+reviewed in-chat briefing and Cowork six-slide PowerPoint; HTML generation is
+not assumed for the Healthcare agent. Do not mark navigation as actual completion or
 replace missing tenant evidence with illustrative content.

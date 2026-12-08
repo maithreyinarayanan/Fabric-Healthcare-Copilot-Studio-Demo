@@ -1,9 +1,9 @@
 > **Upstream Fabric question library.** These prompts target the inherited
 > combined HLS and ontology agents, with RTI sections requiring separate setup.
 > They are preserved as a foundation exploration library, not a promise that
-> the current two-specialist schema supports every query or that results were
+> the current two-data-agent schema supports every query or that results were
 > tested in your workspace. For the main Studio route use
-> [specialist validation questions](TWO_SPECIALIST_QUESTIONS.md).
+> [data-agent validation questions](TWO_SPECIALIST_QUESTIONS.md).
 > Resolve synthetic IDs, bound detail results, and compare rates/cohorts with
 > actual source measures. Dispensing is not ingestion or proof of nonadherence.
 

@@ -1,8 +1,8 @@
 # Module 3: Inspect the semantic model and prepare it for AI
 
-**Goal:** reuse the deployed **HealthcareDemoHLS** model, understand its
-analytical scope, and configure its **AI data schema and AI instructions**
-before creating the Analytics specialist.
+- **Outcome:** a trusted model baseline and saved **AI schema and instructions**.
+- **Who:** Fabric/model owner, with the Copilot builder reviewing scope.
+- **Before:** complete [Module 2](02-explore-the-data-foundation.md); reuse **HealthcareDemoHLS**, not a new model.
 
 > [!IMPORTANT]
 > **You do not build a semantic model or dashboard from scratch in this path.**
@@ -30,6 +30,10 @@ The [repository model definition](../workspace/HealthcareDemoHLS.SemanticModel/d
 contains the source TMDL, descriptions, measures, relationships, and synonym
 schema. Compare it to the deployed model; repository metadata is not proof of
 current live configuration.
+
+**You should see:** the intended Gold source, usable measure results and
+understood grain/date relationships. **If not:** inspect the source/refresh
+with the owner before editing AI preparation; do not recreate the model.
 
 **Important limits for this demo:** there is no direct diagnosis-to-encounter,
 prescription-to-encounter, or claim-to-encounter model relationship. Diagnosis
@@ -220,7 +224,7 @@ baseline; **building a new report is not required**.
 | **Unsupported cohort** | What is the diagnosis-specific eligible-index 30-day readmission rate? | Missing cohort/linked-stay evidence should be reported, not invented |
 
 **These are the test plan, not completed agent tests.** Run and inspect them
-after creating the specialist in Module 5, then retain useful cases for Studio.
+after creating the data agent in Module 5, then retain useful cases for Studio.
 
 ## Optional deep dives, not prerequisites
 
@@ -246,14 +250,19 @@ and [Prep data for AI guidance](https://learn.microsoft.com/power-bi/create-repo
 as the product references. No new measure or relationship is silently added by
 an assessment or by editing a prompt.
 
-## Checkpoint
+## You should see
 
 The existing model is usable; the owner has reviewed its measures,
 relationships, dates and limits; **AI schema and AI instructions are saved**;
 and you have a comparison baseline and test questions. A report, a readiness
 score, or a checkbox alone does not establish this.
 
-**Next inspect the ontology.** Create the two specialists only after both
+**If not:** reopen **Prep data for AI** and check saved selections/instructions
+with the owner. For missing controls or access, use
+[model troubleshooting](../docs/reference/TROUBLESHOOTING.md), not extra source
+permissions or a new model as a workaround.
+
+**Next inspect the ontology.** Create the two data agents only after both
 source-readiness checkpoints pass.
 
-[Previous: data foundation](02-explore-the-data-foundation.md) | [Next: ontology inspection](04-ontology-and-relationships.md)
+[Back: data foundation](02-explore-the-data-foundation.md) | **[Continue: Module 4 - ontology](04-ontology-and-relationships.md)**

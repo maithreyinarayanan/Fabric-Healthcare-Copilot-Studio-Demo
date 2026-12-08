@@ -33,19 +33,14 @@ shared name/ID.
 workspace with the owner, select the approved Studio environment, confirm
 maker/edit access and verify authorized funding. If you have no backend, use
 the [Fabric deployment module](../../lab-guide/01-deploy-fabric.md) in a new empty workspace, then
-confirm the model/ontology and create the specialists as described in the
+confirm the model/ontology and create the data agents as described in the
 Fabric guide. Do not run deployment against an existing workspace.
 
 ## Fabric capacity, tenant and source access
 
-- Microsoft's tool-based guide lists **paid F2 or higher**, or **P1 or higher
-  with Fabric enabled**, plus the required AI cross-geo processing/storage
-  tenant settings. These are service prerequisites, not a workload-sizing
-  guarantee. Have the administrator review the linked tenant requirements;
-  do not enable settings without approval.
-- **F8** is a modest-scale deployment example, not a performance guarantee.
-  F64 is not a universal lab requirement; do not assume trial capacity meets
-  the paid-capacity requirement.
+- Confirm capacity, region, licensing and tenant settings against
+  [Microsoft Learn: Fabric data-agent tool prerequisites](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool#prerequisites).
+  Size capacity for your workload with its owner.
 - Both Fabric agents must be published and answer their intended questions in
   Fabric. Use the same tenant and account in Fabric and Studio for setup.
 - Obtain appropriate read access to each agent and its underlying source.
@@ -53,27 +48,19 @@ Fabric guide. Do not run deployment against an existing workspace.
   don't grant broad admin roles to resolve ordinary read-access problems.
 - Fabric results can leave the Fabric compliance/geographic boundary when
   processed in Studio. Review cross-service data handling even for a demo.
-- Fabric workload access and Power BI licensing differ: a Free Fabric license
-  can work with non-Power BI items on appropriate capacity, but does not supply
-  capacity. Authors of shared Power BI items need Pro/PPU (or applicable
-  individual trial). Below F64, viewers also need Pro/PPU or an applicable trial;
-  F64+ permits Free viewers with the required viewer access. PPU alone is not
-  Fabric capacity. Confirm your scenario rather than assuming an employee
-  license includes every role.
+- If adding reports, confirm author/viewer access separately using
+  [Microsoft Learn: Fabric licenses](https://learn.microsoft.com/fabric/enterprise/licenses).
 
 ## Studio maker and environment readiness
 
 - Select the intended [Copilot Studio](https://copilotstudio.microsoft.com)
   environment and confirm permission to create/edit agents there.
-- The tool-based Fabric guide lists a **Microsoft 365 Copilot license** and a
-  user license for each builder/manager. Confirm current entitlements and
-  environment eligibility with your licensing administrator.
-- Confirm approved credit allocation or PAYGO funding for **that environment
-  before creating/testing**. Microsoft documents that the newer Microsoft
-  Copilot harness consumes credits during building, Preview, testing and
-  evaluations, unlike the standard harness's after-publish billing scope.
-  Do not apply a standard-harness or end-user licensing exemption to every
-  builder/test interaction. A Copilot license alone is not proof of funding.
+- Confirm entitlements using the linked Fabric tool prerequisites above.
+- Associate approved credits or PAYGO funding with **that environment** before
+  building/testing. Follow [Microsoft Learn: usage-based billing](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview)
+  for current charging rules.
+- For Cowork, follow [Microsoft Learn: Cowork with Fabric IQ](https://learn.microsoft.com/fabric/iq/connectors/cowork-overview#prerequisites)
+  for its own licensing, tenant settings and usage-based billing.
 
 ## Funding readiness and reported PAYGO resolution
 
@@ -127,19 +114,54 @@ grant app approval, licensing or source permissions.
 
 ## Microsoft 365 and Cowork licensing
 
-- Confirm an eligible Microsoft 365 base subscription and assign the applicable
-  Copilot entitlement. E3/E5, Power BI Pro/PPU, and Studio credits alone do not
-  establish that entitlement.
-- For the documented Cowork work-account route, assign **Microsoft 365 Copilot**
-  and enable Cowork with approved usage billing. In worldwide tenants, confirm
-  a spending policy covers the user and includes Cowork. Government tenants
-  have different availability and enablement rules.
-- Permit the selected custom role ZIP and start with **Only you** sharing.
-  Confirm authorized Fabric, Excel, PowerPoint, and Outlook access for the
-  intended workflow; uploading a plugin does not grant these services.
-- Microsoft also documents PAYGO for agents in Copilot Chat. Treat that as a
-  separate deployment/licensing route, not a replacement for this guide's
-  Studio builder or licensed Cowork requirements.
+- Use the [Cowork prerequisites](https://learn.microsoft.com/fabric/iq/connectors/cowork-overview#prerequisites)
+  and [administration guide](https://learn.microsoft.com/copilot/cowork/cowork-admin-governance)
+  to confirm entitlement, availability, spending policy and allowed tools.
+- Approve the role ZIP and start with **Only you** sharing. Confirm Fabric IQ
+  and PowerPoint access for this lab. Other reference workflows can require
+  additional tools.
+
+## Cost approval and runtime checks
+
+There is **no flat or guaranteed free lab price**. Have the billing owner
+complete a private worksheet using current regional/contract rates:
+
+| Cost component | Record and control |
+|---|---|
+| Fabric capacity | SKU, region, rate and active usage; monitor Capacity Metrics and billing; eligibility is not sizing |
+| Storage | OneLake, applicable additional storage, retained copies and soft-delete/retention behavior |
+| User subscriptions | Power BI, Studio and Copilot entitlements; avoid double-counting existing licenses |
+| Studio usage | Approved credits/billing method, actual environment association, usage limits and observed tool/token consumption |
+| Cowork/Office usage | Cowork, Fabric IQ, PowerPoint and spending policy; Outlook/package costs only if separately selected |
+| Selected extensions | Additional email, channel or RTI meters and their own stop/cleanup procedures |
+
+Use current [Fabric pricing](https://azure.microsoft.com/pricing/details/microsoft-fabric/)
+and [Studio billing guidance](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview).
+Do not double-count workloads already covered by capacity. Keep approvals and
+stop conditions privately; budgets/alerts are **not guaranteed hard spend caps**.
+
+Stop failing/retrying jobs before further tests. Pause only a **dedicated**
+eligible capacity with its owner's approval. Pausing can settle accumulated/
+smoothed usage; it does not remove stored data or stop separate service bills.
+Deleting a workspace does not cancel subscriptions or Studio funding.
+Read [cleanup](../../lab-guide/08-reconcile-and-cleanup.md) before provisioning.
+
+The pinned launcher package declares **Python 3.10-3.12**, not a tested Fabric
+runtime matrix. Confirm Fabric/Spark tooling and outbound PyPI, GitHub
+API/raw/archive and Fabric endpoints. Record actual runtime/dependency versions
+in the private validation log; never bypass metadata with `--ignore-requires-python`.
+
+The required Studio setup is **Healthcare Intelligence Agent** with the
+Analytics and Relationship data agents. Revenue Cycle is the use-case story,
+not another agent or solution-import requirement. Fabric IQ Data MCP must be
+allowed by the actual connector/DLP policy.
+Keep User/Invoker authentication unless an owner separately approves the
+maker-based data audience. Never use authentication changes to bypass access.
+
+If separately exploring Rafael's original packaged Studio examples, follow
+their own Dataverse import, harness, Python/file tools, Fabric/Outlook connection
+and sharing requirements. Import can publish packaged agents automatically;
+those actions, costs and HTML outputs are not prerequisites for the required path.
 
 ### Official licensing and billing references
 
@@ -155,7 +177,7 @@ grant app approval, licensing or source permissions.
 This reference preserves supplied procedures and observed UI paths from
 **November 17, 2026**. Integration, Fabric licensing, and newer-harness billing
 documentation were rechecked December 3, 2026; the PAYGO sequence remains a
-reported procedure, not a new live test. The manual two-specialist design is
+reported procedure, not a new live test. The manual two-data-agent design is
 not a service-exported solution; compare current settings before applying
 authorized changes. The separate
 [packaged agents](../../solutions/FabricMCSDemos/README.md) have their own import and

@@ -89,5 +89,5 @@ unredacted notebook. Screenshots of samples are not logs.
 Use your tenant/workspace/environment administrators for permissions or billing,
 and the repository issue template for a sanitized reproducible source defect.
 There is no promised author-operated support or automatic recovery service.
-[Cleanup and partial-deployment recovery](../../lab-guide/09-cleanup.md)
+[Cleanup and partial-deployment recovery](../../lab-guide/08-reconcile-and-cleanup.md)
 explain the safe boundary.

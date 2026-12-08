@@ -1,6 +1,6 @@
 > **Fabric foundation reference.** This is the upstream combined
-> `HealthcareHLSAgent` guide, not the current semantic-model-only specialist.
-> Keep its SQL/DAX routing separate from [the two-specialist setup](DATA_AGENT_GUIDE.md).
+> `HealthcareHLSAgent` guide, not the current semantic-model-only data agent.
+> Keep its SQL/DAX routing separate from [the two-data-agent setup](DATA_AGENT_GUIDE.md).
 > Reported counts/benchmarks describe the source baseline; inspect your actual
 > deployed configuration. Synthetic healthcare documents are not clinical authority.
 

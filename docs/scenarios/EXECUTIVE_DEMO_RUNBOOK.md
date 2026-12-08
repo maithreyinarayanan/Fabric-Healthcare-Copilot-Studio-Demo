@@ -3,7 +3,7 @@
 > synthetic fixture, not new live tests. Dispensed supply does not establish
 > ingestion, unsafe dosing, causation, or a clinical conclusion. Do not present
 > source marketing claims as measured outcomes for this fork.
-> Use [the two-specialist runbook](TWO_SPECIALIST_DEMO_RUNBOOK.md) for the
+> Use [the two-data-agent runbook](TWO_SPECIALIST_DEMO_RUNBOOK.md) for the
 > Studio route; follow the [curated Studio agents](../../solutions/FabricMCSDemos/README.md)
 > and [Cowork roles](../../cowork/README.md) for leadership outputs.
 > The policy-orchestration handoff and unsupported ROI promises are excluded.
