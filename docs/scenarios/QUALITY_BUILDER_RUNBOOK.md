@@ -2,7 +2,7 @@
 
 **Reference, not the required Revenue Cycle journey.** See the
 [Revenue Cycle builder runbook](REVENUE_CYCLE_BUILDER_RUNBOOK.md) for the
-required Studio and Cowork artifacts. Use this example after Modules 0-6 pass
+required Healthcare agent scenario and Cowork deck. Use this example after Modules 0-6 pass
 in your tenant. Synthetic data only. Rehearse
 with actual results and an operator-verified patient ID; do not reset a working
 backend to match a historic story. No email, channel or packaged report is needed.
@@ -64,4 +64,4 @@ clinical recommendation or production readiness claim.
 
 If the live tool fails, show a labeled previous sample only as an illustration
 and disclose the failure. Do not describe a prerecorded/sample output as live.
-Then follow [cleanup or deliberate retention](../../lab-guide/09-cleanup.md).
+Then follow [cleanup or deliberate retention](../../lab-guide/08-reconcile-and-cleanup.md).

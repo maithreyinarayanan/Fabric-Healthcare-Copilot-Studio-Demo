@@ -1,8 +1,8 @@
 # Module 1: Deploy and verify the Fabric foundation
 
-**Required. Goal:** import one launcher into a dedicated empty workspace, deploy
-synthetic data and verify the actual results. This is a **deployment candidate,
-not yet end-to-end Fabric-verified**; use the [acceptance checklist](../docs/reference/VALIDATION.md).
+- **Outcome:** one deployed synthetic-data foundation with actual run evidence.
+- **Who:** Fabric builder and workspace owner.
+- **Before:** complete [Module 0](00-prerequisites.md); only the imported launcher may be in the target.
 
 > [!WARNING]
 > Do not run deployment against a working backend, disable the empty-workspace
@@ -11,14 +11,8 @@ not yet end-to-end Fabric-verified**; use the [acceptance checklist](../docs/ref
 
 ## Before starting
 
-Complete [Module 0](00-prerequisites.md). Confirm your own tenant, active approved
-capacity, workspace Admin/Member deployment access, spending owner and permitted
-outbound GitHub/PyPI access. Only the imported launcher may be present.
-
-The pinned launcher package declares **Python 3.10-3.12**. Select a Fabric
-runtime in that range with your tenant administrator. The notebook refuses an
-unsupported Python version instead of forcing installation; a compatible Python
-version alone does not establish Fabric workload compatibility.
+Use the workspace and runtime approved in [Module 0](00-prerequisites.md).
+Only the imported launcher may be present.
 
 No local Python, clone, `.env`, private-repository access or GitHub token is
 required. No tenant resource is created from the GitHub settings page.
@@ -37,9 +31,12 @@ required. No tenant resource is created from the GitHub settings page.
 
 ![Microsoft Learn reference screenshot of the notebook import control](../docs/images/fabric-notebook-import.png)
 
-*Product reference, not this project's execution evidence:
-[Microsoft Learn notebook import](https://learn.microsoft.com/fabric/data-engineering/how-to-use-notebook#import-existing-notebooks).
-Actual controls can vary by tenant.*
+*See [Microsoft Learn: import an existing notebook](https://learn.microsoft.com/fabric/data-engineering/how-to-use-notebook#import-existing-notebooks)
+for the current import controls.*
+
+**You should see:** one imported **Healthcare_Launcher** notebook in the approved
+workspace. **If not:** check that you downloaded raw `.ipynb` content, not HTML;
+do not import all the technical assets individually.
 
 ## 2. Review configuration and authorize the target
 
@@ -64,9 +61,9 @@ DEPLOY_REPORT = False
 DEPLOY_STREAMING = False
 ```
 
-Use `main` only after your reviewed candidate is published there. When testing
-an unmerged candidate, download its notebook **and** use its published branch
-or commit here. Local changes are not downloadable from Fabric.
+Use the same published branch or commit for the notebook download and
+`GITHUB_BRANCH`. Use `main` for the published main-branch guide; use the PR's
+published branch when reviewing changes.
 
 Before setting `CONFIRM_NEW_WORKSPACE=True`, confirm that this is the intended
 empty workspace and approve synthetic-only scope and billable work. The
@@ -78,10 +75,17 @@ Fabric item deployment. It resolves your ref to one full commit; all later
 source downloads use that commit. Keep the logged revision for troubleshooting.
 Public deployment deliberately rejects a non-empty `GITHUB_TOKEN`.
 
+**You should see:** the intended public repository/ref and target ID in your
+configuration, no token, and optional flags off. **If not:** correct them before
+**Run all**. Review costs and target ownership before confirming the empty workspace.
+
 ## 3. Run from the top
 
 After review, use **Run all**. Follow the comment labels, not visual positions:
 there is an unnumbered configuration cell and Cell 8b.
+
+<details>
+<summary>Cell-by-cell reference: what the launcher runs</summary>
 
 | Labels | Action | Evidence to inspect |
 |---|---|---|
@@ -97,30 +101,37 @@ there is an unnumbered configuration cell and Cell 8b.
 | Cells 12-13 | RTI only when enabled | Separate optional extension; leave off for the required route |
 | Cell 14 | Organize items and show inventory | Inventory is not end-to-end acceptance |
 
+</details>
+
 The staged library can include inactive RTI notebook/pipeline definitions even
 when streaming is off. The launcher no longer deletes items by name/prefix to
 hide them. It does not run those workloads or provision streaming capacity
 features with the flag off.
 
-The launcher does **not** configure model Prep for AI, your two specialists,
+The launcher does **not** configure model Prep for AI, your two data agents,
 Studio, channels or Cowork. It never replaces an incompatible ontology or
 deletes an existing model/report to recover. A model that already exists is a
 reason to inspect the partial deployment, not permission to recreate it.
 
+**You should see:** successful required operations through the labeled cells.
+**If not:** stop at the first failure and use the checks below; do not rerun
+individual ETL notebooks or the whole launcher as a shortcut.
+
 ## 4. Verify the foundation
 
-Record evidence in an approved private run log. Do not accept a final printed
-message, HTTP 202, visible item or reference screenshot as proof of completion.
+Inspect the actual runs and source results; keep your notes private.
 
-| Required check | Expected result |
-|---|---|
-| Generator | Actual child run succeeded; no ignored result-parsing exception |
-| Pipeline | The Cell 7-triggered `PL_Healthcare_Master` job and all required child activities succeeded |
-| Data | Four lakehouses; populated Gold `dim_patient`, `fact_encounter`, `fact_claim` and remaining required tables; check keys/grain |
-| Model | `HealthcareDemoHLS` points to your Gold source, refreshed successfully and produces trusted measure results |
-| Ontology | Stored definition/bindings are correct for your workspace; supported child graph has populated Patient nodes and a real Patient/Encounter/Provider path |
-| Graph notebook | All configured nodes passed; successful data readiness and count/path queries |
-| Foundation agent | Ask `HealthcareHLSAgent`: `How many patients are there?`; compare with source/model evidence |
+- **Generator:** open the child run and confirm it succeeded.
+- **Pipeline:** open the Cell 7-triggered `PL_Healthcare_Master` run; confirm
+  the master and all required child activities succeeded.
+- **Data:** find four lakehouses and populated Gold `dim_patient`,
+  `fact_encounter`, `fact_claim` and remaining required tables. Check keys/grain.
+- **Model:** confirm `HealthcareDemoHLS` uses your Gold source and refreshed
+  successfully. Compare a measure with its source.
+- **Ontology/graph:** inspect workspace bindings, populated Patient nodes,
+  all configured nodes and a supported Patient/Encounter/Provider path.
+- **Foundation agent:** ask `HealthcareHLSAgent`: `How many patients are there?`
+  Compare the answer with your source/model.
 
 The unchanged initial generator uses **10,000 patients**, seed **42** and
 reference date **2026-11-07**. The window ends at that reference date, not today.
@@ -129,7 +140,7 @@ across library versions. Custom settings, SCD versions, filters and incremental
 runs change comparisons; count the declared patient grain, not arbitrary rows.
 
 Inherited **HealthcareHLSAgent** and **HealthcareOntologyAgent** are not the
-Analytics and Relationship specialists created in Module 5. Their presence does
+Analytics and Relationship data agents created in Module 5. Their presence does
 not prove those later agents work.
 
 ## If anything fails
@@ -150,7 +161,7 @@ Do not paste bearer tokens, Authorization headers or a full unredacted notebook.
 | Report-only issue | Skip the optional exercise only after required model checks pass |
 
 Use the [layer-specific troubleshooting guide](../docs/reference/TROUBLESHOOTING.md)
-and [safe recovery/cleanup](09-cleanup.md). Your own workspace/tenant
+and [safe recovery/cleanup](08-reconcile-and-cleanup.md). Your own workspace/tenant
 administrator handles access and recovery; original-author assistance is not a
 setup prerequisite.
 
@@ -158,7 +169,7 @@ The [YAML](../deployment.yaml) is advanced artifact configuration, **not an
 equivalent end-to-end route**. It does not implement these preflight, ETL,
 binding, ontology and verification steps by itself.
 
-**Checkpoint:** all required foundation evidence is present. If blocked, record
-the gap and do not claim a full deployment.
+**You should see:** successful pipeline/model runs, populated Gold tables and
+a working ontology path. **If not:** resolve the failing layer using the checks above.
 
-[Previous: readiness](00-prerequisites.md) | [Next: explore notebooks and data](02-explore-the-data-foundation.md) | [Cleanup](09-cleanup.md)
+[Back: readiness](00-prerequisites.md) | **[Continue: Module 2 - notebooks and data](02-explore-the-data-foundation.md)**

@@ -13,7 +13,7 @@ versions. Custom
 generator settings, filters, and later batches change expected results.
 
 The inherited HealthcareHLSAgent count check is a foundation fixture test,
-not proof that either current specialist is correctly configured.
+not proof that either current data agent is correctly configured.
 
 ## Incremental behavior
 
@@ -45,7 +45,7 @@ existing model/report replacement and incompatible ontology recreation; it no
 longer deletes RTI items by name/prefix when streaming is off. Inactive RTI
 definitions may remain, but those workloads are not run. These guards do not
 make rerunning a partial deployment or toggling extensions safe.
-Use [recovery and cleanup](../../lab-guide/09-cleanup.md), not a non-empty override.
+Use [recovery and cleanup](../../lab-guide/08-reconcile-and-cleanup.md), not a non-empty override.
 
 The foundation includes inherited combined-agent/ontology assets.
 `HealthcareAnalyticsAgent`, `HealthcareRelationshipAgent`, and the custom

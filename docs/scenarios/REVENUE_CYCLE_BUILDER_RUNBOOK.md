@@ -1,7 +1,7 @@
 # Revenue Cycle: governed evidence to a payer meeting
 
 **Required builder journey: Fabric + Copilot Studio + Cowork.** Use synthetic
-data in an approved tenant. Complete Modules 0-6 and 8 and rehearse with actual
+data in an approved tenant. Complete Modules 0-8 and rehearse with actual
 results. Quality and Pharmacy remain reference personas. Email and channel
 publication are optional.
 
@@ -11,9 +11,10 @@ Show the [interactive journey](https://maithreyinarayanan.github.io/Fabric-Healt
 or [static architecture](../../README.md#architecture). Explain:
 
 > The model supplies governed measures, the ontology supplies supported
-> connected examples, and Studio coordinates the two. The Revenue Cycle
-> Studio agent builds a scorecard. Cowork independently queries the analytical
-> foundation and builds a payer-meeting deck. People review both artifacts.
+> connected examples, and Healthcare Intelligence Agent coordinates the two
+> data agents in Studio. Revenue Cycle is the scenario we follow with questions
+> and prompts, not another Studio agent. Cowork independently queries the
+> analytical foundation and builds a payer-meeting deck. People review the evidence.
 
 Confirm approved funding, identity and tool access for all three services.
 Use the actual available period, not an assumed current quarter or sample payer.
@@ -21,7 +22,7 @@ Record the source revision and scoped test evidence privately.
 
 ## 2. Find the denial concentration in Studio
 
-In the two-specialist **Healthcare Intelligence Agent**, ask:
+In **Healthcare Intelligence Agent**, connected to both Fabric data agents, ask:
 
 ```text
 Which payer has the most denied claims? Include denied and total claim counts,
@@ -48,29 +49,31 @@ limitation. Do not substitute invented joins or portray unfiltered examples
 as belonging to the aggregate. Also complete Module 6's independent routing
 checks; one mixed prompt is not a substitute for all three routes.
 
-## 4. Produce the required Studio scorecard
+## 4. Prepare the briefing in the same Healthcare agent
 
-Follow [Module 6's required package setup](../../lab-guide/06-connect-copilot-studio.md#6-required-revenue-cycle-briefing-agent-and-html-scorecard).
-Open the separate **Revenue Cycle Briefing Agent**, which uses Analytics only.
-It does not inherit the orchestrator's conversation or Relationship tool.
-
-Ask for a payer briefing using the verified payer and period, then:
+Continue the verified conversation in **Healthcare Intelligence Agent**, using
+[Module 6's briefing step](../../lab-guide/06-connect-copilot-studio.md#5-produce-and-review-the-briefing):
 
 ```text
-Create the Revenue Cycle HTML scorecard for this verified payer and period.
-Use only returned Fabric evidence. Include supported claim volumes, denial
-rates and financial context, with definitions, filters, missing evidence and
-questions for human review. Generate revenue-cycle-scorecard.html.
+Prepare a concise payer-meeting briefing from the results we just verified.
+Include the question, source, time period, population, governed measure,
+numerator/denominator where available, and at most 10 connected examples.
+Separate findings, hypotheses and missing evidence. Examples are not the
+aggregate denominator. Finish with questions for human review.
 ```
 
-Download and open the actual HTML. Reconcile every figure with source/tool
-evidence. The report skill's sample data and historical screenshots are not
-acceptance evidence. If generation fails, this stage is incomplete.
-Do not email the artifact unless separately approved, reviewed and confirmed.
+Reconcile the in-chat briefing with actual source/tool evidence. Do not assume
+the Healthcare agent can generate HTML or send email: those are separate
+capabilities, not prerequisites for this scenario.
+
+Rafael's [original packaged examples](../../solutions/FabricMCSDemos/README.md)
+retain additional prompts, screenshots and scorecard-generation examples.
+They are references, **not a second required Studio agent or solution import**.
+Sample files and historical screenshots are not evidence of this run.
 
 ## 5. Produce the required Cowork payer-meeting deck
 
-Follow [Module 8](../../lab-guide/08-cowork-and-outcomes.md). Enable
+Follow [Module 7](../../lab-guide/07-cowork-and-outcomes.md). Enable
 **Revenue Cycle Leader** and independently authorize Fabric IQ and PowerPoint.
 Studio publication does not configure these tools or pass conversation state.
 
@@ -97,12 +100,14 @@ failed tool call or historical sample is not a completed deck.
 
 ## 6. Review and close
 
-Required evidence is **tested two-specialist Studio routing, a reviewed Revenue
-Cycle HTML scorecard, and a reviewed six-slide Cowork payer-meeting deck**.
+Required evidence is **tested Healthcare agent routing through both Fabric
+data agents, a reviewed Revenue Cycle briefing, and a reviewed six-slide
+Cowork payer-meeting deck**.
 Keep findings, hypotheses and missing evidence distinct. Do not claim a denial
 cause, recovered revenue, clinical benefit or production readiness.
 
 If a stage fails, state exactly what passed and what remains blocked; do not
 describe the whole journey as complete. Finish with
-[cleanup or deliberate retention](../../lab-guide/09-cleanup.md), including
-imported agents, Cowork tools/artifacts and remaining billing exposure.
+[cleanup or deliberate retention](../../lab-guide/08-reconcile-and-cleanup.md), including
+the Healthcare agent, Cowork tools/artifacts, any separately imported examples
+and remaining billing exposure.

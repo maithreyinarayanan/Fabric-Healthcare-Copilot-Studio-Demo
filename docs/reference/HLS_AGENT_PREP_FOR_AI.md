@@ -5,12 +5,12 @@
 > [Studio prerequisites](COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding)
 > before testing. Model-level schema/business guidance below is a reference for
 > `HealthcareDemoHLS`; Sections 1-2 describe the **optional combined HLS agent**,
-> not the semantic-model-only Analytics specialist. Git deployment descriptions
+> not the semantic-model-only Analytics data agent. Git deployment descriptions
 > are artifact capabilities, not instructions to connect the working workspace
 > to Git. Compare all model/UI guidance to the current service before applying.
 
 > **Required walkthrough:** complete [model inspection and Prep for AI](../../lab-guide/03-prepare-semantic-model-for-ai.md)
-> before ontology inspection and manual specialist creation. **Sections 3-4 are
+> before ontology inspection and manual data-agent creation. **Sections 3-4 are
 > the core model-owner setup.** Section 5's report visuals/verified answers are
 > an optional enhancement, not a requirement to build a Power BI dashboard.
 
@@ -54,7 +54,9 @@ the agent and plain Copilot/Q&A map everyday phrasing to the right measure. Keep
 it should only tell the agent *how to reason over the sources and shape its answers*, never
 repeat the lakehouse SQL detail that belongs in B, or the model context that belongs in C–E.
 
-## ⚠️ Required before the specialists: AI schema and AI instructions
+<a id="-required-before-the-specialists-ai-schema-and-ai-instructions"></a>
+
+## ⚠️ Required before the data agents: AI schema and AI instructions
 
 The inherited combined-agent configuration supplies Layers A and B; this does
 not require connecting a working workspace to Git. When the agent answers from the
@@ -84,7 +86,7 @@ For the core lab, complete steps 1-2, then test in Module 5:
    instructions or optional verified answers. Start lean; don't do everything at once.
 
 Do not treat the combined HLS agent's SQL fallback as a workaround for an
-unprepared semantic-model-only specialist.
+unprepared semantic-model-only data agent.
 
 ---
 
@@ -170,7 +172,7 @@ analyze.**
 
 **PII caution (`dim_patient`):** leave `first_name`, `last_name`, `address`, `phone`, `email`,
 `insurance_policy_number`, and `date_of_birth` **out** of the AI data schema. Row-level patient
-lookups in the **current Analytics specialist** use supported bounded
+lookups in the **current Analytics data agent** use supported bounded
 semantic-model rows with explicit intent, not a lakehouse SQL fallback.
 
 ### Approved Analytics additions
@@ -261,7 +263,7 @@ REVIEW CONTEXT
 ## 5. Verified answers — *Verified answers*
 
 **Optional enhancement:** neither these visuals nor report-building are required
-for the core specialist/Studio/Cowork path. Use existing governed visuals where
+for the core data-agent/Studio/Cowork path. Use existing governed visuals where
 available. For Fabric data agents, the saved questions and visual properties
 guide DAX generation; the agent does not return the saved visual itself.
 

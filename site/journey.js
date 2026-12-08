@@ -19,7 +19,7 @@
         links[i].removeAttribute("aria-current");
       }
     });
-    document.getElementById("position").textContent = `Exploring stage ${current + 1} of ${stages.length}`;
+    document.getElementById("position").textContent = `Overview card ${current + 1} of ${stages.length}`;
     document.getElementById("position-bar").style.width = `${((current + 1) / stages.length) * 100}%`;
     previous.disabled = current === 0;
     next.disabled = current === stages.length - 1;

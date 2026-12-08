@@ -1,11 +1,17 @@
 # Module 6: Connect Copilot Studio
 
-**Required. Goal:** test the two-specialist Studio orchestrator, then configure
-the packaged Revenue Cycle Briefing Agent and review its HTML scorecard.
-Complete [Module 5](05-configure-the-two-data-agents.md) and verify approved
-environment funding **before** building or testing.
+- **Outcome:** tested Healthcare agent routing and a reviewed Revenue Cycle briefing.
+- **Who:** Copilot builder, with the Fabric builder reviewing tool evidence.
+- **Before:** complete [Module 5](05-configure-the-two-data-agents.md) and confirm funding for the actual environment.
 
-## 1. Open or create the orchestrator
+Configure **one Studio agent: Healthcare Intelligence Agent**, connected to
+the Analytics and Relationship Fabric data agents. **Revenue Cycle is Rafael's
+use-case story**. It is not a second agent to create or import.
+
+**In this module:** connect tools, save the instructions, test routing, then
+prepare the payer-meeting briefing.
+
+## 1. Open or create the Healthcare agent
 
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com), select the approved
    environment, then **Agents**.
@@ -17,7 +23,9 @@ environment funding **before** building or testing.
 Do not recreate a working agent to match menu labels. The default **New agent**
 button can create a different experience.
 
-## 2. Add both Fabric specialists as tools
+<a id="2-add-both-fabric-specialists-as-tools"></a>
+
+## 2. Add both Fabric data agents as tools
 
 1. Under **Build > Tools**, select **+**, search **Fabric IQ**, and choose
    **Fabric IQ Data MCP**.
@@ -38,7 +46,7 @@ If the intended tools already exist, inspect them instead of duplicating them.
 
 Open **Healthcare Intelligence Agent > Build > Instructions**.
 Compare the current text, paste the **entire block below**, and select **Save**
-before testing. This is the Studio prompt, not either Fabric specialist's
+before testing. This is the Studio prompt, not either Fabric data agent's
 instructions or the model's Prep for AI text.
 
 ```text
@@ -140,62 +148,41 @@ and relationship paths must match. A generated answer alone is not acceptance.
 If a tool failed or a measure/path is unsupported, the brief must state that
 gap rather than fill it with a plausible narrative.
 
-**This is an intermediate checkpoint, not the endpoint.** Continue with the
-required Revenue Cycle package below, then [Cowork](08-cowork-and-outcomes.md).
-Channel publishing and actually sending an email remain optional.
+**You should see:** a reviewed in-chat payer-meeting briefing in the same
+Healthcare Intelligence Agent, with source evidence and limitations.
+**If not:** inspect the failing data-agent call or unsupported scope; do not
+add a different Studio agent to make the answer look complete.
 
-## 6. Required: Revenue Cycle Briefing Agent and HTML scorecard
+## 6. Follow Rafael's Revenue Cycle story
 
-For the required Revenue Cycle agent and downloadable scorecard, follow the
-original solution walkthrough:
+Use the [Revenue Cycle scenario runbook](../docs/scenarios/REVENUE_CYCLE_BUILDER_RUNBOOK.md)
+to ask the payer question, inspect connected examples and prepare the briefing
+through **Healthcare Intelligence Agent**. Use actual payers/periods from
+verified results, not sample-report numbers.
 
-1. [Choose one package](../solutions/FabricMCSDemos/README.md#choose-one-package):
-   unmanaged for sandbox exploration or managed for an installed trial/test.
-   Import only one version per environment.
-2. [Check the package prerequisites](../solutions/FabricMCSDemos/README.md#before-you-start):
-   these include Outlook, uploaded skills, bundled Python execution, file
-   downloads, and environment policies in addition to the Fabric setup.
-3. [Import and connect](../solutions/FabricMCSDemos/README.md#import-and-connect):
-   map the target Fabric/Outlook connection references, bind each agent to
-   your published Analytics specialist, and inspect authentication and sharing.
-4. Open **Revenue Cycle Briefing Agent** and
-   [try it in Preview](../solutions/FabricMCSDemos/README.md#try-it-in-preview):
-   check analytics, a payer-meeting briefing and `revenue-cycle-scorecard.html`.
-   Use the actual payer/period from verified results. Download and open the
-   HTML; reconcile every amount, rate, denominator and filter with Fabric.
-   Email testing is optional and requires separate review and explicit consent.
+- **Presentation prompts:** use the scenario runbook linked above.
+- **More examples:** Rafael's [original packaged Studio examples](../solutions/FabricMCSDemos/README.md)
+  retain his detailed walkthroughs, prompts and screenshots. Explore separately;
+  no package import or HTML output is required here.
+- **Next experience:** Cowork creates the PowerPoint through its own tools in Module 7.
 
-**Importing can publish these packaged agents automatically.** Use the approved
-sandbox and inspect connections/sharing before inviting users. Keep
-**Invoker/User** authentication and explicit email review/confirmation.
-The original skills, screenshots, packages, and sample reports are retained;
-the links above open the exact task rather than a generic reference page.
+## You should see
 
-**The Revenue Cycle experience is required.** The bundle also imports Quality
-and Pharmacy; retain them as references, but their execution is not required.
-Inspect all imported agents' connections/sharing because import can publish
-them automatically. These packaged agents use **Analytics only**; do not add
-them as extra tools to the two-specialist orchestrator. No semantic-model
-redesign or Power BI report authoring is required.
-
-If report generation fails, the in-chat briefing is useful diagnostic evidence,
-but it does not complete this stage. Resolve the file/tool failure and retest;
-do not substitute an example report or invented data.
-
-## Checkpoint and troubleshooting
-
-The saved orchestrator has exactly the intended two Fabric tools, correct
+The saved Healthcare Intelligence Agent has exactly the intended two Fabric tools, correct
 descriptions and owner-approved authentication, and all three routes have been
 checked. A human has reconciled the in-chat briefing with source/tool evidence.
-The Revenue Cycle Briefing Agent also produces a downloaded, human-reviewed
-HTML scorecard. Neither Studio run proves the required Cowork connection or
-deck generation; continue to Module 8. Email and Microsoft 365 publication
+The Revenue Cycle scenario is exercised in that same Healthcare agent.
+This Studio check does not prove the required Cowork connection or
+deck generation; continue to Module 7. Email and Microsoft 365 publication
 remain separate optional checks.
+
+**If not:** inspect the first failing layer below. Do not substitute an example
+report or skip a failed data-agent route.
 
 | Symptom | First check |
 |---|---|
 | Preview requests credits | [Environment funding association](../docs/reference/ENVIRONMENT_READINESS.md#funding-readiness-and-reported-paygo-resolution), enabled funding, propagation |
-| Specialist missing | Published Fabric version, same tenant/account, and agent/source access |
+| Data agent missing | Published Fabric version, same tenant/account, and agent/source access |
 | Wrong routing | Tool descriptions and full instructions; save, then start a new chat |
 | Access error / 404 | Correct item and authorized identity with the owner; do not bypass access |
 
@@ -204,4 +191,6 @@ remain separate optional checks.
 collect the product documentation. The required orchestrator prompt and route
 tests are already on this page.
 
-[Previous: published Fabric specialists](05-configure-the-two-data-agents.md) | [Next required: Cowork](08-cowork-and-outcomes.md) | [Optional: publish to Microsoft 365](07-publish-to-microsoft-365-copilot.md)
+[Back: published data agents](05-configure-the-two-data-agents.md) | **[Continue: Module 7 - Cowork and deck](07-cowork-and-outcomes.md)**
+
+[Optional later: publish to Microsoft 365](../docs/optional/PUBLISH_TO_MICROSOFT_365.md)

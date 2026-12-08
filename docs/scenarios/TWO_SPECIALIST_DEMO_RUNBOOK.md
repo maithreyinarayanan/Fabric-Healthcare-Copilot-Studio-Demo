@@ -17,7 +17,7 @@ that an intervention prevents an outcome.
 ## Before the session
 
 1. Complete [funding/access prerequisites](../reference/COPILOT_STUDIO_SETUP_GUIDE.md#prerequisites-and-funding),
-   [Fabric specialist setup](../reference/DATA_AGENT_GUIDE.md) and
+   [Fabric data-agent setup](../reference/DATA_AGENT_GUIDE.md) and
    [Studio setup](../reference/COPILOT_STUDIO_SETUP_GUIDE.md).
 2. Confirm the saved/published version, both tools, authentication mode and
    access for the **presenting user**. Preview success does not prove channel
@@ -39,7 +39,7 @@ validated contract. No fixed patient count, winning payer or ROI is assumed.
 Say:
 
 > "We want one place to ask operational questions without confusing a governed
-> rate with a handful of examples. Fabric supplies two specialists: one for
+> rate with a handful of examples. Fabric supplies two data agents: one for
 > measures, one for relationships. Studio brings them into this conversation."
 
 Show the [architecture](../../README.md#architecture). Explain that Analytics uses

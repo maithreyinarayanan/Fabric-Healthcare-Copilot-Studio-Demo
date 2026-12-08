@@ -216,7 +216,7 @@ patient outcomes:
 ## Ontology Roadmap
 
 The use case does not depend on ontology to deliver its first customer value.
-The inherited lakehouse agent can retrieve recorded evidence. The two-specialist
+The inherited lakehouse agent can retrieve recorded evidence. The two-data-agent
 route separately uses governed model analytics and verified ontology paths;
 it does not add policy retrieval or clinical recommendations.
 

@@ -1,7 +1,7 @@
 # Sample Questions - Healthcare Intelligence Agent
 
 Use these in **Healthcare Intelligence Agent** after completing
-[Fabric specialist setup](../reference/DATA_AGENT_GUIDE.md) and
+[Fabric data-agent setup](../reference/DATA_AGENT_GUIDE.md) and
 [Studio prerequisites/setup](../reference/COPILOT_STUDIO_SETUP_GUIDE.md). They are prompts
 and expected behaviors, **not fixed result fixtures or claims of live testing**.
 The user reported a successful provider-denial ranking; rehearse each question
@@ -120,4 +120,4 @@ See [RTI streaming](../optional/RTI_STREAMING_GUIDE.md) and
 The inherited launcher/default `HealthcareHLSAgent` retains a different
 SQL/DAX design. Its [technical reference](../reference/HEALTHCARE_HLS_AGENT_GUIDE.md)
 and [legacy instructions](../reference/FABRIC_AGENT_INSTRUCTIONS.md) are not the routing or
-question contract for this two-specialist Studio demo.
+question contract for this two-data-agent Studio demo.

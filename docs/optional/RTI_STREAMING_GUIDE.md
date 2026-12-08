@@ -2,7 +2,7 @@
 > instructions, including its dated API observations. Do not rerun the launcher
 > on a working backend to toggle streaming: the non-streaming path can delete
 > RTI items. Check current tenant controls and configure alert delivery separately.
-> This does not add a third tool to the main two-specialist Studio agent.
+> This does not add a third tool to the Healthcare Studio agent's two data-agent tools.
 
 # Real-Time Intelligence (RTI) Streaming Guide
 
